@@ -2,6 +2,13 @@
 
 /** This is the reason the call ended. This is only sent if the status is "ended". */
 export const ServerMessageStatusUpdateEndedReason = {
+    CallInProgressErrorVapifaultGuardrailEvaluationFailed:
+        "call.in-progress.error-vapifault-guardrail-evaluation-failed",
+    CallInProgressErrorVapifaultGuardrailPlaybackTimeout: "call.in-progress.error-vapifault-guardrail-playback-timeout",
+    CallInProgressGuardrailBlocked: "call.in-progress.guardrail-blocked",
+    CallInProgressErrorVapifaultCallStartFailed: "call.in-progress.error-vapifault-call-start-failed",
+    CallInProgressErrorVapifaultAssistantHandoffStartFailed:
+        "call.in-progress.error-vapifault-assistant-handoff-start-failed",
     CallStartErrorNeitherAssistantNorServerSet: "call-start-error-neither-assistant-nor-server-set",
     AssistantRequestFailed: "assistant-request-failed",
     AssistantRequestReturnedError: "assistant-request-returned-error",
@@ -19,6 +26,7 @@ export const ServerMessageStatusUpdateEndedReason = {
     CallStartErrorVapiNumberInternational: "call.start.error-vapi-number-international",
     CallStartErrorVapiNumberOutboundDailyLimit: "call.start.error-vapi-number-outbound-daily-limit",
     CallStartErrorGetTransport: "call.start.error-get-transport",
+    CallStartErrorTwilioCredentialRejected: "call.start.error-twilio-credential-rejected",
     CallStartErrorSubscriptionWalletDoesNotExist: "call.start.error-subscription-wallet-does-not-exist",
     CallStartErrorFraudCheckFailed: "call.start.error-fraud-check-failed",
     CallStartErrorSubscriptionFrozen: "call.start.error-subscription-frozen",
@@ -32,6 +40,8 @@ export const ServerMessageStatusUpdateEndedReason = {
     AssistantNotValid: "assistant-not-valid",
     CallStartErrorVapifaultDatabaseError: "call.start.error-vapifault-database-error",
     AssistantNotFound: "assistant-not-found",
+    CallInProgressErrorVapifaultVapiTranscriberRetiredModel:
+        "call.in-progress.error-vapifault-vapi-transcriber-retired-model",
     PipelineErrorOpenaiVoiceFailed: "pipeline-error-openai-voice-failed",
     PipelineErrorCartesiaVoiceFailed: "pipeline-error-cartesia-voice-failed",
     PipelineErrorDeepgramVoiceFailed: "pipeline-error-deepgram-voice-failed",
@@ -164,6 +174,19 @@ export const ServerMessageStatusUpdateEndedReason = {
     CallInProgressErrorVapifaultXaiTranscriberServerError:
         "call.in-progress.error-vapifault-xai-transcriber-server-error",
     CallInProgressErrorVapifaultXaiTranscriberFailed: "call.in-progress.error-vapifault-xai-transcriber-failed",
+    PipelineErrorReson8TranscriberAuthFailed: "pipeline-error-reson8-transcriber-auth-failed",
+    PipelineErrorReson8TranscriberRateLimited: "pipeline-error-reson8-transcriber-rate-limited",
+    PipelineErrorReson8TranscriberInvalidConfig: "pipeline-error-reson8-transcriber-invalid-config",
+    PipelineErrorReson8TranscriberClosed: "pipeline-error-reson8-transcriber-closed",
+    PipelineErrorReson8TranscriberFailed: "pipeline-error-reson8-transcriber-failed",
+    CallInProgressErrorVapifaultReson8TranscriberAuthFailed:
+        "call.in-progress.error-vapifault-reson8-transcriber-auth-failed",
+    CallInProgressErrorVapifaultReson8TranscriberRateLimited:
+        "call.in-progress.error-vapifault-reson8-transcriber-rate-limited",
+    CallInProgressErrorVapifaultReson8TranscriberInvalidConfig:
+        "call.in-progress.error-vapifault-reson8-transcriber-invalid-config",
+    CallInProgressErrorVapifaultReson8TranscriberClosed: "call.in-progress.error-vapifault-reson8-transcriber-closed",
+    CallInProgressErrorVapifaultReson8TranscriberFailed: "call.in-progress.error-vapifault-reson8-transcriber-failed",
     PipelineErrorCartesiaTranscriberFailed: "pipeline-error-cartesia-transcriber-failed",
     CallInProgressErrorVapifaultCartesiaTranscriberFailed:
         "call.in-progress.error-vapifault-cartesia-transcriber-failed",
@@ -272,6 +295,8 @@ export const ServerMessageStatusUpdateEndedReason = {
         "call.in-progress.error-providerfault-google-500-server-error",
     CallInProgressErrorProviderfaultGoogle503ServerOverloadedError:
         "call.in-progress.error-providerfault-google-503-server-overloaded-error",
+    CallInProgressErrorVapifaultPhonicNotAvailable: "call.in-progress.error-vapifault-phonic-not-available",
+    CallInProgressErrorProviderfaultPhonicRealtimeFailed: "call.in-progress.error-providerfault-phonic-realtime-failed",
     PipelineErrorXai400BadRequestValidationFailed: "pipeline-error-xai-400-bad-request-validation-failed",
     PipelineErrorXai401Unauthorized: "pipeline-error-xai-401-unauthorized",
     PipelineErrorXai403ModelAccessDenied: "pipeline-error-xai-403-model-access-denied",
@@ -625,6 +650,8 @@ export const ServerMessageStatusUpdateEndedReason = {
     CallInProgressErrorVapifaultCartesiaRequestedPayment: "call.in-progress.error-vapifault-cartesia-requested-payment",
     CallInProgressErrorProviderfaultCartesia500ServerError:
         "call.in-progress.error-providerfault-cartesia-500-server-error",
+    CallInProgressErrorProviderfaultCartesia502ServerError:
+        "call.in-progress.error-providerfault-cartesia-502-server-error",
     CallInProgressErrorProviderfaultCartesia503ServerError:
         "call.in-progress.error-providerfault-cartesia-503-server-error",
     CallInProgressErrorProviderfaultCartesia522ServerError:
@@ -658,6 +685,7 @@ export const ServerMessageStatusUpdateEndedReason = {
     PipelineErrorElevenLabsMaxCharacterLimitExceeded: "pipeline-error-eleven-labs-max-character-limit-exceeded",
     PipelineErrorElevenLabsBlockedVoicePotentiallyAgainstTermsOfServiceAndAwaitingVerification:
         "pipeline-error-eleven-labs-blocked-voice-potentially-against-terms-of-service-and-awaiting-verification",
+    PipelineErrorElevenLabsUnsupportedModel: "pipeline-error-eleven-labs-unsupported-model",
     PipelineErrorElevenLabs500ServerError: "pipeline-error-eleven-labs-500-server-error",
     PipelineErrorElevenLabs503ServerError: "pipeline-error-eleven-labs-503-server-error",
     CallInProgressErrorVapifaultElevenLabsVoiceNotFound: "call.in-progress.error-vapifault-eleven-labs-voice-not-found",
@@ -697,6 +725,8 @@ export const ServerMessageStatusUpdateEndedReason = {
         "call.in-progress.error-vapifault-eleven-labs-max-character-limit-exceeded",
     CallInProgressErrorVapifaultElevenLabsBlockedVoicePotentiallyAgainstTermsOfServiceAndAwaitingVerification:
         "call.in-progress.error-vapifault-eleven-labs-blocked-voice-potentially-against-terms-of-service-and-awaiting-verification",
+    CallInProgressErrorVapifaultElevenLabsUnsupportedModel:
+        "call.in-progress.error-vapifault-eleven-labs-unsupported-model",
     CallInProgressErrorProviderfaultElevenLabsSystemBusyAndRequestedUpgrade:
         "call.in-progress.error-providerfault-eleven-labs-system-busy-and-requested-upgrade",
     CallInProgressErrorProviderfaultElevenLabsBlockedConcurrentRequestsAndRequestedUpgrade:
