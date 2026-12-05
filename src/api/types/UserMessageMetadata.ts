@@ -4,6 +4,12 @@ import type * as Vapi from "../index.js";
 
 export interface UserMessageMetadata {
     /**
+     * Distinct language codes reported by the transcriber for this message's
+     * final transcript fragments, in first-reported order. Absent when the
+     * transcriber did not report a language. Does not include configured defaults.
+     */
+    detectedLanguages?: string[] | undefined;
+    /**
      * Per-word confidence scores from the transcriber. After consecutive
      * transcript fragments are merged into one message the list covers the whole
      * merged message, or is absent when any fragment lacked word scores.
@@ -19,4 +25,13 @@ export interface UserMessageMetadata {
      * sender's phone number for an SMS).
      */
     source?: string | undefined;
+    /**
+     * Marks a completed keypad entry (`User's Keypad Entry: <digits>`) when
+     * `keypadInputPlan.triggerResponseEnabled` is `false`. Tagged entries stay
+     * separate in transcripts and in OpenAI-format message history. Anthropic,
+     * Google, Mistral, and Perplexity use a newline between the entry and adjacent
+     * speech when they share a turn. Workflow conversation nodes and smart
+     * endpointing use the latest speech without the tagged entry.
+     */
+    keypadEntry?: boolean | undefined;
 }

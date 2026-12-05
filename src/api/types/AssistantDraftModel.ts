@@ -20,6 +20,7 @@ export type AssistantDraftModel =
     | Vapi.AssistantDraftModel.Openai
     | Vapi.AssistantDraftModel.Openrouter
     | Vapi.AssistantDraftModel.PerplexityAi
+    | Vapi.AssistantDraftModel.Phonic
     | Vapi.AssistantDraftModel.TogetherAi
     | Vapi.AssistantDraftModel.Xai
     | Vapi.AssistantDraftModel.Vapi;
@@ -81,6 +82,10 @@ export namespace AssistantDraftModel {
         provider: "perplexity-ai";
     }
 
+    export interface Phonic extends Vapi.PhonicModel {
+        provider: "phonic";
+    }
+
     export interface TogetherAi extends Vapi.TogetherAiModel {
         provider: "together-ai";
     }
@@ -111,6 +116,7 @@ export namespace AssistantDraftModel {
         | Vapi.AssistantDraftModel.Openai
         | Vapi.AssistantDraftModel.Openrouter
         | Vapi.AssistantDraftModel.PerplexityAi
+        | Vapi.AssistantDraftModel.Phonic
         | Vapi.AssistantDraftModel.TogetherAi
         | Vapi.AssistantDraftModel.Xai
         | Vapi.AssistantDraftModel.Vapi;

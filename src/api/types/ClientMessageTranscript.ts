@@ -14,6 +14,12 @@ export interface ClientMessageTranscript {
     assistantVersion?: (string | null) | undefined;
     /** This is the type of the message. "transcript" is sent as transcriber outputs partial or final transcript. */
     type: Vapi.ClientMessageTranscriptType;
+    /**
+     * Distinct language codes reported by the transcriber for a final caller
+     * transcript, in first-reported order. Absent if the transcriber did not
+     * report a language. Does not include configured defaults.
+     */
+    detectedLanguages?: string[] | undefined;
     /** This is the timestamp of the message. */
     timestamp?: number | undefined;
     /** This is the call that the message is associated with. */

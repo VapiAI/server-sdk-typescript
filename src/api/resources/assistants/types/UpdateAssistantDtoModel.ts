@@ -20,6 +20,7 @@ export type UpdateAssistantDtoModel =
     | Vapi.UpdateAssistantDtoModel.Openai
     | Vapi.UpdateAssistantDtoModel.Openrouter
     | Vapi.UpdateAssistantDtoModel.PerplexityAi
+    | Vapi.UpdateAssistantDtoModel.Phonic
     | Vapi.UpdateAssistantDtoModel.TogetherAi
     | Vapi.UpdateAssistantDtoModel.Xai
     | Vapi.UpdateAssistantDtoModel.Vapi;
@@ -81,6 +82,10 @@ export namespace UpdateAssistantDtoModel {
         provider: "perplexity-ai";
     }
 
+    export interface Phonic extends Vapi.PhonicModel {
+        provider: "phonic";
+    }
+
     export interface TogetherAi extends Vapi.TogetherAiModel {
         provider: "together-ai";
     }
@@ -111,6 +116,7 @@ export namespace UpdateAssistantDtoModel {
         | Vapi.UpdateAssistantDtoModel.Openai
         | Vapi.UpdateAssistantDtoModel.Openrouter
         | Vapi.UpdateAssistantDtoModel.PerplexityAi
+        | Vapi.UpdateAssistantDtoModel.Phonic
         | Vapi.UpdateAssistantDtoModel.TogetherAi
         | Vapi.UpdateAssistantDtoModel.Xai
         | Vapi.UpdateAssistantDtoModel.Vapi;
