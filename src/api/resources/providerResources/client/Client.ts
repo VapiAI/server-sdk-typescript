@@ -200,6 +200,7 @@ export class ProviderResourcesClient {
      * @param {Vapi.ProviderResourceControllerGetProviderResourceRequest} request
      * @param {ProviderResourcesClient.RequestOptions} requestOptions - Request-specific configuration.
      *
+     * @throws {@link Vapi.BadRequestError}
      * @throws {@link Vapi.NotFoundError}
      *
      * @example
@@ -251,6 +252,8 @@ export class ProviderResourcesClient {
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
+                case 400:
+                    throw new Vapi.BadRequestError(_response.error.body as unknown, _response.rawResponse);
                 case 404:
                     throw new Vapi.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 default:
@@ -276,6 +279,7 @@ export class ProviderResourcesClient {
      * @param {Vapi.ProviderResourceControllerDeleteProviderResourceRequest} request
      * @param {ProviderResourcesClient.RequestOptions} requestOptions - Request-specific configuration.
      *
+     * @throws {@link Vapi.BadRequestError}
      * @throws {@link Vapi.NotFoundError}
      *
      * @example
@@ -327,6 +331,8 @@ export class ProviderResourcesClient {
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
+                case 400:
+                    throw new Vapi.BadRequestError(_response.error.body as unknown, _response.rawResponse);
                 case 404:
                     throw new Vapi.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 default:
@@ -352,6 +358,7 @@ export class ProviderResourcesClient {
      * @param {Vapi.ProviderResourceControllerUpdateProviderResourceRequest} request
      * @param {ProviderResourcesClient.RequestOptions} requestOptions - Request-specific configuration.
      *
+     * @throws {@link Vapi.BadRequestError}
      * @throws {@link Vapi.NotFoundError}
      *
      * @example
@@ -403,6 +410,8 @@ export class ProviderResourcesClient {
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
+                case 400:
+                    throw new Vapi.BadRequestError(_response.error.body as unknown, _response.rawResponse);
                 case 404:
                     throw new Vapi.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 default:

@@ -8,8 +8,21 @@ import type * as Vapi from "../index.js";
 export interface FallbackElevenLabsTranscriber {
     /** This is the model that will be used for the transcription. */
     model?: Vapi.FallbackElevenLabsTranscriberModel | undefined;
-    /** This is the language that will be used for the transcription. */
+    /**
+     * How ElevenLabs commits transcripts. Defaults to turn_prediction for scribe_v3_live and vad for other models.
+     * turn_prediction lets ElevenLabs' turn model decide the end of a turn (scribe_v3_live only).
+     * VAD parameters still apply as a silence fallback with turn_prediction.
+     * An explicit startSpeakingPlan.smartEndpointingPlan or enabled legacy smartEndpointingEnabled takes precedence over native turn endpointing.
+     * When native turn endpointing is active, startSpeakingPlan.customEndpointingRules and transcriptionEndpointingPlan delays are bypassed.
+     * Member/squad overrides inherit the model; if the effective model is not scribe_v3_live, an inherited native strategy is normalized to vad.
+     */
+    commitStrategy?: Vapi.FallbackElevenLabsTranscriberCommitStrategy | undefined;
+    /** Language for transcription. `multi` enables automatic code-switching on scribe_v3_live. */
     language?: Vapi.FallbackElevenLabsTranscriberLanguage | undefined;
+    /** Language detection hints for scribe_v3_live. Duplicates are removed; [] explicitly clears inherited hints. */
+    languages?: Vapi.FallbackElevenLabsTranscriberLanguagesItem[] | undefined;
+    /** Words or phrases to bias the transcription towards, such as product names. Supported on scribe_v2 (up to 100 terms of 50 characters each) and scribe_v2_realtime or scribe_v3_live (up to 50 terms of 20 characters each). Each term has at most 5 words and none of `< > { } [ ] \`. Adds ElevenLabs' keyterm prompting rate to the transcriber cost. */
+    keyterms?: string[] | undefined;
     /** This is the number of seconds of silence before VAD commits (0.3-3.0). */
     silenceThresholdSeconds?: number | undefined;
     /** This is the VAD sensitivity (0.1-0.9, lower indicates more sensitive). */

@@ -16,6 +16,8 @@ export const AnthropicModelModel = {
     ClaudeSonnet4520250929: "claude-sonnet-4-5-20250929",
     ClaudeSonnet46: "claude-sonnet-4-6",
     ClaudeSonnet5: "claude-sonnet-5",
+    ClaudeSonnet55: "claude-sonnet-5-5",
     ClaudeHaiku4520251001: "claude-haiku-4-5-20251001",
+    ClaudeHaiku55: "claude-haiku-5-5",
 } as const;
 export type AnthropicModelModel = (typeof AnthropicModelModel)[keyof typeof AnthropicModelModel];

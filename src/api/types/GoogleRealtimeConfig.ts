@@ -7,6 +7,11 @@ import type * as Vapi from "../index.js";
  */
 export interface GoogleRealtimeConfig {
     /**
+     * This is the speech configuration object that defines the voice settings to be used for the model's speech output.
+     * Only applicable with the Gemini Flash 2.0 Multimodal Live API.
+     */
+    speechConfig?: Vapi.GeminiMultimodalLiveSpeechConfig | undefined;
+    /**
      * This is the nucleus sampling parameter that controls the cumulative probability of tokens considered during text generation.
      * Only applicable with the Gemini Flash 2.0 Multimodal Live API.
      */
@@ -26,9 +31,4 @@ export interface GoogleRealtimeConfig {
      * Only applicable with the Gemini Flash 2.0 Multimodal Live API.
      */
     frequencyPenalty?: number | undefined;
-    /**
-     * This is the speech configuration object that defines the voice settings to be used for the model's speech output.
-     * Only applicable with the Gemini Flash 2.0 Multimodal Live API.
-     */
-    speechConfig?: Vapi.GeminiMultimodalLiveSpeechConfig | undefined;
 }

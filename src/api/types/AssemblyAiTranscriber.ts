@@ -8,10 +8,14 @@ import type * as Vapi from "../index.js";
 export interface AssemblyAiTranscriber {
     /** This is the language that will be set for the transcription. */
     language?: Vapi.AssemblyAiTranscriberLanguage | undefined;
+    realtimeUrl?: string | undefined;
+    wordBoost?: string[] | undefined;
+    endUtteranceSilenceThreshold?: number | undefined;
     /**
      * Transcripts below this confidence threshold will be discarded.
      *
-     * @default 0.4
+     * Defaults to 0.4 for legacy streaming models. Universal Pro models do not
+     * filter by confidence unless this field is explicitly set.
      */
     confidenceThreshold?: number | undefined;
     /**
@@ -51,47 +55,41 @@ export interface AssemblyAiTranscriber {
      */
     vadAssistedEndpointingEnabled?: boolean | undefined;
     /**
-     * This is the transcription mode used by the Universal Pro speech models. Only applies to `universal-3-5-pro` and `universal-3-6-pro`.
+     * This is the transcription mode used by the Universal Pro and AssemblyAI STT 3.7 speech models.
      *
      * @default 'balanced'
      */
     mode?: Vapi.AssemblyAiTranscriberMode | undefined;
-    /** This is a prompt that provides additional context to the transcription model. Only applies to `universal-3-5-pro` and `universal-3-6-pro`. */
+    /** This is a prompt that provides additional context to the transcription model. Only applies to the Universal Pro and AssemblyAI STT 3.7 models. */
     prompt?: string | undefined;
-    /** This is context about the voice agent that guides the transcription model. Only applies to `universal-3-5-pro` and `universal-3-6-pro`. */
+    /** This is context about the voice agent that guides the transcription model. Only applies to the Universal Pro and AssemblyAI STT 3.7 models. */
     agentContext?: string | undefined;
     /**
      * When true, the text the assistant just spoke is sent to AssemblyAI as `agent_context` after every assistant turn, replacing the previous value, so the user's reply is transcribed in the context of the question it answers.
      * `agentContext` still seeds the first turn. Text longer than 1750 characters keeps its last 1750 characters. Turns the user interrupted are not sent when the interruption is detected by voice activity (the default, `stopSpeakingPlan.numWords: 0`).
-     * Only applies to `universal-3-5-pro` and `universal-3-6-pro`.
+     * Only applies to the Universal Pro and AssemblyAI STT 3.7 models.
      *
      * @default false
      */
     agentContextAutoUpdateEnabled?: boolean | undefined;
     /**
-     * These are language codes used to steer automatic language detection. Only applies to `universal-3-5-pro` and `universal-3-6-pro`.
+     * These are language codes used to steer automatic language detection. Only applies to the Universal Pro and AssemblyAI STT 3.7 models.
      * `ur`, `ru`, `ko`, `ca`, `gl`, `ro`, `et`, `fa`, `yue`, `af`, `mr`, `zu`, `xh` and `nn` were added with `universal-3-6-pro`.
      */
     languageCodes?: Vapi.AssemblyAiTranscriberLanguageCodesItem[] | undefined;
     /**
      * This is the speech model used for the streaming session.
-     * Keyterms prompting is supported on universal-streaming-english, universal-3-5-pro and universal-3-6-pro.
-     * universal-3-6-pro is AssemblyAI's newest and most accurate voice-agent model.
+     * Keyterms prompting is supported on universal-streaming-english, the Universal Pro models, and both AssemblyAI STT 3.7 models.
+     * assemblyai-stt-3-7-realtime-agent is optimized for voice agents; assemblyai-stt-3-7-realtime is optimized for general real-time transcription.
      * @default 'universal-streaming-english'
      */
     speechModel?: Vapi.AssemblyAiTranscriberSpeechModel | undefined;
-    /** The WebSocket URL that the transcriber connects to. */
-    realtimeUrl?: string | undefined;
-    /** Add up to 2500 characters of custom vocabulary. */
-    wordBoost?: string[] | undefined;
     /**
      * Keyterms prompting improves recognition accuracy for specific words and phrases.
      * Can include up to 100 keyterms, each up to 50 characters.
-     * Costs an additional $0.04/hour on universal-streaming-english and is included at no extra cost on the Universal Pro models (universal-3-5-pro, universal-3-6-pro).
+     * Costs an additional $0.04/hour on universal-streaming-english and is included at no extra cost on the Universal Pro and AssemblyAI STT 3.7 models.
      */
     keytermsPrompt?: string[] | undefined;
-    /** The duration of the end utterance silence threshold in milliseconds. */
-    endUtteranceSilenceThreshold?: number | undefined;
     /**
      * Disable partial transcripts.
      * Set to `true` to not receive partial transcripts. Defaults to `false`.

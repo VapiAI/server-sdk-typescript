@@ -3,6 +3,7 @@
 import type * as Vapi from "../index.js";
 
 export type FallbackPlanVoicesItem =
+    | Vapi.FallbackPlanVoicesItem.AssemblyAi
     | Vapi.FallbackPlanVoicesItem.Azure
     | Vapi.FallbackPlanVoicesItem.Cartesia
     | Vapi.FallbackPlanVoicesItem.Hume
@@ -16,7 +17,6 @@ export type FallbackPlanVoicesItem =
     | Vapi.FallbackPlanVoicesItem.Wellsaid
     | Vapi.FallbackPlanVoicesItem.RimeAi
     | Vapi.FallbackPlanVoicesItem.SmallestAi
-    | Vapi.FallbackPlanVoicesItem.Tavus
     | Vapi.FallbackPlanVoicesItem.Neuphonic
     | Vapi.FallbackPlanVoicesItem.Sesame
     | Vapi.FallbackPlanVoicesItem.Inworld
@@ -24,6 +24,10 @@ export type FallbackPlanVoicesItem =
     | Vapi.FallbackPlanVoicesItem.Microsoft;
 
 export namespace FallbackPlanVoicesItem {
+    export interface AssemblyAi extends Vapi.FallbackAssemblyAiVoice {
+        provider: "assembly-ai";
+    }
+
     export interface Azure extends Vapi.FallbackAzureVoice {
         provider: "azure";
     }
@@ -74,10 +78,6 @@ export namespace FallbackPlanVoicesItem {
 
     export interface SmallestAi extends Vapi.FallbackSmallestAiVoice {
         provider: "smallest-ai";
-    }
-
-    export interface Tavus extends Vapi.FallbackTavusVoice {
-        provider: "tavus";
     }
 
     export interface Neuphonic extends Vapi.FallbackNeuphonicVoice {

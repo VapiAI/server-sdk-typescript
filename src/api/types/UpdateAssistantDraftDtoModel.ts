@@ -20,6 +20,8 @@ export type UpdateAssistantDraftDtoModel =
     | Vapi.UpdateAssistantDraftDtoModel.Openai
     | Vapi.UpdateAssistantDraftDtoModel.Openrouter
     | Vapi.UpdateAssistantDraftDtoModel.PerplexityAi
+    | Vapi.UpdateAssistantDraftDtoModel.Phonic
+    | Vapi.UpdateAssistantDraftDtoModel.RimeAi
     | Vapi.UpdateAssistantDraftDtoModel.TogetherAi
     | Vapi.UpdateAssistantDraftDtoModel.Xai
     | Vapi.UpdateAssistantDraftDtoModel.Vapi;
@@ -81,6 +83,14 @@ export namespace UpdateAssistantDraftDtoModel {
         provider: "perplexity-ai";
     }
 
+    export interface Phonic extends Vapi.PhonicModel {
+        provider: "phonic";
+    }
+
+    export interface RimeAi extends Vapi.RimeAiModel {
+        provider: "rime-ai";
+    }
+
     export interface TogetherAi extends Vapi.TogetherAiModel {
         provider: "together-ai";
     }
@@ -111,6 +121,8 @@ export namespace UpdateAssistantDraftDtoModel {
         | Vapi.UpdateAssistantDraftDtoModel.Openai
         | Vapi.UpdateAssistantDraftDtoModel.Openrouter
         | Vapi.UpdateAssistantDraftDtoModel.PerplexityAi
+        | Vapi.UpdateAssistantDraftDtoModel.Phonic
+        | Vapi.UpdateAssistantDraftDtoModel.RimeAi
         | Vapi.UpdateAssistantDraftDtoModel.TogetherAi
         | Vapi.UpdateAssistantDraftDtoModel.Xai
         | Vapi.UpdateAssistantDraftDtoModel.Vapi;
