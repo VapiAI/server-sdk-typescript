@@ -6,6 +6,9 @@
  * Number Type columns are columns where the rows store Number data
  */
 export const JsonQueryOnCallTableWithNumberTypeColumnColumn = {
+    AverageGptLiveHandoffLatency: "averageGptLiveHandoffLatency",
+    AverageGptLiveReasonerStepLatency: "averageGptLiveReasonerStepLatency",
+    AverageGptLiveToolLatency: "averageGptLiveToolLatency",
     Cost: "cost",
     Duration: "duration",
     AverageModelLatency: "averageModelLatency",

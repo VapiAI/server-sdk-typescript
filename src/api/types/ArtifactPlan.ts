@@ -46,6 +46,11 @@ export interface ArtifactPlan {
      * @default false
      */
     videoRecordingEnabled?: boolean | undefined;
+    /**
+     * Resolution of web call video recordings. Defaults to `720p`.
+     * Older web SDKs still use `720p` when retrying from the client.
+     */
+    videoRecordingResolution?: Vapi.ArtifactPlanVideoRecordingResolution | undefined;
     /** This determines whether the artifact contains the full message history, even after handoff context engineering. Defaults to false. */
     fullMessageHistoryEnabled?: boolean | undefined;
     /**

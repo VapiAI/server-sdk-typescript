@@ -15,6 +15,10 @@ export interface CreateTrafficAllocationDto {
     allocationIntent?: Vapi.CreateTrafficAllocationDtoAllocationIntent;
     /** The versions to split calls across. Omit to stop splitting (with allocationIntent 'follow-latest'). Order in this array is the selection order (position). */
     targets?: Vapi.CreateTrafficAllocationTargetDto[];
+    /** Whether repeat callers stick to one version. When true, callers with a stable identity (phone number or SIP username) always reach the same version within a given split. Set false to draw a fresh random selection for every call, for example when testing a split or when transferred calls share one line. When omitted, keeps the setting of this assistant's most recent explicit allocation, including after a split was stopped (true if it has never had one). Send true to reset it. Only valid on explicit allocations. */
+    repeatCallerStickiness?: boolean;
+    /** What identifies a repeat caller under this allocation. Defaults to the caller ID (phone number, or SIP username). Set a 'sip-header' or 'variable' source when your telephony bridges calls so that every call arrives with the same caller ID, which would otherwise send every call to one version. Has no effect while repeatCallerStickiness is false. When omitted, keeps the setting of this assistant's most recent explicit allocation, including after a split was stopped (the caller ID if it has never had one). Send type 'caller-id' to reset it. Only valid on explicit allocations. */
+    identitySource?: Vapi.TrafficAllocationIdentitySource;
     /** Optional concurrency guard. Omit it and the write applies unconditionally (last write wins, matching every other Vapi update surface). Provide the id of the allocation you last read and the write applies only while that allocation is still governing; any mismatch is a 409 carrying the actual current id. */
     expectedCurrentAllocationId?: string;
     /** An optional note explaining why you made this change. */

@@ -68,6 +68,8 @@ describe("SimulationPersonalitiesClient", () => {
                                             target: { position: -1 },
                                         },
                                     ],
+                                    message:
+                                        "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                 },
                             },
                         ],
@@ -93,9 +95,8 @@ describe("SimulationPersonalitiesClient", () => {
                         model: "claude-3-opus-20240229",
                     },
                     voice: {
-                        provider: "azure",
+                        provider: "assembly-ai",
                         cachingEnabled: true,
-                        voiceId: "andrew",
                         chunkPlan: {
                             enabled: true,
                             minCharacters: 30,
@@ -120,9 +121,8 @@ describe("SimulationPersonalitiesClient", () => {
                         fallbackPlan: {
                             voices: [
                                 {
-                                    provider: "azure",
+                                    provider: "assembly-ai",
                                     cachingEnabled: true,
-                                    voiceId: "andrew",
                                     chunkPlan: {
                                         enabled: true,
                                         minCharacters: 30,
@@ -218,6 +218,8 @@ describe("SimulationPersonalitiesClient", () => {
                                                     target: { position: -1 },
                                                 },
                                             ],
+                                            message:
+                                                "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                         },
                                     },
                                 },
@@ -234,9 +236,8 @@ describe("SimulationPersonalitiesClient", () => {
                             message:
                                 "For quality purposes, this call may be recorded. Please stay on the line if you agree or end the call if you do not consent.",
                             voice: {
-                                provider: "azure",
+                                provider: "assembly-ai",
                                 cachingEnabled: true,
-                                voiceId: "andrew",
                                 chunkPlan: {
                                     enabled: true,
                                     minCharacters: 30,
@@ -261,9 +262,8 @@ describe("SimulationPersonalitiesClient", () => {
                                 fallbackPlan: {
                                     voices: [
                                         {
-                                            provider: "azure",
+                                            provider: "assembly-ai",
                                             cachingEnabled: true,
-                                            voiceId: "andrew",
                                             chunkPlan: {
                                                 enabled: true,
                                                 minCharacters: 30,
@@ -294,6 +294,7 @@ describe("SimulationPersonalitiesClient", () => {
                     },
                     metadata: { key: "value" },
                     backgroundSpeechDenoisingPlan: {
+                        smartDenoisingPlan: { intensity: 100 },
                         fourierDenoisingPlan: {
                             mediaDetectionEnabled: true,
                             staticThreshold: -35,
@@ -499,6 +500,8 @@ describe("SimulationPersonalitiesClient", () => {
                                             },
                                         },
                                     ],
+                                    message:
+                                        "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                 },
                             },
                         ],
@@ -534,9 +537,8 @@ describe("SimulationPersonalitiesClient", () => {
                         model: "claude-3-opus-20240229",
                     },
                     voice: {
-                        provider: "azure",
+                        provider: "assembly-ai",
                         cachingEnabled: true,
-                        voiceId: "andrew",
                         chunkPlan: {
                             enabled: true,
                             minCharacters: 30,
@@ -564,9 +566,8 @@ describe("SimulationPersonalitiesClient", () => {
                         fallbackPlan: {
                             voices: [
                                 {
-                                    provider: "azure",
+                                    provider: "assembly-ai",
                                     cachingEnabled: true,
-                                    voiceId: "andrew",
                                     chunkPlan: {
                                         enabled: true,
                                         minCharacters: 30,
@@ -696,6 +697,8 @@ describe("SimulationPersonalitiesClient", () => {
                                                     },
                                                 },
                                             ],
+                                            message:
+                                                "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                         },
                                     },
                                 },
@@ -712,9 +715,8 @@ describe("SimulationPersonalitiesClient", () => {
                             message:
                                 "For quality purposes, this call may be recorded. Please stay on the line if you agree or end the call if you do not consent.",
                             voice: {
-                                provider: "azure",
+                                provider: "assembly-ai",
                                 cachingEnabled: true,
-                                voiceId: "andrew",
                                 chunkPlan: {
                                     enabled: true,
                                     minCharacters: 30,
@@ -742,9 +744,8 @@ describe("SimulationPersonalitiesClient", () => {
                                 fallbackPlan: {
                                     voices: [
                                         {
-                                            provider: "azure",
+                                            provider: "assembly-ai",
                                             cachingEnabled: true,
-                                            voiceId: "andrew",
                                             chunkPlan: {
                                                 enabled: true,
                                                 minCharacters: 30,
@@ -780,6 +781,9 @@ describe("SimulationPersonalitiesClient", () => {
                         key: "value",
                     },
                     backgroundSpeechDenoisingPlan: {
+                        smartDenoisingPlan: {
+                            intensity: 100,
+                        },
                         fourierDenoisingPlan: {
                             mediaDetectionEnabled: true,
                             staticThreshold: -35,
@@ -951,10 +955,7 @@ describe("SimulationPersonalitiesClient", () => {
                     agentContextAutoUpdateEnabled: true,
                     languageCodes: ["en"],
                     speechModel: "universal-streaming-english",
-                    realtimeUrl: "realtimeUrl",
-                    wordBoost: ["wordBoost"],
                     keytermsPrompt: ["keytermsPrompt"],
-                    endUtteranceSilenceThreshold: 1.1,
                     disablePartialTranscripts: true,
                     fallbackPlan: {
                         transcribers: [
@@ -1000,6 +1001,8 @@ describe("SimulationPersonalitiesClient", () => {
                                         target: { position: -1 },
                                     },
                                 ],
+                                message:
+                                    "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                             },
                         },
                     ],
@@ -1025,6 +1028,7 @@ describe("SimulationPersonalitiesClient", () => {
                         },
                     },
                     model: "claude-3-opus-20240229",
+                    reasoningEffort: "none",
                     thinking: { type: "enabled", budgetTokens: 1.1 },
                     temperature: 1.1,
                     maxTokens: 1.1,
@@ -1032,9 +1036,11 @@ describe("SimulationPersonalitiesClient", () => {
                     numFastTurns: 1.1,
                 },
                 voice: {
-                    provider: "azure",
+                    provider: "assembly-ai",
                     cachingEnabled: true,
-                    voiceId: "andrew",
+                    voiceId: "voiceId",
+                    model: "assemblyai-tts-1",
+                    language: "en",
                     chunkPlan: {
                         enabled: true,
                         minCharacters: 30,
@@ -1056,13 +1062,11 @@ describe("SimulationPersonalitiesClient", () => {
                         ],
                         formatPlan: { enabled: true, numberToDigitsCutoff: 2025 },
                     },
-                    speed: 1.1,
                     fallbackPlan: {
                         voices: [
                             {
-                                provider: "azure",
+                                provider: "assembly-ai",
                                 cachingEnabled: true,
-                                voiceId: "andrew",
                                 chunkPlan: {
                                     enabled: true,
                                     minCharacters: 30,
@@ -1165,6 +1169,8 @@ describe("SimulationPersonalitiesClient", () => {
                                                 target: { position: -1 },
                                             },
                                         ],
+                                        message:
+                                            "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                     },
                                 },
                             },
@@ -1183,9 +1189,8 @@ describe("SimulationPersonalitiesClient", () => {
                         message:
                             "For quality purposes, this call may be recorded. Please stay on the line if you agree or end the call if you do not consent.",
                         voice: {
-                            provider: "azure",
+                            provider: "assembly-ai",
                             cachingEnabled: true,
-                            voiceId: "andrew",
                             chunkPlan: {
                                 enabled: true,
                                 minCharacters: 30,
@@ -1210,9 +1215,8 @@ describe("SimulationPersonalitiesClient", () => {
                             fallbackPlan: {
                                 voices: [
                                     {
-                                        provider: "azure",
+                                        provider: "assembly-ai",
                                         cachingEnabled: true,
-                                        voiceId: "andrew",
                                         chunkPlan: {
                                             enabled: true,
                                             minCharacters: 30,
@@ -1243,6 +1247,7 @@ describe("SimulationPersonalitiesClient", () => {
                 },
                 metadata: { key: "value" },
                 backgroundSpeechDenoisingPlan: {
+                    smartDenoisingPlan: { intensity: 100 },
                     fourierDenoisingPlan: {
                         mediaDetectionEnabled: true,
                         staticThreshold: -35,
@@ -1256,6 +1261,7 @@ describe("SimulationPersonalitiesClient", () => {
                     recordingFormat: "wav;l16",
                     recordingUseCustomStorageEnabled: true,
                     videoRecordingEnabled: false,
+                    videoRecordingResolution: "720p",
                     fullMessageHistoryEnabled: false,
                     pcapEnabled: true,
                     pcapS3PathPrefix: "/pcaps",
@@ -1372,7 +1378,13 @@ describe("SimulationPersonalitiesClient", () => {
                         excludedStatusCodes: [{ key: "value" }, { key: "value" }, { key: "value" }, { key: "value" }],
                     },
                 },
-                keypadInputPlan: { enabled: true, timeoutSeconds: 1.1, delimiters: "#" },
+                keypadInputPlan: {
+                    variableName: "variableName",
+                    enabled: true,
+                    timeoutSeconds: 1.1,
+                    delimiters: "#",
+                    triggerResponseEnabled: true,
+                },
             },
             path: "path",
         };
@@ -1412,10 +1424,7 @@ describe("SimulationPersonalitiesClient", () => {
                     agentContextAutoUpdateEnabled: true,
                     languageCodes: ["en"],
                     speechModel: "universal-streaming-english",
-                    realtimeUrl: "realtimeUrl",
-                    wordBoost: ["wordBoost"],
                     keytermsPrompt: ["keytermsPrompt"],
-                    endUtteranceSilenceThreshold: 1.1,
                     disablePartialTranscripts: true,
                     fallbackPlan: {
                         transcribers: [
@@ -1483,6 +1492,8 @@ describe("SimulationPersonalitiesClient", () => {
                                         },
                                     },
                                 ],
+                                message:
+                                    "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                             },
                         },
                     ],
@@ -1523,6 +1534,7 @@ describe("SimulationPersonalitiesClient", () => {
                         },
                     },
                     model: "claude-3-opus-20240229",
+                    reasoningEffort: "none",
                     thinking: {
                         type: "enabled",
                         budgetTokens: 1.1,
@@ -1533,9 +1545,11 @@ describe("SimulationPersonalitiesClient", () => {
                     numFastTurns: 1.1,
                 },
                 voice: {
-                    provider: "azure",
+                    provider: "assembly-ai",
                     cachingEnabled: true,
-                    voiceId: "andrew",
+                    voiceId: "voiceId",
+                    model: "assemblyai-tts-1",
+                    language: "en",
                     chunkPlan: {
                         enabled: true,
                         minCharacters: 30,
@@ -1560,13 +1574,11 @@ describe("SimulationPersonalitiesClient", () => {
                             numberToDigitsCutoff: 2025,
                         },
                     },
-                    speed: 1.1,
                     fallbackPlan: {
                         voices: [
                             {
-                                provider: "azure",
+                                provider: "assembly-ai",
                                 cachingEnabled: true,
-                                voiceId: "andrew",
                                 chunkPlan: {
                                     enabled: true,
                                     minCharacters: 30,
@@ -1702,6 +1714,8 @@ describe("SimulationPersonalitiesClient", () => {
                                                 },
                                             },
                                         ],
+                                        message:
+                                            "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                     },
                                 },
                             },
@@ -1720,9 +1734,8 @@ describe("SimulationPersonalitiesClient", () => {
                         message:
                             "For quality purposes, this call may be recorded. Please stay on the line if you agree or end the call if you do not consent.",
                         voice: {
-                            provider: "azure",
+                            provider: "assembly-ai",
                             cachingEnabled: true,
-                            voiceId: "andrew",
                             chunkPlan: {
                                 enabled: true,
                                 minCharacters: 30,
@@ -1750,9 +1763,8 @@ describe("SimulationPersonalitiesClient", () => {
                             fallbackPlan: {
                                 voices: [
                                     {
-                                        provider: "azure",
+                                        provider: "assembly-ai",
                                         cachingEnabled: true,
-                                        voiceId: "andrew",
                                         chunkPlan: {
                                             enabled: true,
                                             minCharacters: 30,
@@ -1788,6 +1800,9 @@ describe("SimulationPersonalitiesClient", () => {
                     key: "value",
                 },
                 backgroundSpeechDenoisingPlan: {
+                    smartDenoisingPlan: {
+                        intensity: 100,
+                    },
                     fourierDenoisingPlan: {
                         mediaDetectionEnabled: true,
                         staticThreshold: -35,
@@ -1801,6 +1816,7 @@ describe("SimulationPersonalitiesClient", () => {
                     recordingFormat: "wav;l16",
                     recordingUseCustomStorageEnabled: true,
                     videoRecordingEnabled: false,
+                    videoRecordingResolution: "720p",
                     fullMessageHistoryEnabled: false,
                     pcapEnabled: true,
                     pcapS3PathPrefix: "/pcaps",
@@ -1962,9 +1978,11 @@ describe("SimulationPersonalitiesClient", () => {
                     },
                 },
                 keypadInputPlan: {
+                    variableName: "variableName",
                     enabled: true,
                     timeoutSeconds: 1.1,
                     delimiters: "#",
+                    triggerResponseEnabled: true,
                 },
             },
             path: "path",
@@ -1997,10 +2015,7 @@ describe("SimulationPersonalitiesClient", () => {
                     agentContextAutoUpdateEnabled: true,
                     languageCodes: ["en"],
                     speechModel: "universal-streaming-english",
-                    realtimeUrl: "realtimeUrl",
-                    wordBoost: ["wordBoost"],
                     keytermsPrompt: ["keytermsPrompt"],
-                    endUtteranceSilenceThreshold: 1.1,
                     disablePartialTranscripts: true,
                     fallbackPlan: {
                         transcribers: [
@@ -2046,6 +2061,8 @@ describe("SimulationPersonalitiesClient", () => {
                                         target: { position: -1 },
                                     },
                                 ],
+                                message:
+                                    "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                             },
                         },
                     ],
@@ -2071,6 +2088,7 @@ describe("SimulationPersonalitiesClient", () => {
                         },
                     },
                     model: "claude-3-opus-20240229",
+                    reasoningEffort: "none",
                     thinking: { type: "enabled", budgetTokens: 1.1 },
                     temperature: 1.1,
                     maxTokens: 1.1,
@@ -2078,9 +2096,11 @@ describe("SimulationPersonalitiesClient", () => {
                     numFastTurns: 1.1,
                 },
                 voice: {
-                    provider: "azure",
+                    provider: "assembly-ai",
                     cachingEnabled: true,
-                    voiceId: "andrew",
+                    voiceId: "voiceId",
+                    model: "assemblyai-tts-1",
+                    language: "en",
                     chunkPlan: {
                         enabled: true,
                         minCharacters: 30,
@@ -2102,13 +2122,11 @@ describe("SimulationPersonalitiesClient", () => {
                         ],
                         formatPlan: { enabled: true, numberToDigitsCutoff: 2025 },
                     },
-                    speed: 1.1,
                     fallbackPlan: {
                         voices: [
                             {
-                                provider: "azure",
+                                provider: "assembly-ai",
                                 cachingEnabled: true,
-                                voiceId: "andrew",
                                 chunkPlan: {
                                     enabled: true,
                                     minCharacters: 30,
@@ -2211,6 +2229,8 @@ describe("SimulationPersonalitiesClient", () => {
                                                 target: { position: -1 },
                                             },
                                         ],
+                                        message:
+                                            "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                     },
                                 },
                             },
@@ -2229,9 +2249,8 @@ describe("SimulationPersonalitiesClient", () => {
                         message:
                             "For quality purposes, this call may be recorded. Please stay on the line if you agree or end the call if you do not consent.",
                         voice: {
-                            provider: "azure",
+                            provider: "assembly-ai",
                             cachingEnabled: true,
-                            voiceId: "andrew",
                             chunkPlan: {
                                 enabled: true,
                                 minCharacters: 30,
@@ -2256,9 +2275,8 @@ describe("SimulationPersonalitiesClient", () => {
                             fallbackPlan: {
                                 voices: [
                                     {
-                                        provider: "azure",
+                                        provider: "assembly-ai",
                                         cachingEnabled: true,
-                                        voiceId: "andrew",
                                         chunkPlan: {
                                             enabled: true,
                                             minCharacters: 30,
@@ -2289,6 +2307,7 @@ describe("SimulationPersonalitiesClient", () => {
                 },
                 metadata: { key: "value" },
                 backgroundSpeechDenoisingPlan: {
+                    smartDenoisingPlan: { intensity: 100 },
                     fourierDenoisingPlan: {
                         mediaDetectionEnabled: true,
                         staticThreshold: -35,
@@ -2302,6 +2321,7 @@ describe("SimulationPersonalitiesClient", () => {
                     recordingFormat: "wav;l16",
                     recordingUseCustomStorageEnabled: true,
                     videoRecordingEnabled: false,
+                    videoRecordingResolution: "720p",
                     fullMessageHistoryEnabled: false,
                     pcapEnabled: true,
                     pcapS3PathPrefix: "/pcaps",
@@ -2418,7 +2438,13 @@ describe("SimulationPersonalitiesClient", () => {
                         excludedStatusCodes: [{ key: "value" }, { key: "value" }, { key: "value" }, { key: "value" }],
                     },
                 },
-                keypadInputPlan: { enabled: true, timeoutSeconds: 1.1, delimiters: "#" },
+                keypadInputPlan: {
+                    variableName: "variableName",
+                    enabled: true,
+                    timeoutSeconds: 1.1,
+                    delimiters: "#",
+                    triggerResponseEnabled: true,
+                },
             },
             path: "path",
         };
@@ -2456,10 +2482,7 @@ describe("SimulationPersonalitiesClient", () => {
                     agentContextAutoUpdateEnabled: true,
                     languageCodes: ["en"],
                     speechModel: "universal-streaming-english",
-                    realtimeUrl: "realtimeUrl",
-                    wordBoost: ["wordBoost"],
                     keytermsPrompt: ["keytermsPrompt"],
-                    endUtteranceSilenceThreshold: 1.1,
                     disablePartialTranscripts: true,
                     fallbackPlan: {
                         transcribers: [
@@ -2527,6 +2550,8 @@ describe("SimulationPersonalitiesClient", () => {
                                         },
                                     },
                                 ],
+                                message:
+                                    "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                             },
                         },
                     ],
@@ -2567,6 +2592,7 @@ describe("SimulationPersonalitiesClient", () => {
                         },
                     },
                     model: "claude-3-opus-20240229",
+                    reasoningEffort: "none",
                     thinking: {
                         type: "enabled",
                         budgetTokens: 1.1,
@@ -2577,9 +2603,11 @@ describe("SimulationPersonalitiesClient", () => {
                     numFastTurns: 1.1,
                 },
                 voice: {
-                    provider: "azure",
+                    provider: "assembly-ai",
                     cachingEnabled: true,
-                    voiceId: "andrew",
+                    voiceId: "voiceId",
+                    model: "assemblyai-tts-1",
+                    language: "en",
                     chunkPlan: {
                         enabled: true,
                         minCharacters: 30,
@@ -2604,13 +2632,11 @@ describe("SimulationPersonalitiesClient", () => {
                             numberToDigitsCutoff: 2025,
                         },
                     },
-                    speed: 1.1,
                     fallbackPlan: {
                         voices: [
                             {
-                                provider: "azure",
+                                provider: "assembly-ai",
                                 cachingEnabled: true,
-                                voiceId: "andrew",
                                 chunkPlan: {
                                     enabled: true,
                                     minCharacters: 30,
@@ -2746,6 +2772,8 @@ describe("SimulationPersonalitiesClient", () => {
                                                 },
                                             },
                                         ],
+                                        message:
+                                            "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                     },
                                 },
                             },
@@ -2764,9 +2792,8 @@ describe("SimulationPersonalitiesClient", () => {
                         message:
                             "For quality purposes, this call may be recorded. Please stay on the line if you agree or end the call if you do not consent.",
                         voice: {
-                            provider: "azure",
+                            provider: "assembly-ai",
                             cachingEnabled: true,
-                            voiceId: "andrew",
                             chunkPlan: {
                                 enabled: true,
                                 minCharacters: 30,
@@ -2794,9 +2821,8 @@ describe("SimulationPersonalitiesClient", () => {
                             fallbackPlan: {
                                 voices: [
                                     {
-                                        provider: "azure",
+                                        provider: "assembly-ai",
                                         cachingEnabled: true,
-                                        voiceId: "andrew",
                                         chunkPlan: {
                                             enabled: true,
                                             minCharacters: 30,
@@ -2832,6 +2858,9 @@ describe("SimulationPersonalitiesClient", () => {
                     key: "value",
                 },
                 backgroundSpeechDenoisingPlan: {
+                    smartDenoisingPlan: {
+                        intensity: 100,
+                    },
                     fourierDenoisingPlan: {
                         mediaDetectionEnabled: true,
                         staticThreshold: -35,
@@ -2845,6 +2874,7 @@ describe("SimulationPersonalitiesClient", () => {
                     recordingFormat: "wav;l16",
                     recordingUseCustomStorageEnabled: true,
                     videoRecordingEnabled: false,
+                    videoRecordingResolution: "720p",
                     fullMessageHistoryEnabled: false,
                     pcapEnabled: true,
                     pcapS3PathPrefix: "/pcaps",
@@ -3006,9 +3036,11 @@ describe("SimulationPersonalitiesClient", () => {
                     },
                 },
                 keypadInputPlan: {
+                    variableName: "variableName",
                     enabled: true,
                     timeoutSeconds: 1.1,
                     delimiters: "#",
+                    triggerResponseEnabled: true,
                 },
             },
             path: "path",
@@ -3041,10 +3073,7 @@ describe("SimulationPersonalitiesClient", () => {
                     agentContextAutoUpdateEnabled: true,
                     languageCodes: ["en"],
                     speechModel: "universal-streaming-english",
-                    realtimeUrl: "realtimeUrl",
-                    wordBoost: ["wordBoost"],
                     keytermsPrompt: ["keytermsPrompt"],
-                    endUtteranceSilenceThreshold: 1.1,
                     disablePartialTranscripts: true,
                     fallbackPlan: {
                         transcribers: [
@@ -3090,6 +3119,8 @@ describe("SimulationPersonalitiesClient", () => {
                                         target: { position: -1 },
                                     },
                                 ],
+                                message:
+                                    "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                             },
                         },
                     ],
@@ -3115,6 +3146,7 @@ describe("SimulationPersonalitiesClient", () => {
                         },
                     },
                     model: "claude-3-opus-20240229",
+                    reasoningEffort: "none",
                     thinking: { type: "enabled", budgetTokens: 1.1 },
                     temperature: 1.1,
                     maxTokens: 1.1,
@@ -3122,9 +3154,11 @@ describe("SimulationPersonalitiesClient", () => {
                     numFastTurns: 1.1,
                 },
                 voice: {
-                    provider: "azure",
+                    provider: "assembly-ai",
                     cachingEnabled: true,
-                    voiceId: "andrew",
+                    voiceId: "voiceId",
+                    model: "assemblyai-tts-1",
+                    language: "en",
                     chunkPlan: {
                         enabled: true,
                         minCharacters: 30,
@@ -3146,13 +3180,11 @@ describe("SimulationPersonalitiesClient", () => {
                         ],
                         formatPlan: { enabled: true, numberToDigitsCutoff: 2025 },
                     },
-                    speed: 1.1,
                     fallbackPlan: {
                         voices: [
                             {
-                                provider: "azure",
+                                provider: "assembly-ai",
                                 cachingEnabled: true,
-                                voiceId: "andrew",
                                 chunkPlan: {
                                     enabled: true,
                                     minCharacters: 30,
@@ -3255,6 +3287,8 @@ describe("SimulationPersonalitiesClient", () => {
                                                 target: { position: -1 },
                                             },
                                         ],
+                                        message:
+                                            "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                     },
                                 },
                             },
@@ -3273,9 +3307,8 @@ describe("SimulationPersonalitiesClient", () => {
                         message:
                             "For quality purposes, this call may be recorded. Please stay on the line if you agree or end the call if you do not consent.",
                         voice: {
-                            provider: "azure",
+                            provider: "assembly-ai",
                             cachingEnabled: true,
-                            voiceId: "andrew",
                             chunkPlan: {
                                 enabled: true,
                                 minCharacters: 30,
@@ -3300,9 +3333,8 @@ describe("SimulationPersonalitiesClient", () => {
                             fallbackPlan: {
                                 voices: [
                                     {
-                                        provider: "azure",
+                                        provider: "assembly-ai",
                                         cachingEnabled: true,
-                                        voiceId: "andrew",
                                         chunkPlan: {
                                             enabled: true,
                                             minCharacters: 30,
@@ -3333,6 +3365,7 @@ describe("SimulationPersonalitiesClient", () => {
                 },
                 metadata: { key: "value" },
                 backgroundSpeechDenoisingPlan: {
+                    smartDenoisingPlan: { intensity: 100 },
                     fourierDenoisingPlan: {
                         mediaDetectionEnabled: true,
                         staticThreshold: -35,
@@ -3346,6 +3379,7 @@ describe("SimulationPersonalitiesClient", () => {
                     recordingFormat: "wav;l16",
                     recordingUseCustomStorageEnabled: true,
                     videoRecordingEnabled: false,
+                    videoRecordingResolution: "720p",
                     fullMessageHistoryEnabled: false,
                     pcapEnabled: true,
                     pcapS3PathPrefix: "/pcaps",
@@ -3462,7 +3496,13 @@ describe("SimulationPersonalitiesClient", () => {
                         excludedStatusCodes: [{ key: "value" }, { key: "value" }, { key: "value" }, { key: "value" }],
                     },
                 },
-                keypadInputPlan: { enabled: true, timeoutSeconds: 1.1, delimiters: "#" },
+                keypadInputPlan: {
+                    variableName: "variableName",
+                    enabled: true,
+                    timeoutSeconds: 1.1,
+                    delimiters: "#",
+                    triggerResponseEnabled: true,
+                },
             },
             path: "path",
         };
@@ -3500,10 +3540,7 @@ describe("SimulationPersonalitiesClient", () => {
                     agentContextAutoUpdateEnabled: true,
                     languageCodes: ["en"],
                     speechModel: "universal-streaming-english",
-                    realtimeUrl: "realtimeUrl",
-                    wordBoost: ["wordBoost"],
                     keytermsPrompt: ["keytermsPrompt"],
-                    endUtteranceSilenceThreshold: 1.1,
                     disablePartialTranscripts: true,
                     fallbackPlan: {
                         transcribers: [
@@ -3571,6 +3608,8 @@ describe("SimulationPersonalitiesClient", () => {
                                         },
                                     },
                                 ],
+                                message:
+                                    "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                             },
                         },
                     ],
@@ -3611,6 +3650,7 @@ describe("SimulationPersonalitiesClient", () => {
                         },
                     },
                     model: "claude-3-opus-20240229",
+                    reasoningEffort: "none",
                     thinking: {
                         type: "enabled",
                         budgetTokens: 1.1,
@@ -3621,9 +3661,11 @@ describe("SimulationPersonalitiesClient", () => {
                     numFastTurns: 1.1,
                 },
                 voice: {
-                    provider: "azure",
+                    provider: "assembly-ai",
                     cachingEnabled: true,
-                    voiceId: "andrew",
+                    voiceId: "voiceId",
+                    model: "assemblyai-tts-1",
+                    language: "en",
                     chunkPlan: {
                         enabled: true,
                         minCharacters: 30,
@@ -3648,13 +3690,11 @@ describe("SimulationPersonalitiesClient", () => {
                             numberToDigitsCutoff: 2025,
                         },
                     },
-                    speed: 1.1,
                     fallbackPlan: {
                         voices: [
                             {
-                                provider: "azure",
+                                provider: "assembly-ai",
                                 cachingEnabled: true,
-                                voiceId: "andrew",
                                 chunkPlan: {
                                     enabled: true,
                                     minCharacters: 30,
@@ -3790,6 +3830,8 @@ describe("SimulationPersonalitiesClient", () => {
                                                 },
                                             },
                                         ],
+                                        message:
+                                            "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                     },
                                 },
                             },
@@ -3808,9 +3850,8 @@ describe("SimulationPersonalitiesClient", () => {
                         message:
                             "For quality purposes, this call may be recorded. Please stay on the line if you agree or end the call if you do not consent.",
                         voice: {
-                            provider: "azure",
+                            provider: "assembly-ai",
                             cachingEnabled: true,
-                            voiceId: "andrew",
                             chunkPlan: {
                                 enabled: true,
                                 minCharacters: 30,
@@ -3838,9 +3879,8 @@ describe("SimulationPersonalitiesClient", () => {
                             fallbackPlan: {
                                 voices: [
                                     {
-                                        provider: "azure",
+                                        provider: "assembly-ai",
                                         cachingEnabled: true,
-                                        voiceId: "andrew",
                                         chunkPlan: {
                                             enabled: true,
                                             minCharacters: 30,
@@ -3876,6 +3916,9 @@ describe("SimulationPersonalitiesClient", () => {
                     key: "value",
                 },
                 backgroundSpeechDenoisingPlan: {
+                    smartDenoisingPlan: {
+                        intensity: 100,
+                    },
                     fourierDenoisingPlan: {
                         mediaDetectionEnabled: true,
                         staticThreshold: -35,
@@ -3889,6 +3932,7 @@ describe("SimulationPersonalitiesClient", () => {
                     recordingFormat: "wav;l16",
                     recordingUseCustomStorageEnabled: true,
                     videoRecordingEnabled: false,
+                    videoRecordingResolution: "720p",
                     fullMessageHistoryEnabled: false,
                     pcapEnabled: true,
                     pcapS3PathPrefix: "/pcaps",
@@ -4050,9 +4094,11 @@ describe("SimulationPersonalitiesClient", () => {
                     },
                 },
                 keypadInputPlan: {
+                    variableName: "variableName",
                     enabled: true,
                     timeoutSeconds: 1.1,
                     delimiters: "#",
+                    triggerResponseEnabled: true,
                 },
             },
             path: "path",
@@ -4106,10 +4152,7 @@ describe("SimulationPersonalitiesClient", () => {
                     agentContextAutoUpdateEnabled: true,
                     languageCodes: ["en"],
                     speechModel: "universal-streaming-english",
-                    realtimeUrl: "realtimeUrl",
-                    wordBoost: ["wordBoost"],
                     keytermsPrompt: ["keytermsPrompt"],
-                    endUtteranceSilenceThreshold: 1.1,
                     disablePartialTranscripts: true,
                     fallbackPlan: {
                         transcribers: [
@@ -4155,6 +4198,8 @@ describe("SimulationPersonalitiesClient", () => {
                                         target: { position: -1 },
                                     },
                                 ],
+                                message:
+                                    "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                             },
                         },
                     ],
@@ -4180,6 +4225,7 @@ describe("SimulationPersonalitiesClient", () => {
                         },
                     },
                     model: "claude-3-opus-20240229",
+                    reasoningEffort: "none",
                     thinking: { type: "enabled", budgetTokens: 1.1 },
                     temperature: 1.1,
                     maxTokens: 1.1,
@@ -4187,9 +4233,11 @@ describe("SimulationPersonalitiesClient", () => {
                     numFastTurns: 1.1,
                 },
                 voice: {
-                    provider: "azure",
+                    provider: "assembly-ai",
                     cachingEnabled: true,
-                    voiceId: "andrew",
+                    voiceId: "voiceId",
+                    model: "assemblyai-tts-1",
+                    language: "en",
                     chunkPlan: {
                         enabled: true,
                         minCharacters: 30,
@@ -4211,13 +4259,11 @@ describe("SimulationPersonalitiesClient", () => {
                         ],
                         formatPlan: { enabled: true, numberToDigitsCutoff: 2025 },
                     },
-                    speed: 1.1,
                     fallbackPlan: {
                         voices: [
                             {
-                                provider: "azure",
+                                provider: "assembly-ai",
                                 cachingEnabled: true,
-                                voiceId: "andrew",
                                 chunkPlan: {
                                     enabled: true,
                                     minCharacters: 30,
@@ -4320,6 +4366,8 @@ describe("SimulationPersonalitiesClient", () => {
                                                 target: { position: -1 },
                                             },
                                         ],
+                                        message:
+                                            "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                     },
                                 },
                             },
@@ -4338,9 +4386,8 @@ describe("SimulationPersonalitiesClient", () => {
                         message:
                             "For quality purposes, this call may be recorded. Please stay on the line if you agree or end the call if you do not consent.",
                         voice: {
-                            provider: "azure",
+                            provider: "assembly-ai",
                             cachingEnabled: true,
-                            voiceId: "andrew",
                             chunkPlan: {
                                 enabled: true,
                                 minCharacters: 30,
@@ -4365,9 +4412,8 @@ describe("SimulationPersonalitiesClient", () => {
                             fallbackPlan: {
                                 voices: [
                                     {
-                                        provider: "azure",
+                                        provider: "assembly-ai",
                                         cachingEnabled: true,
-                                        voiceId: "andrew",
                                         chunkPlan: {
                                             enabled: true,
                                             minCharacters: 30,
@@ -4398,6 +4444,7 @@ describe("SimulationPersonalitiesClient", () => {
                 },
                 metadata: { key: "value" },
                 backgroundSpeechDenoisingPlan: {
+                    smartDenoisingPlan: { intensity: 100 },
                     fourierDenoisingPlan: {
                         mediaDetectionEnabled: true,
                         staticThreshold: -35,
@@ -4411,6 +4458,7 @@ describe("SimulationPersonalitiesClient", () => {
                     recordingFormat: "wav;l16",
                     recordingUseCustomStorageEnabled: true,
                     videoRecordingEnabled: false,
+                    videoRecordingResolution: "720p",
                     fullMessageHistoryEnabled: false,
                     pcapEnabled: true,
                     pcapS3PathPrefix: "/pcaps",
@@ -4527,7 +4575,13 @@ describe("SimulationPersonalitiesClient", () => {
                         excludedStatusCodes: [{ key: "value" }, { key: "value" }, { key: "value" }, { key: "value" }],
                     },
                 },
-                keypadInputPlan: { enabled: true, timeoutSeconds: 1.1, delimiters: "#" },
+                keypadInputPlan: {
+                    variableName: "variableName",
+                    enabled: true,
+                    timeoutSeconds: 1.1,
+                    delimiters: "#",
+                    triggerResponseEnabled: true,
+                },
             },
             path: "path",
         };
@@ -4566,10 +4620,7 @@ describe("SimulationPersonalitiesClient", () => {
                     agentContextAutoUpdateEnabled: true,
                     languageCodes: ["en"],
                     speechModel: "universal-streaming-english",
-                    realtimeUrl: "realtimeUrl",
-                    wordBoost: ["wordBoost"],
                     keytermsPrompt: ["keytermsPrompt"],
-                    endUtteranceSilenceThreshold: 1.1,
                     disablePartialTranscripts: true,
                     fallbackPlan: {
                         transcribers: [
@@ -4637,6 +4688,8 @@ describe("SimulationPersonalitiesClient", () => {
                                         },
                                     },
                                 ],
+                                message:
+                                    "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                             },
                         },
                     ],
@@ -4677,6 +4730,7 @@ describe("SimulationPersonalitiesClient", () => {
                         },
                     },
                     model: "claude-3-opus-20240229",
+                    reasoningEffort: "none",
                     thinking: {
                         type: "enabled",
                         budgetTokens: 1.1,
@@ -4687,9 +4741,11 @@ describe("SimulationPersonalitiesClient", () => {
                     numFastTurns: 1.1,
                 },
                 voice: {
-                    provider: "azure",
+                    provider: "assembly-ai",
                     cachingEnabled: true,
-                    voiceId: "andrew",
+                    voiceId: "voiceId",
+                    model: "assemblyai-tts-1",
+                    language: "en",
                     chunkPlan: {
                         enabled: true,
                         minCharacters: 30,
@@ -4714,13 +4770,11 @@ describe("SimulationPersonalitiesClient", () => {
                             numberToDigitsCutoff: 2025,
                         },
                     },
-                    speed: 1.1,
                     fallbackPlan: {
                         voices: [
                             {
-                                provider: "azure",
+                                provider: "assembly-ai",
                                 cachingEnabled: true,
-                                voiceId: "andrew",
                                 chunkPlan: {
                                     enabled: true,
                                     minCharacters: 30,
@@ -4856,6 +4910,8 @@ describe("SimulationPersonalitiesClient", () => {
                                                 },
                                             },
                                         ],
+                                        message:
+                                            "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                     },
                                 },
                             },
@@ -4874,9 +4930,8 @@ describe("SimulationPersonalitiesClient", () => {
                         message:
                             "For quality purposes, this call may be recorded. Please stay on the line if you agree or end the call if you do not consent.",
                         voice: {
-                            provider: "azure",
+                            provider: "assembly-ai",
                             cachingEnabled: true,
-                            voiceId: "andrew",
                             chunkPlan: {
                                 enabled: true,
                                 minCharacters: 30,
@@ -4904,9 +4959,8 @@ describe("SimulationPersonalitiesClient", () => {
                             fallbackPlan: {
                                 voices: [
                                     {
-                                        provider: "azure",
+                                        provider: "assembly-ai",
                                         cachingEnabled: true,
-                                        voiceId: "andrew",
                                         chunkPlan: {
                                             enabled: true,
                                             minCharacters: 30,
@@ -4942,6 +4996,9 @@ describe("SimulationPersonalitiesClient", () => {
                     key: "value",
                 },
                 backgroundSpeechDenoisingPlan: {
+                    smartDenoisingPlan: {
+                        intensity: 100,
+                    },
                     fourierDenoisingPlan: {
                         mediaDetectionEnabled: true,
                         staticThreshold: -35,
@@ -4955,6 +5012,7 @@ describe("SimulationPersonalitiesClient", () => {
                     recordingFormat: "wav;l16",
                     recordingUseCustomStorageEnabled: true,
                     videoRecordingEnabled: false,
+                    videoRecordingResolution: "720p",
                     fullMessageHistoryEnabled: false,
                     pcapEnabled: true,
                     pcapS3PathPrefix: "/pcaps",
@@ -5116,9 +5174,11 @@ describe("SimulationPersonalitiesClient", () => {
                     },
                 },
                 keypadInputPlan: {
+                    variableName: "variableName",
                     enabled: true,
                     timeoutSeconds: 1.1,
                     delimiters: "#",
+                    triggerResponseEnabled: true,
                 },
             },
             path: "path",

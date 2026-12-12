@@ -480,6 +480,8 @@ describe("EvalClient", () => {
                                             target: { position: -1 },
                                         },
                                     ],
+                                    message:
+                                        "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                 },
                             },
                         ],
@@ -505,9 +507,8 @@ describe("EvalClient", () => {
                         model: "claude-3-opus-20240229",
                     },
                     voice: {
-                        provider: "azure",
+                        provider: "assembly-ai",
                         cachingEnabled: true,
-                        voiceId: "andrew",
                         chunkPlan: {
                             enabled: true,
                             minCharacters: 30,
@@ -532,9 +533,8 @@ describe("EvalClient", () => {
                         fallbackPlan: {
                             voices: [
                                 {
-                                    provider: "azure",
+                                    provider: "assembly-ai",
                                     cachingEnabled: true,
-                                    voiceId: "andrew",
                                     chunkPlan: {
                                         enabled: true,
                                         minCharacters: 30,
@@ -630,6 +630,8 @@ describe("EvalClient", () => {
                                                     target: { position: -1 },
                                                 },
                                             ],
+                                            message:
+                                                "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                         },
                                     },
                                 },
@@ -646,9 +648,8 @@ describe("EvalClient", () => {
                             message:
                                 "For quality purposes, this call may be recorded. Please stay on the line if you agree or end the call if you do not consent.",
                             voice: {
-                                provider: "azure",
+                                provider: "assembly-ai",
                                 cachingEnabled: true,
-                                voiceId: "andrew",
                                 chunkPlan: {
                                     enabled: true,
                                     minCharacters: 30,
@@ -673,9 +674,8 @@ describe("EvalClient", () => {
                                 fallbackPlan: {
                                     voices: [
                                         {
-                                            provider: "azure",
+                                            provider: "assembly-ai",
                                             cachingEnabled: true,
-                                            voiceId: "andrew",
                                             chunkPlan: {
                                                 enabled: true,
                                                 minCharacters: 30,
@@ -706,6 +706,7 @@ describe("EvalClient", () => {
                     },
                     metadata: { key: "value" },
                     backgroundSpeechDenoisingPlan: {
+                        smartDenoisingPlan: { intensity: 100 },
                         fourierDenoisingPlan: {
                             mediaDetectionEnabled: true,
                             staticThreshold: -35,
@@ -823,28 +824,6 @@ describe("EvalClient", () => {
                     },
                 },
                 assistantOverrides: {
-                    transcriber: {
-                        provider: "assembly-ai",
-                        confidenceThreshold: 0.4,
-                        formatTurns: true,
-                        endOfTurnConfidenceThreshold: 0.7,
-                        minEndOfTurnSilenceWhenConfident: 160,
-                        maxTurnSilence: 400,
-                        vadAssistedEndpointingEnabled: true,
-                        fallbackPlan: {
-                            transcribers: [
-                                {
-                                    provider: "assembly-ai",
-                                    confidenceThreshold: 0.4,
-                                    formatTurns: true,
-                                    endOfTurnConfidenceThreshold: 0.7,
-                                    minEndOfTurnSilenceWhenConfident: 160,
-                                    maxTurnSilence: 400,
-                                    vadAssistedEndpointingEnabled: true,
-                                },
-                            ],
-                        },
-                    },
                     model: {
                         provider: "anthropic",
                         tools: [
@@ -874,6 +853,8 @@ describe("EvalClient", () => {
                                             target: { position: -1 },
                                         },
                                     ],
+                                    message:
+                                        "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                 },
                             },
                         ],
@@ -899,9 +880,8 @@ describe("EvalClient", () => {
                         model: "claude-3-opus-20240229",
                     },
                     voice: {
-                        provider: "azure",
+                        provider: "assembly-ai",
                         cachingEnabled: true,
-                        voiceId: "andrew",
                         chunkPlan: {
                             enabled: true,
                             minCharacters: 30,
@@ -926,9 +906,8 @@ describe("EvalClient", () => {
                         fallbackPlan: {
                             voices: [
                                 {
-                                    provider: "azure",
+                                    provider: "assembly-ai",
                                     cachingEnabled: true,
-                                    voiceId: "andrew",
                                     chunkPlan: {
                                         enabled: true,
                                         minCharacters: 30,
@@ -1024,12 +1003,36 @@ describe("EvalClient", () => {
                                                     target: { position: -1 },
                                                 },
                                             ],
+                                            message:
+                                                "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                         },
                                     },
                                 },
                             ],
                         },
                     ],
+                    transcriber: {
+                        provider: "assembly-ai",
+                        confidenceThreshold: 0.4,
+                        formatTurns: true,
+                        endOfTurnConfidenceThreshold: 0.7,
+                        minEndOfTurnSilenceWhenConfident: 160,
+                        maxTurnSilence: 400,
+                        vadAssistedEndpointingEnabled: true,
+                        fallbackPlan: {
+                            transcribers: [
+                                {
+                                    provider: "assembly-ai",
+                                    confidenceThreshold: 0.4,
+                                    formatTurns: true,
+                                    endOfTurnConfidenceThreshold: 0.7,
+                                    minEndOfTurnSilenceWhenConfident: 160,
+                                    maxTurnSilence: 400,
+                                    vadAssistedEndpointingEnabled: true,
+                                },
+                            ],
+                        },
+                    },
                     "tools:append": [
                         {
                             type: "apiRequest",
@@ -1057,6 +1060,8 @@ describe("EvalClient", () => {
                                         target: { position: -1 },
                                     },
                                 ],
+                                message:
+                                    "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                             },
                         },
                     ],
@@ -1071,9 +1076,8 @@ describe("EvalClient", () => {
                             message:
                                 "For quality purposes, this call may be recorded. Please stay on the line if you agree or end the call if you do not consent.",
                             voice: {
-                                provider: "azure",
+                                provider: "assembly-ai",
                                 cachingEnabled: true,
-                                voiceId: "andrew",
                                 chunkPlan: {
                                     enabled: true,
                                     minCharacters: 30,
@@ -1098,9 +1102,8 @@ describe("EvalClient", () => {
                                 fallbackPlan: {
                                     voices: [
                                         {
-                                            provider: "azure",
+                                            provider: "assembly-ai",
                                             cachingEnabled: true,
-                                            voiceId: "andrew",
                                             chunkPlan: {
                                                 enabled: true,
                                                 minCharacters: 30,
@@ -1131,6 +1134,7 @@ describe("EvalClient", () => {
                     },
                     metadata: { key: "value" },
                     backgroundSpeechDenoisingPlan: {
+                        smartDenoisingPlan: { intensity: 100 },
                         fourierDenoisingPlan: {
                             mediaDetectionEnabled: true,
                             staticThreshold: -35,
@@ -1367,6 +1371,8 @@ describe("EvalClient", () => {
                                             },
                                         },
                                     ],
+                                    message:
+                                        "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                 },
                             },
                         ],
@@ -1402,9 +1408,8 @@ describe("EvalClient", () => {
                         model: "claude-3-opus-20240229",
                     },
                     voice: {
-                        provider: "azure",
+                        provider: "assembly-ai",
                         cachingEnabled: true,
-                        voiceId: "andrew",
                         chunkPlan: {
                             enabled: true,
                             minCharacters: 30,
@@ -1432,9 +1437,8 @@ describe("EvalClient", () => {
                         fallbackPlan: {
                             voices: [
                                 {
-                                    provider: "azure",
+                                    provider: "assembly-ai",
                                     cachingEnabled: true,
-                                    voiceId: "andrew",
                                     chunkPlan: {
                                         enabled: true,
                                         minCharacters: 30,
@@ -1564,6 +1568,8 @@ describe("EvalClient", () => {
                                                     },
                                                 },
                                             ],
+                                            message:
+                                                "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                         },
                                     },
                                 },
@@ -1580,9 +1586,8 @@ describe("EvalClient", () => {
                             message:
                                 "For quality purposes, this call may be recorded. Please stay on the line if you agree or end the call if you do not consent.",
                             voice: {
-                                provider: "azure",
+                                provider: "assembly-ai",
                                 cachingEnabled: true,
-                                voiceId: "andrew",
                                 chunkPlan: {
                                     enabled: true,
                                     minCharacters: 30,
@@ -1610,9 +1615,8 @@ describe("EvalClient", () => {
                                 fallbackPlan: {
                                     voices: [
                                         {
-                                            provider: "azure",
+                                            provider: "assembly-ai",
                                             cachingEnabled: true,
-                                            voiceId: "andrew",
                                             chunkPlan: {
                                                 enabled: true,
                                                 minCharacters: 30,
@@ -1648,6 +1652,9 @@ describe("EvalClient", () => {
                         key: "value",
                     },
                     backgroundSpeechDenoisingPlan: {
+                        smartDenoisingPlan: {
+                            intensity: 100,
+                        },
                         fourierDenoisingPlan: {
                             mediaDetectionEnabled: true,
                             staticThreshold: -35,
@@ -1789,28 +1796,6 @@ describe("EvalClient", () => {
                     },
                 },
                 assistantOverrides: {
-                    transcriber: {
-                        provider: "assembly-ai",
-                        confidenceThreshold: 0.4,
-                        formatTurns: true,
-                        endOfTurnConfidenceThreshold: 0.7,
-                        minEndOfTurnSilenceWhenConfident: 160,
-                        maxTurnSilence: 400,
-                        vadAssistedEndpointingEnabled: true,
-                        fallbackPlan: {
-                            transcribers: [
-                                {
-                                    provider: "assembly-ai",
-                                    confidenceThreshold: 0.4,
-                                    formatTurns: true,
-                                    endOfTurnConfidenceThreshold: 0.7,
-                                    minEndOfTurnSilenceWhenConfident: 160,
-                                    maxTurnSilence: 400,
-                                    vadAssistedEndpointingEnabled: true,
-                                },
-                            ],
-                        },
-                    },
                     model: {
                         provider: "anthropic",
                         tools: [
@@ -1857,6 +1842,8 @@ describe("EvalClient", () => {
                                             },
                                         },
                                     ],
+                                    message:
+                                        "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                 },
                             },
                         ],
@@ -1892,9 +1879,8 @@ describe("EvalClient", () => {
                         model: "claude-3-opus-20240229",
                     },
                     voice: {
-                        provider: "azure",
+                        provider: "assembly-ai",
                         cachingEnabled: true,
-                        voiceId: "andrew",
                         chunkPlan: {
                             enabled: true,
                             minCharacters: 30,
@@ -1922,9 +1908,8 @@ describe("EvalClient", () => {
                         fallbackPlan: {
                             voices: [
                                 {
-                                    provider: "azure",
+                                    provider: "assembly-ai",
                                     cachingEnabled: true,
-                                    voiceId: "andrew",
                                     chunkPlan: {
                                         enabled: true,
                                         minCharacters: 30,
@@ -2054,12 +2039,36 @@ describe("EvalClient", () => {
                                                     },
                                                 },
                                             ],
+                                            message:
+                                                "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                         },
                                     },
                                 },
                             ],
                         },
                     ],
+                    transcriber: {
+                        provider: "assembly-ai",
+                        confidenceThreshold: 0.4,
+                        formatTurns: true,
+                        endOfTurnConfidenceThreshold: 0.7,
+                        minEndOfTurnSilenceWhenConfident: 160,
+                        maxTurnSilence: 400,
+                        vadAssistedEndpointingEnabled: true,
+                        fallbackPlan: {
+                            transcribers: [
+                                {
+                                    provider: "assembly-ai",
+                                    confidenceThreshold: 0.4,
+                                    formatTurns: true,
+                                    endOfTurnConfidenceThreshold: 0.7,
+                                    minEndOfTurnSilenceWhenConfident: 160,
+                                    maxTurnSilence: 400,
+                                    vadAssistedEndpointingEnabled: true,
+                                },
+                            ],
+                        },
+                    },
                     "tools:append": [
                         {
                             type: "apiRequest",
@@ -2104,6 +2113,8 @@ describe("EvalClient", () => {
                                         },
                                     },
                                 ],
+                                message:
+                                    "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                             },
                         },
                     ],
@@ -2120,9 +2131,8 @@ describe("EvalClient", () => {
                             message:
                                 "For quality purposes, this call may be recorded. Please stay on the line if you agree or end the call if you do not consent.",
                             voice: {
-                                provider: "azure",
+                                provider: "assembly-ai",
                                 cachingEnabled: true,
-                                voiceId: "andrew",
                                 chunkPlan: {
                                     enabled: true,
                                     minCharacters: 30,
@@ -2150,9 +2160,8 @@ describe("EvalClient", () => {
                                 fallbackPlan: {
                                     voices: [
                                         {
-                                            provider: "azure",
+                                            provider: "assembly-ai",
                                             cachingEnabled: true,
-                                            voiceId: "andrew",
                                             chunkPlan: {
                                                 enabled: true,
                                                 minCharacters: 30,
@@ -2188,6 +2197,9 @@ describe("EvalClient", () => {
                         key: "value",
                     },
                     backgroundSpeechDenoisingPlan: {
+                        smartDenoisingPlan: {
+                            intensity: 100,
+                        },
                         fourierDenoisingPlan: {
                             mediaDetectionEnabled: true,
                             staticThreshold: -35,
@@ -2448,6 +2460,8 @@ describe("EvalClient", () => {
                                             target: { position: -1 },
                                         },
                                     ],
+                                    message:
+                                        "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                 },
                             },
                         ],
@@ -2473,9 +2487,8 @@ describe("EvalClient", () => {
                         model: "claude-3-opus-20240229",
                     },
                     voice: {
-                        provider: "azure",
+                        provider: "assembly-ai",
                         cachingEnabled: true,
-                        voiceId: "andrew",
                         chunkPlan: {
                             enabled: true,
                             minCharacters: 30,
@@ -2500,9 +2513,8 @@ describe("EvalClient", () => {
                         fallbackPlan: {
                             voices: [
                                 {
-                                    provider: "azure",
+                                    provider: "assembly-ai",
                                     cachingEnabled: true,
-                                    voiceId: "andrew",
                                     chunkPlan: {
                                         enabled: true,
                                         minCharacters: 30,
@@ -2598,6 +2610,8 @@ describe("EvalClient", () => {
                                                     target: { position: -1 },
                                                 },
                                             ],
+                                            message:
+                                                "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                         },
                                     },
                                 },
@@ -2614,9 +2628,8 @@ describe("EvalClient", () => {
                             message:
                                 "For quality purposes, this call may be recorded. Please stay on the line if you agree or end the call if you do not consent.",
                             voice: {
-                                provider: "azure",
+                                provider: "assembly-ai",
                                 cachingEnabled: true,
-                                voiceId: "andrew",
                                 chunkPlan: {
                                     enabled: true,
                                     minCharacters: 30,
@@ -2641,9 +2654,8 @@ describe("EvalClient", () => {
                                 fallbackPlan: {
                                     voices: [
                                         {
-                                            provider: "azure",
+                                            provider: "assembly-ai",
                                             cachingEnabled: true,
-                                            voiceId: "andrew",
                                             chunkPlan: {
                                                 enabled: true,
                                                 minCharacters: 30,
@@ -2674,6 +2686,7 @@ describe("EvalClient", () => {
                     },
                     metadata: { key: "value" },
                     backgroundSpeechDenoisingPlan: {
+                        smartDenoisingPlan: { intensity: 100 },
                         fourierDenoisingPlan: {
                             mediaDetectionEnabled: true,
                             staticThreshold: -35,
@@ -2791,28 +2804,6 @@ describe("EvalClient", () => {
                     },
                 },
                 assistantOverrides: {
-                    transcriber: {
-                        provider: "assembly-ai",
-                        confidenceThreshold: 0.4,
-                        formatTurns: true,
-                        endOfTurnConfidenceThreshold: 0.7,
-                        minEndOfTurnSilenceWhenConfident: 160,
-                        maxTurnSilence: 400,
-                        vadAssistedEndpointingEnabled: true,
-                        fallbackPlan: {
-                            transcribers: [
-                                {
-                                    provider: "assembly-ai",
-                                    confidenceThreshold: 0.4,
-                                    formatTurns: true,
-                                    endOfTurnConfidenceThreshold: 0.7,
-                                    minEndOfTurnSilenceWhenConfident: 160,
-                                    maxTurnSilence: 400,
-                                    vadAssistedEndpointingEnabled: true,
-                                },
-                            ],
-                        },
-                    },
                     model: {
                         provider: "anthropic",
                         tools: [
@@ -2842,6 +2833,8 @@ describe("EvalClient", () => {
                                             target: { position: -1 },
                                         },
                                     ],
+                                    message:
+                                        "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                 },
                             },
                         ],
@@ -2867,9 +2860,8 @@ describe("EvalClient", () => {
                         model: "claude-3-opus-20240229",
                     },
                     voice: {
-                        provider: "azure",
+                        provider: "assembly-ai",
                         cachingEnabled: true,
-                        voiceId: "andrew",
                         chunkPlan: {
                             enabled: true,
                             minCharacters: 30,
@@ -2894,9 +2886,8 @@ describe("EvalClient", () => {
                         fallbackPlan: {
                             voices: [
                                 {
-                                    provider: "azure",
+                                    provider: "assembly-ai",
                                     cachingEnabled: true,
-                                    voiceId: "andrew",
                                     chunkPlan: {
                                         enabled: true,
                                         minCharacters: 30,
@@ -2992,12 +2983,36 @@ describe("EvalClient", () => {
                                                     target: { position: -1 },
                                                 },
                                             ],
+                                            message:
+                                                "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                         },
                                     },
                                 },
                             ],
                         },
                     ],
+                    transcriber: {
+                        provider: "assembly-ai",
+                        confidenceThreshold: 0.4,
+                        formatTurns: true,
+                        endOfTurnConfidenceThreshold: 0.7,
+                        minEndOfTurnSilenceWhenConfident: 160,
+                        maxTurnSilence: 400,
+                        vadAssistedEndpointingEnabled: true,
+                        fallbackPlan: {
+                            transcribers: [
+                                {
+                                    provider: "assembly-ai",
+                                    confidenceThreshold: 0.4,
+                                    formatTurns: true,
+                                    endOfTurnConfidenceThreshold: 0.7,
+                                    minEndOfTurnSilenceWhenConfident: 160,
+                                    maxTurnSilence: 400,
+                                    vadAssistedEndpointingEnabled: true,
+                                },
+                            ],
+                        },
+                    },
                     "tools:append": [
                         {
                             type: "apiRequest",
@@ -3025,6 +3040,8 @@ describe("EvalClient", () => {
                                         target: { position: -1 },
                                     },
                                 ],
+                                message:
+                                    "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                             },
                         },
                     ],
@@ -3039,9 +3056,8 @@ describe("EvalClient", () => {
                             message:
                                 "For quality purposes, this call may be recorded. Please stay on the line if you agree or end the call if you do not consent.",
                             voice: {
-                                provider: "azure",
+                                provider: "assembly-ai",
                                 cachingEnabled: true,
-                                voiceId: "andrew",
                                 chunkPlan: {
                                     enabled: true,
                                     minCharacters: 30,
@@ -3066,9 +3082,8 @@ describe("EvalClient", () => {
                                 fallbackPlan: {
                                     voices: [
                                         {
-                                            provider: "azure",
+                                            provider: "assembly-ai",
                                             cachingEnabled: true,
-                                            voiceId: "andrew",
                                             chunkPlan: {
                                                 enabled: true,
                                                 minCharacters: 30,
@@ -3099,6 +3114,7 @@ describe("EvalClient", () => {
                     },
                     metadata: { key: "value" },
                     backgroundSpeechDenoisingPlan: {
+                        smartDenoisingPlan: { intensity: 100 },
                         fourierDenoisingPlan: {
                             mediaDetectionEnabled: true,
                             staticThreshold: -35,
@@ -3335,6 +3351,8 @@ describe("EvalClient", () => {
                                             },
                                         },
                                     ],
+                                    message:
+                                        "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                 },
                             },
                         ],
@@ -3370,9 +3388,8 @@ describe("EvalClient", () => {
                         model: "claude-3-opus-20240229",
                     },
                     voice: {
-                        provider: "azure",
+                        provider: "assembly-ai",
                         cachingEnabled: true,
-                        voiceId: "andrew",
                         chunkPlan: {
                             enabled: true,
                             minCharacters: 30,
@@ -3400,9 +3417,8 @@ describe("EvalClient", () => {
                         fallbackPlan: {
                             voices: [
                                 {
-                                    provider: "azure",
+                                    provider: "assembly-ai",
                                     cachingEnabled: true,
-                                    voiceId: "andrew",
                                     chunkPlan: {
                                         enabled: true,
                                         minCharacters: 30,
@@ -3532,6 +3548,8 @@ describe("EvalClient", () => {
                                                     },
                                                 },
                                             ],
+                                            message:
+                                                "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                         },
                                     },
                                 },
@@ -3548,9 +3566,8 @@ describe("EvalClient", () => {
                             message:
                                 "For quality purposes, this call may be recorded. Please stay on the line if you agree or end the call if you do not consent.",
                             voice: {
-                                provider: "azure",
+                                provider: "assembly-ai",
                                 cachingEnabled: true,
-                                voiceId: "andrew",
                                 chunkPlan: {
                                     enabled: true,
                                     minCharacters: 30,
@@ -3578,9 +3595,8 @@ describe("EvalClient", () => {
                                 fallbackPlan: {
                                     voices: [
                                         {
-                                            provider: "azure",
+                                            provider: "assembly-ai",
                                             cachingEnabled: true,
-                                            voiceId: "andrew",
                                             chunkPlan: {
                                                 enabled: true,
                                                 minCharacters: 30,
@@ -3616,6 +3632,9 @@ describe("EvalClient", () => {
                         key: "value",
                     },
                     backgroundSpeechDenoisingPlan: {
+                        smartDenoisingPlan: {
+                            intensity: 100,
+                        },
                         fourierDenoisingPlan: {
                             mediaDetectionEnabled: true,
                             staticThreshold: -35,
@@ -3757,28 +3776,6 @@ describe("EvalClient", () => {
                     },
                 },
                 assistantOverrides: {
-                    transcriber: {
-                        provider: "assembly-ai",
-                        confidenceThreshold: 0.4,
-                        formatTurns: true,
-                        endOfTurnConfidenceThreshold: 0.7,
-                        minEndOfTurnSilenceWhenConfident: 160,
-                        maxTurnSilence: 400,
-                        vadAssistedEndpointingEnabled: true,
-                        fallbackPlan: {
-                            transcribers: [
-                                {
-                                    provider: "assembly-ai",
-                                    confidenceThreshold: 0.4,
-                                    formatTurns: true,
-                                    endOfTurnConfidenceThreshold: 0.7,
-                                    minEndOfTurnSilenceWhenConfident: 160,
-                                    maxTurnSilence: 400,
-                                    vadAssistedEndpointingEnabled: true,
-                                },
-                            ],
-                        },
-                    },
                     model: {
                         provider: "anthropic",
                         tools: [
@@ -3825,6 +3822,8 @@ describe("EvalClient", () => {
                                             },
                                         },
                                     ],
+                                    message:
+                                        "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                 },
                             },
                         ],
@@ -3860,9 +3859,8 @@ describe("EvalClient", () => {
                         model: "claude-3-opus-20240229",
                     },
                     voice: {
-                        provider: "azure",
+                        provider: "assembly-ai",
                         cachingEnabled: true,
-                        voiceId: "andrew",
                         chunkPlan: {
                             enabled: true,
                             minCharacters: 30,
@@ -3890,9 +3888,8 @@ describe("EvalClient", () => {
                         fallbackPlan: {
                             voices: [
                                 {
-                                    provider: "azure",
+                                    provider: "assembly-ai",
                                     cachingEnabled: true,
-                                    voiceId: "andrew",
                                     chunkPlan: {
                                         enabled: true,
                                         minCharacters: 30,
@@ -4022,12 +4019,36 @@ describe("EvalClient", () => {
                                                     },
                                                 },
                                             ],
+                                            message:
+                                                "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                         },
                                     },
                                 },
                             ],
                         },
                     ],
+                    transcriber: {
+                        provider: "assembly-ai",
+                        confidenceThreshold: 0.4,
+                        formatTurns: true,
+                        endOfTurnConfidenceThreshold: 0.7,
+                        minEndOfTurnSilenceWhenConfident: 160,
+                        maxTurnSilence: 400,
+                        vadAssistedEndpointingEnabled: true,
+                        fallbackPlan: {
+                            transcribers: [
+                                {
+                                    provider: "assembly-ai",
+                                    confidenceThreshold: 0.4,
+                                    formatTurns: true,
+                                    endOfTurnConfidenceThreshold: 0.7,
+                                    minEndOfTurnSilenceWhenConfident: 160,
+                                    maxTurnSilence: 400,
+                                    vadAssistedEndpointingEnabled: true,
+                                },
+                            ],
+                        },
+                    },
                     "tools:append": [
                         {
                             type: "apiRequest",
@@ -4072,6 +4093,8 @@ describe("EvalClient", () => {
                                         },
                                     },
                                 ],
+                                message:
+                                    "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                             },
                         },
                     ],
@@ -4088,9 +4111,8 @@ describe("EvalClient", () => {
                             message:
                                 "For quality purposes, this call may be recorded. Please stay on the line if you agree or end the call if you do not consent.",
                             voice: {
-                                provider: "azure",
+                                provider: "assembly-ai",
                                 cachingEnabled: true,
-                                voiceId: "andrew",
                                 chunkPlan: {
                                     enabled: true,
                                     minCharacters: 30,
@@ -4118,9 +4140,8 @@ describe("EvalClient", () => {
                                 fallbackPlan: {
                                     voices: [
                                         {
-                                            provider: "azure",
+                                            provider: "assembly-ai",
                                             cachingEnabled: true,
-                                            voiceId: "andrew",
                                             chunkPlan: {
                                                 enabled: true,
                                                 minCharacters: 30,
@@ -4156,6 +4177,9 @@ describe("EvalClient", () => {
                         key: "value",
                     },
                     backgroundSpeechDenoisingPlan: {
+                        smartDenoisingPlan: {
+                            intensity: 100,
+                        },
                         fourierDenoisingPlan: {
                             mediaDetectionEnabled: true,
                             staticThreshold: -35,
@@ -4418,6 +4442,8 @@ describe("EvalClient", () => {
                                                     target: { position: -1 },
                                                 },
                                             ],
+                                            message:
+                                                "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                         },
                                     },
                                 ],
@@ -4443,9 +4469,8 @@ describe("EvalClient", () => {
                                 model: "claude-3-opus-20240229",
                             },
                             voice: {
-                                provider: "azure",
+                                provider: "assembly-ai",
                                 cachingEnabled: true,
-                                voiceId: "andrew",
                                 chunkPlan: {
                                     enabled: true,
                                     minCharacters: 30,
@@ -4470,9 +4495,8 @@ describe("EvalClient", () => {
                                 fallbackPlan: {
                                     voices: [
                                         {
-                                            provider: "azure",
+                                            provider: "assembly-ai",
                                             cachingEnabled: true,
-                                            voiceId: "andrew",
                                             chunkPlan: {
                                                 enabled: true,
                                                 minCharacters: 30,
@@ -4564,6 +4588,8 @@ describe("EvalClient", () => {
                                                             target: { position: -1 },
                                                         },
                                                     ],
+                                                    message:
+                                                        "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                                 },
                                             },
                                         },
@@ -4576,9 +4602,8 @@ describe("EvalClient", () => {
                                     message:
                                         "For quality purposes, this call may be recorded. Please stay on the line if you agree or end the call if you do not consent.",
                                     voice: {
-                                        provider: "azure",
+                                        provider: "assembly-ai",
                                         cachingEnabled: true,
-                                        voiceId: "andrew",
                                         chunkPlan: {
                                             enabled: true,
                                             minCharacters: 30,
@@ -4603,9 +4628,8 @@ describe("EvalClient", () => {
                                         fallbackPlan: {
                                             voices: [
                                                 {
-                                                    provider: "azure",
+                                                    provider: "assembly-ai",
                                                     cachingEnabled: true,
-                                                    voiceId: "andrew",
                                                     chunkPlan: {
                                                         enabled: true,
                                                         minCharacters: 30,
@@ -4635,6 +4659,7 @@ describe("EvalClient", () => {
                                 },
                             },
                             backgroundSpeechDenoisingPlan: {
+                                smartDenoisingPlan: { intensity: 100 },
                                 fourierDenoisingPlan: {
                                     mediaDetectionEnabled: true,
                                     staticThreshold: -35,
@@ -4751,28 +4776,6 @@ describe("EvalClient", () => {
                             },
                         },
                         assistantOverrides: {
-                            transcriber: {
-                                provider: "assembly-ai",
-                                confidenceThreshold: 0.4,
-                                formatTurns: true,
-                                endOfTurnConfidenceThreshold: 0.7,
-                                minEndOfTurnSilenceWhenConfident: 160,
-                                maxTurnSilence: 400,
-                                vadAssistedEndpointingEnabled: true,
-                                fallbackPlan: {
-                                    transcribers: [
-                                        {
-                                            provider: "assembly-ai",
-                                            confidenceThreshold: 0.4,
-                                            formatTurns: true,
-                                            endOfTurnConfidenceThreshold: 0.7,
-                                            minEndOfTurnSilenceWhenConfident: 160,
-                                            maxTurnSilence: 400,
-                                            vadAssistedEndpointingEnabled: true,
-                                        },
-                                    ],
-                                },
-                            },
                             model: {
                                 provider: "anthropic",
                                 tools: [
@@ -4802,6 +4805,8 @@ describe("EvalClient", () => {
                                                     target: { position: -1 },
                                                 },
                                             ],
+                                            message:
+                                                "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                         },
                                     },
                                 ],
@@ -4827,9 +4832,8 @@ describe("EvalClient", () => {
                                 model: "claude-3-opus-20240229",
                             },
                             voice: {
-                                provider: "azure",
+                                provider: "assembly-ai",
                                 cachingEnabled: true,
-                                voiceId: "andrew",
                                 chunkPlan: {
                                     enabled: true,
                                     minCharacters: 30,
@@ -4854,9 +4858,8 @@ describe("EvalClient", () => {
                                 fallbackPlan: {
                                     voices: [
                                         {
-                                            provider: "azure",
+                                            provider: "assembly-ai",
                                             cachingEnabled: true,
-                                            voiceId: "andrew",
                                             chunkPlan: {
                                                 enabled: true,
                                                 minCharacters: 30,
@@ -4948,12 +4951,36 @@ describe("EvalClient", () => {
                                                             target: { position: -1 },
                                                         },
                                                     ],
+                                                    message:
+                                                        "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                                 },
                                             },
                                         },
                                     ],
                                 },
                             ],
+                            transcriber: {
+                                provider: "assembly-ai",
+                                confidenceThreshold: 0.4,
+                                formatTurns: true,
+                                endOfTurnConfidenceThreshold: 0.7,
+                                minEndOfTurnSilenceWhenConfident: 160,
+                                maxTurnSilence: 400,
+                                vadAssistedEndpointingEnabled: true,
+                                fallbackPlan: {
+                                    transcribers: [
+                                        {
+                                            provider: "assembly-ai",
+                                            confidenceThreshold: 0.4,
+                                            formatTurns: true,
+                                            endOfTurnConfidenceThreshold: 0.7,
+                                            minEndOfTurnSilenceWhenConfident: 160,
+                                            maxTurnSilence: 400,
+                                            vadAssistedEndpointingEnabled: true,
+                                        },
+                                    ],
+                                },
+                            },
                             "tools:append": [
                                 {
                                     type: "apiRequest",
@@ -4981,6 +5008,8 @@ describe("EvalClient", () => {
                                                 target: { position: -1 },
                                             },
                                         ],
+                                        message:
+                                            "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                     },
                                 },
                             ],
@@ -4990,9 +5019,8 @@ describe("EvalClient", () => {
                                     message:
                                         "For quality purposes, this call may be recorded. Please stay on the line if you agree or end the call if you do not consent.",
                                     voice: {
-                                        provider: "azure",
+                                        provider: "assembly-ai",
                                         cachingEnabled: true,
-                                        voiceId: "andrew",
                                         chunkPlan: {
                                             enabled: true,
                                             minCharacters: 30,
@@ -5017,9 +5045,8 @@ describe("EvalClient", () => {
                                         fallbackPlan: {
                                             voices: [
                                                 {
-                                                    provider: "azure",
+                                                    provider: "assembly-ai",
                                                     cachingEnabled: true,
-                                                    voiceId: "andrew",
                                                     chunkPlan: {
                                                         enabled: true,
                                                         minCharacters: 30,
@@ -5049,6 +5076,7 @@ describe("EvalClient", () => {
                                 },
                             },
                             backgroundSpeechDenoisingPlan: {
+                                smartDenoisingPlan: { intensity: 100 },
                                 fourierDenoisingPlan: {
                                     mediaDetectionEnabled: true,
                                     staticThreshold: -35,
@@ -5298,6 +5326,8 @@ describe("EvalClient", () => {
                                                     },
                                                 },
                                             ],
+                                            message:
+                                                "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                         },
                                     },
                                 ],
@@ -5333,9 +5363,8 @@ describe("EvalClient", () => {
                                 model: "claude-3-opus-20240229",
                             },
                             voice: {
-                                provider: "azure",
+                                provider: "assembly-ai",
                                 cachingEnabled: true,
-                                voiceId: "andrew",
                                 chunkPlan: {
                                     enabled: true,
                                     minCharacters: 30,
@@ -5363,9 +5392,8 @@ describe("EvalClient", () => {
                                 fallbackPlan: {
                                     voices: [
                                         {
-                                            provider: "azure",
+                                            provider: "assembly-ai",
                                             cachingEnabled: true,
-                                            voiceId: "andrew",
                                             chunkPlan: {
                                                 enabled: true,
                                                 minCharacters: 30,
@@ -5488,6 +5516,8 @@ describe("EvalClient", () => {
                                                             },
                                                         },
                                                     ],
+                                                    message:
+                                                        "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                                 },
                                             },
                                         },
@@ -5500,9 +5530,8 @@ describe("EvalClient", () => {
                                     message:
                                         "For quality purposes, this call may be recorded. Please stay on the line if you agree or end the call if you do not consent.",
                                     voice: {
-                                        provider: "azure",
+                                        provider: "assembly-ai",
                                         cachingEnabled: true,
-                                        voiceId: "andrew",
                                         chunkPlan: {
                                             enabled: true,
                                             minCharacters: 30,
@@ -5530,9 +5559,8 @@ describe("EvalClient", () => {
                                         fallbackPlan: {
                                             voices: [
                                                 {
-                                                    provider: "azure",
+                                                    provider: "assembly-ai",
                                                     cachingEnabled: true,
-                                                    voiceId: "andrew",
                                                     chunkPlan: {
                                                         enabled: true,
                                                         minCharacters: 30,
@@ -5565,6 +5593,9 @@ describe("EvalClient", () => {
                                 },
                             },
                             backgroundSpeechDenoisingPlan: {
+                                smartDenoisingPlan: {
+                                    intensity: 100,
+                                },
                                 fourierDenoisingPlan: {
                                     mediaDetectionEnabled: true,
                                     staticThreshold: -35,
@@ -5705,28 +5736,6 @@ describe("EvalClient", () => {
                             },
                         },
                         assistantOverrides: {
-                            transcriber: {
-                                provider: "assembly-ai",
-                                confidenceThreshold: 0.4,
-                                formatTurns: true,
-                                endOfTurnConfidenceThreshold: 0.7,
-                                minEndOfTurnSilenceWhenConfident: 160,
-                                maxTurnSilence: 400,
-                                vadAssistedEndpointingEnabled: true,
-                                fallbackPlan: {
-                                    transcribers: [
-                                        {
-                                            provider: "assembly-ai",
-                                            confidenceThreshold: 0.4,
-                                            formatTurns: true,
-                                            endOfTurnConfidenceThreshold: 0.7,
-                                            minEndOfTurnSilenceWhenConfident: 160,
-                                            maxTurnSilence: 400,
-                                            vadAssistedEndpointingEnabled: true,
-                                        },
-                                    ],
-                                },
-                            },
                             model: {
                                 provider: "anthropic",
                                 tools: [
@@ -5773,6 +5782,8 @@ describe("EvalClient", () => {
                                                     },
                                                 },
                                             ],
+                                            message:
+                                                "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                         },
                                     },
                                 ],
@@ -5808,9 +5819,8 @@ describe("EvalClient", () => {
                                 model: "claude-3-opus-20240229",
                             },
                             voice: {
-                                provider: "azure",
+                                provider: "assembly-ai",
                                 cachingEnabled: true,
-                                voiceId: "andrew",
                                 chunkPlan: {
                                     enabled: true,
                                     minCharacters: 30,
@@ -5838,9 +5848,8 @@ describe("EvalClient", () => {
                                 fallbackPlan: {
                                     voices: [
                                         {
-                                            provider: "azure",
+                                            provider: "assembly-ai",
                                             cachingEnabled: true,
-                                            voiceId: "andrew",
                                             chunkPlan: {
                                                 enabled: true,
                                                 minCharacters: 30,
@@ -5963,12 +5972,36 @@ describe("EvalClient", () => {
                                                             },
                                                         },
                                                     ],
+                                                    message:
+                                                        "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                                 },
                                             },
                                         },
                                     ],
                                 },
                             ],
+                            transcriber: {
+                                provider: "assembly-ai",
+                                confidenceThreshold: 0.4,
+                                formatTurns: true,
+                                endOfTurnConfidenceThreshold: 0.7,
+                                minEndOfTurnSilenceWhenConfident: 160,
+                                maxTurnSilence: 400,
+                                vadAssistedEndpointingEnabled: true,
+                                fallbackPlan: {
+                                    transcribers: [
+                                        {
+                                            provider: "assembly-ai",
+                                            confidenceThreshold: 0.4,
+                                            formatTurns: true,
+                                            endOfTurnConfidenceThreshold: 0.7,
+                                            minEndOfTurnSilenceWhenConfident: 160,
+                                            maxTurnSilence: 400,
+                                            vadAssistedEndpointingEnabled: true,
+                                        },
+                                    ],
+                                },
+                            },
                             "tools:append": [
                                 {
                                     type: "apiRequest",
@@ -6013,6 +6046,8 @@ describe("EvalClient", () => {
                                                 },
                                             },
                                         ],
+                                        message:
+                                            "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                     },
                                 },
                             ],
@@ -6022,9 +6057,8 @@ describe("EvalClient", () => {
                                     message:
                                         "For quality purposes, this call may be recorded. Please stay on the line if you agree or end the call if you do not consent.",
                                     voice: {
-                                        provider: "azure",
+                                        provider: "assembly-ai",
                                         cachingEnabled: true,
-                                        voiceId: "andrew",
                                         chunkPlan: {
                                             enabled: true,
                                             minCharacters: 30,
@@ -6052,9 +6086,8 @@ describe("EvalClient", () => {
                                         fallbackPlan: {
                                             voices: [
                                                 {
-                                                    provider: "azure",
+                                                    provider: "assembly-ai",
                                                     cachingEnabled: true,
-                                                    voiceId: "andrew",
                                                     chunkPlan: {
                                                         enabled: true,
                                                         minCharacters: 30,
@@ -6087,6 +6120,9 @@ describe("EvalClient", () => {
                                 },
                             },
                             backgroundSpeechDenoisingPlan: {
+                                smartDenoisingPlan: {
+                                    intensity: 100,
+                                },
                                 fourierDenoisingPlan: {
                                     mediaDetectionEnabled: true,
                                     staticThreshold: -35,

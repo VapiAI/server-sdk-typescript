@@ -11,6 +11,7 @@ export const UpdateAssistantDtoServerMessagesItem = {
     LanguageChangeDetected: "language-change-detected",
     ModelOutput: "model-output",
     PhoneCallControl: "phone-call-control",
+    ProviderFailed: "provider.failed",
     SpeechUpdate: "speech-update",
     StatusUpdate: "status-update",
     Transcript: "transcript",

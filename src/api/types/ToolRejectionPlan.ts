@@ -16,4 +16,13 @@ export interface ToolRejectionPlan {
      * @default [] - Empty array means tool always executes
      */
     conditions?: Vapi.ToolRejectionPlanConditionsItem[] | undefined;
+    /**
+     * This is the message sent to the model as the tool result when this plan rejects a tool call.
+     *
+     * If not set, the model receives "Tool call rejected based on configured rejection plan".
+     * The text is sent as written; it is not rendered as a template.
+     * Takes effect only for orgs with the `enable-tool-rejection-custom-message` flag on.
+     * Do not put secrets here: it is sent to the model and logged.
+     */
+    message?: string | undefined;
 }
