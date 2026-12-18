@@ -20,6 +20,8 @@ export type AssistantOverridesModel =
     | Vapi.AssistantOverridesModel.Openai
     | Vapi.AssistantOverridesModel.Openrouter
     | Vapi.AssistantOverridesModel.PerplexityAi
+    | Vapi.AssistantOverridesModel.Phonic
+    | Vapi.AssistantOverridesModel.RimeAi
     | Vapi.AssistantOverridesModel.TogetherAi
     | Vapi.AssistantOverridesModel.Xai
     | Vapi.AssistantOverridesModel.Vapi;
@@ -81,6 +83,14 @@ export namespace AssistantOverridesModel {
         provider: "perplexity-ai";
     }
 
+    export interface Phonic extends Vapi.PhonicModel {
+        provider: "phonic";
+    }
+
+    export interface RimeAi extends Vapi.RimeAiModel {
+        provider: "rime-ai";
+    }
+
     export interface TogetherAi extends Vapi.TogetherAiModel {
         provider: "together-ai";
     }
@@ -111,6 +121,8 @@ export namespace AssistantOverridesModel {
         | Vapi.AssistantOverridesModel.Openai
         | Vapi.AssistantOverridesModel.Openrouter
         | Vapi.AssistantOverridesModel.PerplexityAi
+        | Vapi.AssistantOverridesModel.Phonic
+        | Vapi.AssistantOverridesModel.RimeAi
         | Vapi.AssistantOverridesModel.TogetherAi
         | Vapi.AssistantOverridesModel.Xai
         | Vapi.AssistantOverridesModel.Vapi;

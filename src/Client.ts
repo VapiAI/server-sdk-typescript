@@ -9,7 +9,6 @@ import { ChatsClient } from "./api/resources/chats/client/Client.js";
 import { EvalClient } from "./api/resources/eval/client/Client.js";
 import { FilesClient } from "./api/resources/files/client/Client.js";
 import { InsightClient } from "./api/resources/insight/client/Client.js";
-import { KnowledgeBasesV2Client } from "./api/resources/knowledgeBasesV2/client/Client.js";
 import { ObservabilityScorecardClient } from "./api/resources/observabilityScorecard/client/Client.js";
 import { PhoneNumbersClient } from "./api/resources/phoneNumbers/client/Client.js";
 import { ProviderResourcesClient } from "./api/resources/providerResources/client/Client.js";
@@ -19,6 +18,7 @@ import { SimulationRunsClient } from "./api/resources/simulationRuns/client/Clie
 import { SimulationScenariosClient } from "./api/resources/simulationScenarios/client/Client.js";
 import { SimulationSuitesClient } from "./api/resources/simulationSuites/client/Client.js";
 import { SimulationsClient } from "./api/resources/simulations/client/Client.js";
+import { SkillsClient } from "./api/resources/skills/client/Client.js";
 import { SquadsClient } from "./api/resources/squads/client/Client.js";
 import { StructuredOutputsClient } from "./api/resources/structuredOutputs/client/Client.js";
 import { ToolsClient } from "./api/resources/tools/client/Client.js";
@@ -44,8 +44,8 @@ export class VapiClient {
     protected _trafficAllocations: TrafficAllocationsClient | undefined;
     protected _phoneNumbers: PhoneNumbersClient | undefined;
     protected _tools: ToolsClient | undefined;
+    protected _skills: SkillsClient | undefined;
     protected _files: FilesClient | undefined;
-    protected _knowledgeBasesV2: KnowledgeBasesV2Client | undefined;
     protected _structuredOutputs: StructuredOutputsClient | undefined;
     protected _simulationPersonalities: SimulationPersonalitiesClient | undefined;
     protected _simulationScenarios: SimulationScenariosClient | undefined;
@@ -99,12 +99,12 @@ export class VapiClient {
         return (this._tools ??= new ToolsClient(this._options));
     }
 
-    public get files(): FilesClient {
-        return (this._files ??= new FilesClient(this._options));
+    public get skills(): SkillsClient {
+        return (this._skills ??= new SkillsClient(this._options));
     }
 
-    public get knowledgeBasesV2(): KnowledgeBasesV2Client {
-        return (this._knowledgeBasesV2 ??= new KnowledgeBasesV2Client(this._options));
+    public get files(): FilesClient {
+        return (this._files ??= new FilesClient(this._options));
     }
 
     public get structuredOutputs(): StructuredOutputsClient {

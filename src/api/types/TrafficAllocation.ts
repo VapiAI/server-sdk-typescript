@@ -20,6 +20,10 @@ export interface TrafficAllocation {
     actorEmail?: string | undefined;
     /** The note given when this allocation was created, if any. */
     description?: string | undefined;
+    /** Whether repeat callers stick to one version under this allocation. True: callers with a stable identity (phone number or SIP username) always reach the same version. False: every call draws a fresh random selection. Always present on explicit allocations. Absent on follow-latest allocations, which send every call to the newest version, so stickiness does not apply. */
+    repeatCallerStickiness?: boolean | undefined;
+    /** What identifies a repeat caller under this allocation. Always present on explicit allocations. Absent on follow-latest allocations, which send every call to the newest version. */
+    identitySource?: Vapi.TrafficAllocationIdentitySource | undefined;
     /** The versions this allocation splits calls across, in position order. Empty for follow-latest allocations. */
     targets: Vapi.TrafficAllocationTarget[];
 }

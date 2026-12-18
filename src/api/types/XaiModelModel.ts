@@ -10,5 +10,6 @@ export const XaiModelModel = {
     Grok4200309Reasoning: "grok-4.20-0309-reasoning",
     Grok4200309NonReasoning: "grok-4.20-0309-non-reasoning",
     Grok43: "grok-4.3",
+    GrokVoice30: "grok-voice-3.0",
 } as const;
 export type XaiModelModel = (typeof XaiModelModel)[keyof typeof XaiModelModel];
