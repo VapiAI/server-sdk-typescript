@@ -21,6 +21,7 @@ export type AssistantOverridesCredentialsItem =
     | Vapi.AssistantOverridesCredentialsItem.Gcp
     | Vapi.AssistantOverridesCredentialsItem.Gladia
     | Vapi.AssistantOverridesCredentialsItem.Gohighlevel
+    | Vapi.AssistantOverridesCredentialsItem.GoogleVertex
     | Vapi.AssistantOverridesCredentialsItem.Google
     | Vapi.AssistantOverridesCredentialsItem.Groq
     | Vapi.AssistantOverridesCredentialsItem.InflectionAi
@@ -50,6 +51,7 @@ export type AssistantOverridesCredentialsItem =
     | Vapi.AssistantOverridesCredentialsItem.Mistral
     | Vapi.AssistantOverridesCredentialsItem.Speechmatics
     | Vapi.AssistantOverridesCredentialsItem.Soniox
+    | Vapi.AssistantOverridesCredentialsItem.Reson8
     | Vapi.AssistantOverridesCredentialsItem.GoogleCalendarOauth2Client
     | Vapi.AssistantOverridesCredentialsItem.GoogleCalendarOauth2Authorization
     | Vapi.AssistantOverridesCredentialsItem.GoogleSheetsOauth2Authorization
@@ -132,6 +134,10 @@ export namespace AssistantOverridesCredentialsItem {
 
     export interface Gohighlevel extends Vapi.CreateGoHighLevelCredentialDto {
         provider: "gohighlevel";
+    }
+
+    export interface GoogleVertex extends Vapi.CreateGoogleVertexCredentialDto {
+        provider: "google-vertex";
     }
 
     export interface Google extends Vapi.CreateGoogleCredentialDto {
@@ -250,6 +256,10 @@ export namespace AssistantOverridesCredentialsItem {
         provider: "soniox";
     }
 
+    export interface Reson8 extends Vapi.CreateReson8CredentialDto {
+        provider: "reson8";
+    }
+
     export interface GoogleCalendarOauth2Client extends Vapi.CreateGoogleCalendarOAuth2ClientCredentialDto {
         provider: "google.calendar.oauth2-client";
     }
@@ -310,6 +320,7 @@ export namespace AssistantOverridesCredentialsItem {
         | Vapi.AssistantOverridesCredentialsItem.Gcp
         | Vapi.AssistantOverridesCredentialsItem.Gladia
         | Vapi.AssistantOverridesCredentialsItem.Gohighlevel
+        | Vapi.AssistantOverridesCredentialsItem.GoogleVertex
         | Vapi.AssistantOverridesCredentialsItem.Google
         | Vapi.AssistantOverridesCredentialsItem.Groq
         | Vapi.AssistantOverridesCredentialsItem.InflectionAi
@@ -339,6 +350,7 @@ export namespace AssistantOverridesCredentialsItem {
         | Vapi.AssistantOverridesCredentialsItem.Mistral
         | Vapi.AssistantOverridesCredentialsItem.Speechmatics
         | Vapi.AssistantOverridesCredentialsItem.Soniox
+        | Vapi.AssistantOverridesCredentialsItem.Reson8
         | Vapi.AssistantOverridesCredentialsItem.GoogleCalendarOauth2Client
         | Vapi.AssistantOverridesCredentialsItem.GoogleCalendarOauth2Authorization
         | Vapi.AssistantOverridesCredentialsItem.GoogleSheetsOauth2Authorization

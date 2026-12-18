@@ -8,6 +8,8 @@ export interface BotMessage {
     role: string;
     /** The message content from the bot. */
     message: string;
+    /** The assistant was interrupted. Some of this text may not have been played. */
+    interrupted?: boolean | undefined;
     /** The timestamp when the message was sent. */
     time: number;
     /** The timestamp when the message ended. */

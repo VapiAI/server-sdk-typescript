@@ -6,6 +6,7 @@ import type * as Vapi from "../index.js";
  * These are the options for the transfer assistant's voice.
  */
 export type TransferAssistantVoice =
+    | Vapi.TransferAssistantVoice.AssemblyAi
     | Vapi.TransferAssistantVoice.Azure
     | Vapi.TransferAssistantVoice.Cartesia
     | Vapi.TransferAssistantVoice.CustomVoice
@@ -19,7 +20,6 @@ export type TransferAssistantVoice =
     | Vapi.TransferAssistantVoice.Wellsaid
     | Vapi.TransferAssistantVoice.RimeAi
     | Vapi.TransferAssistantVoice.SmallestAi
-    | Vapi.TransferAssistantVoice.Tavus
     | Vapi.TransferAssistantVoice.Vapi
     | Vapi.TransferAssistantVoice.Sesame
     | Vapi.TransferAssistantVoice.Inworld
@@ -28,6 +28,10 @@ export type TransferAssistantVoice =
     | Vapi.TransferAssistantVoice.Microsoft;
 
 export namespace TransferAssistantVoice {
+    export interface AssemblyAi extends Vapi.AssemblyAiVoice {
+        provider: "assembly-ai";
+    }
+
     export interface Azure extends Vapi.AzureVoice {
         provider: "azure";
     }
@@ -78,10 +82,6 @@ export namespace TransferAssistantVoice {
 
     export interface SmallestAi extends Vapi.SmallestAiVoice {
         provider: "smallest-ai";
-    }
-
-    export interface Tavus extends Vapi.TavusVoice {
-        provider: "tavus";
     }
 
     export interface Vapi extends Vapi.VapiVoice {
