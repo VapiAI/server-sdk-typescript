@@ -1,0 +1,17 @@
+name: Publish reviewed SDK
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  actions: read
+  contents: read
+  pull-requests: read
+
+jobs:
+  publish:
+    uses: VapiAI/docs/.github/workflows/publish-reviewed-sdk.yml@c035ae7554823f2e92a79e30926a6f1b0b839ecc
+    secrets:
+      SDK_RELEASE_APP_ID: ${{ secrets.SDK_RELEASE_APP_ID }}
+      SDK_RELEASE_APP_PRIVATE_KEY: ${{ secrets.SDK_RELEASE_APP_PRIVATE_KEY }}
