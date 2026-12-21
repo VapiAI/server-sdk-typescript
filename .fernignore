@@ -1,6 +1,7 @@
 # Specify files that shouldn't be modified by Fern
 
 .github/workflows/sdk-release-pr-notification.yml
+.github/workflows/publish-reviewed-sdk.yml
 .github/workflows/ci.yml
 .github/scripts/validate-release.cjs
 .github/scripts/validate-release.test.cjs
