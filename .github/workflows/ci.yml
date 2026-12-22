@@ -157,3 +157,13 @@ jobs:
             *) echo "::error::Unexpected npm dist-tag."; exit 1 ;;
           esac
           npm publish "${tarballs[0]}" --access public --ignore-scripts --tag "$DIST_TAG"
+
+  announce-published-release:
+    needs: publish
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    permissions:
+      contents: read
+      statuses: write
+    uses: VapiAI/docs/.github/workflows/announce-published-release.yml@main
+    secrets:
+      webhook: ${{ secrets.PRODUCTION_RELEASE_OBSERVABILITY_SLACK_WEBHOOK }}
