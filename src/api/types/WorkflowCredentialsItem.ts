@@ -21,6 +21,7 @@ export type WorkflowCredentialsItem =
     | Vapi.WorkflowCredentialsItem.Gcp
     | Vapi.WorkflowCredentialsItem.Gladia
     | Vapi.WorkflowCredentialsItem.Gohighlevel
+    | Vapi.WorkflowCredentialsItem.GoogleVertex
     | Vapi.WorkflowCredentialsItem.Google
     | Vapi.WorkflowCredentialsItem.Groq
     | Vapi.WorkflowCredentialsItem.InflectionAi
@@ -50,6 +51,7 @@ export type WorkflowCredentialsItem =
     | Vapi.WorkflowCredentialsItem.Mistral
     | Vapi.WorkflowCredentialsItem.Speechmatics
     | Vapi.WorkflowCredentialsItem.Soniox
+    | Vapi.WorkflowCredentialsItem.Reson8
     | Vapi.WorkflowCredentialsItem.GoogleCalendarOauth2Client
     | Vapi.WorkflowCredentialsItem.GoogleCalendarOauth2Authorization
     | Vapi.WorkflowCredentialsItem.GoogleSheetsOauth2Authorization
@@ -132,6 +134,10 @@ export namespace WorkflowCredentialsItem {
 
     export interface Gohighlevel extends Vapi.CreateGoHighLevelCredentialDto {
         provider: "gohighlevel";
+    }
+
+    export interface GoogleVertex extends Vapi.CreateGoogleVertexCredentialDto {
+        provider: "google-vertex";
     }
 
     export interface Google extends Vapi.CreateGoogleCredentialDto {
@@ -250,6 +256,10 @@ export namespace WorkflowCredentialsItem {
         provider: "soniox";
     }
 
+    export interface Reson8 extends Vapi.CreateReson8CredentialDto {
+        provider: "reson8";
+    }
+
     export interface GoogleCalendarOauth2Client extends Vapi.CreateGoogleCalendarOAuth2ClientCredentialDto {
         provider: "google.calendar.oauth2-client";
     }
@@ -310,6 +320,7 @@ export namespace WorkflowCredentialsItem {
         | Vapi.WorkflowCredentialsItem.Gcp
         | Vapi.WorkflowCredentialsItem.Gladia
         | Vapi.WorkflowCredentialsItem.Gohighlevel
+        | Vapi.WorkflowCredentialsItem.GoogleVertex
         | Vapi.WorkflowCredentialsItem.Google
         | Vapi.WorkflowCredentialsItem.Groq
         | Vapi.WorkflowCredentialsItem.InflectionAi
@@ -339,6 +350,7 @@ export namespace WorkflowCredentialsItem {
         | Vapi.WorkflowCredentialsItem.Mistral
         | Vapi.WorkflowCredentialsItem.Speechmatics
         | Vapi.WorkflowCredentialsItem.Soniox
+        | Vapi.WorkflowCredentialsItem.Reson8
         | Vapi.WorkflowCredentialsItem.GoogleCalendarOauth2Client
         | Vapi.WorkflowCredentialsItem.GoogleCalendarOauth2Authorization
         | Vapi.WorkflowCredentialsItem.GoogleSheetsOauth2Authorization

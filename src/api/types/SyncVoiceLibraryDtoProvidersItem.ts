@@ -3,6 +3,7 @@
 export const SyncVoiceLibraryDtoProvidersItem = {
     Vapi: "vapi",
     ElevenLabs: "11labs",
+    AssemblyAi: "assembly-ai",
     Azure: "azure",
     Cartesia: "cartesia",
     CustomVoice: "custom-voice",

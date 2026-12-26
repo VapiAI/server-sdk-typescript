@@ -13,7 +13,7 @@ export interface CreateApiRequestToolDto {
      *
      * Must be a-z, A-Z, 0-9, or contain underscores and dashes, with a maximum length of 40.
      */
-    name?: string | undefined;
+    name?: (string | null) | undefined;
     /** The HTTP method used for the API request. */
     method: Vapi.CreateApiRequestToolDtoMethod;
     /**

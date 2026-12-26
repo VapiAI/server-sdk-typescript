@@ -30,6 +30,7 @@ describe("SimulationRunsClient", () => {
                     distinctSimulationTotal: 1.1,
                     distinctSimulationFailed: 1.1,
                 },
+                includeTargetStructuredOutputs: true,
                 simulations: [
                     {
                         type: "simulation",
@@ -64,7 +65,6 @@ describe("SimulationRunsClient", () => {
                                                 credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                                 staticIpAddressesEnabled: false,
                                                 backoffPlan: {
-                                                    type: { key: "value" },
                                                     maxRetries: 0,
                                                     baseDelaySeconds: 1,
                                                     excludedStatusCodes: [
@@ -80,28 +80,6 @@ describe("SimulationRunsClient", () => {
                                 },
                             ],
                             targetOverrides: {
-                                transcriber: {
-                                    provider: "assembly-ai",
-                                    confidenceThreshold: 0.4,
-                                    formatTurns: true,
-                                    endOfTurnConfidenceThreshold: 0.7,
-                                    minEndOfTurnSilenceWhenConfident: 160,
-                                    maxTurnSilence: 400,
-                                    vadAssistedEndpointingEnabled: true,
-                                    fallbackPlan: {
-                                        transcribers: [
-                                            {
-                                                provider: "assembly-ai",
-                                                confidenceThreshold: 0.4,
-                                                formatTurns: true,
-                                                endOfTurnConfidenceThreshold: 0.7,
-                                                minEndOfTurnSilenceWhenConfident: 160,
-                                                maxTurnSilence: 400,
-                                                vadAssistedEndpointingEnabled: true,
-                                            },
-                                        ],
-                                    },
-                                },
                                 model: {
                                     provider: "anthropic",
                                     tools: [
@@ -113,7 +91,6 @@ describe("SimulationRunsClient", () => {
                                             credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                             url: "url",
                                             backoffPlan: {
-                                                type: { key: "value" },
                                                 maxRetries: 0,
                                                 baseDelaySeconds: 1,
                                                 excludedStatusCodes: [
@@ -131,6 +108,8 @@ describe("SimulationRunsClient", () => {
                                                         target: { position: -1 },
                                                     },
                                                 ],
+                                                message:
+                                                    "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                             },
                                         },
                                     ],
@@ -141,7 +120,6 @@ describe("SimulationRunsClient", () => {
                                             credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                             staticIpAddressesEnabled: false,
                                             backoffPlan: {
-                                                type: { key: "value" },
                                                 maxRetries: 0,
                                                 baseDelaySeconds: 1,
                                                 excludedStatusCodes: [
@@ -154,62 +132,6 @@ describe("SimulationRunsClient", () => {
                                         },
                                     },
                                     model: "claude-3-opus-20240229",
-                                },
-                                voice: {
-                                    provider: "azure",
-                                    cachingEnabled: true,
-                                    voiceId: "andrew",
-                                    chunkPlan: {
-                                        enabled: true,
-                                        minCharacters: 30,
-                                        punctuationBoundaries: [
-                                            "。",
-                                            "，",
-                                            ".",
-                                            "!",
-                                            "?",
-                                            ";",
-                                            "،",
-                                            "۔",
-                                            "।",
-                                            "॥",
-                                            "|",
-                                            "||",
-                                            ",",
-                                            ":",
-                                        ],
-                                        formatPlan: { enabled: true, numberToDigitsCutoff: 2025 },
-                                    },
-                                    fallbackPlan: {
-                                        voices: [
-                                            {
-                                                provider: "azure",
-                                                cachingEnabled: true,
-                                                voiceId: "andrew",
-                                                chunkPlan: {
-                                                    enabled: true,
-                                                    minCharacters: 30,
-                                                    punctuationBoundaries: [
-                                                        "。",
-                                                        "，",
-                                                        ".",
-                                                        "!",
-                                                        "?",
-                                                        ";",
-                                                        "،",
-                                                        "۔",
-                                                        "।",
-                                                        "॥",
-                                                        "|",
-                                                        "||",
-                                                        ",",
-                                                        ":",
-                                                    ],
-                                                    formatPlan: { enabled: true, numberToDigitsCutoff: 2025 },
-                                                },
-                                            },
-                                        ],
-                                    },
                                 },
                                 firstMessage: "Hello! How can I help you today?",
                                 clientMessages: [
@@ -259,7 +181,6 @@ describe("SimulationRunsClient", () => {
                                                     credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                                     url: "url",
                                                     backoffPlan: {
-                                                        type: { key: "value" },
                                                         maxRetries: 0,
                                                         baseDelaySeconds: 1,
                                                         excludedStatusCodes: [
@@ -277,12 +198,90 @@ describe("SimulationRunsClient", () => {
                                                                 target: { position: -1 },
                                                             },
                                                         ],
+                                                        message:
+                                                            "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                                     },
                                                 },
                                             },
                                         ],
                                     },
                                 ],
+                                voice: {
+                                    provider: "assembly-ai",
+                                    cachingEnabled: true,
+                                    chunkPlan: {
+                                        enabled: true,
+                                        minCharacters: 30,
+                                        punctuationBoundaries: [
+                                            "。",
+                                            "，",
+                                            ".",
+                                            "!",
+                                            "?",
+                                            ";",
+                                            "،",
+                                            "۔",
+                                            "।",
+                                            "॥",
+                                            "|",
+                                            "||",
+                                            ",",
+                                            ":",
+                                        ],
+                                        formatPlan: { enabled: true, numberToDigitsCutoff: 2025 },
+                                    },
+                                    fallbackPlan: {
+                                        voices: [
+                                            {
+                                                provider: "assembly-ai",
+                                                cachingEnabled: true,
+                                                chunkPlan: {
+                                                    enabled: true,
+                                                    minCharacters: 30,
+                                                    punctuationBoundaries: [
+                                                        "。",
+                                                        "，",
+                                                        ".",
+                                                        "!",
+                                                        "?",
+                                                        ";",
+                                                        "،",
+                                                        "۔",
+                                                        "।",
+                                                        "॥",
+                                                        "|",
+                                                        "||",
+                                                        ",",
+                                                        ":",
+                                                    ],
+                                                    formatPlan: { enabled: true, numberToDigitsCutoff: 2025 },
+                                                },
+                                            },
+                                        ],
+                                    },
+                                },
+                                transcriber: {
+                                    provider: "assembly-ai",
+                                    confidenceThreshold: 0.4,
+                                    formatTurns: true,
+                                    endOfTurnConfidenceThreshold: 0.7,
+                                    minEndOfTurnSilenceWhenConfident: 160,
+                                    maxTurnSilence: 400,
+                                    vadAssistedEndpointingEnabled: true,
+                                    fallbackPlan: {
+                                        transcribers: [
+                                            {
+                                                provider: "assembly-ai",
+                                                confidenceThreshold: 0.4,
+                                                formatTurns: true,
+                                                endOfTurnConfidenceThreshold: 0.7,
+                                                minEndOfTurnSilenceWhenConfident: 160,
+                                                maxTurnSilence: 400,
+                                                vadAssistedEndpointingEnabled: true,
+                                            },
+                                        ],
+                                    },
+                                },
                                 "tools:append": [
                                     {
                                         type: "apiRequest",
@@ -292,7 +291,6 @@ describe("SimulationRunsClient", () => {
                                         credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                         url: "url",
                                         backoffPlan: {
-                                            type: { key: "value" },
                                             maxRetries: 0,
                                             baseDelaySeconds: 1,
                                             excludedStatusCodes: [
@@ -310,6 +308,8 @@ describe("SimulationRunsClient", () => {
                                                     target: { position: -1 },
                                                 },
                                             ],
+                                            message:
+                                                "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                         },
                                     },
                                 ],
@@ -319,9 +319,8 @@ describe("SimulationRunsClient", () => {
                                         message:
                                             "For quality purposes, this call may be recorded. Please stay on the line if you agree or end the call if you do not consent.",
                                         voice: {
-                                            provider: "azure",
+                                            provider: "assembly-ai",
                                             cachingEnabled: true,
-                                            voiceId: "andrew",
                                             chunkPlan: {
                                                 enabled: true,
                                                 minCharacters: 30,
@@ -346,9 +345,8 @@ describe("SimulationRunsClient", () => {
                                             fallbackPlan: {
                                                 voices: [
                                                     {
-                                                        provider: "azure",
+                                                        provider: "assembly-ai",
                                                         cachingEnabled: true,
-                                                        voiceId: "andrew",
                                                         chunkPlan: {
                                                             enabled: true,
                                                             minCharacters: 30,
@@ -378,6 +376,7 @@ describe("SimulationRunsClient", () => {
                                     },
                                 },
                                 backgroundSpeechDenoisingPlan: {
+                                    smartDenoisingPlan: { intensity: 100 },
                                     fourierDenoisingPlan: {
                                         mediaDetectionEnabled: true,
                                         staticThreshold: -35,
@@ -481,7 +480,6 @@ describe("SimulationRunsClient", () => {
                                     credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                     staticIpAddressesEnabled: false,
                                     backoffPlan: {
-                                        type: { key: "value" },
                                         maxRetries: 0,
                                         baseDelaySeconds: 1,
                                         excludedStatusCodes: [
@@ -494,6 +492,10 @@ describe("SimulationRunsClient", () => {
                                 },
                             },
                             latencyExpectations: [{ metric: "turn", aggregation: "mean", thresholdMs: 1200 }],
+                            transcriptReplay: {
+                                recordingUrl: "https://example.com/recordings/call-123.wav",
+                                answerKey: { transcript: "transcript", keyValues: [{ value: "lisinopril" }] },
+                            },
                         },
                         personality: {
                             name: "name",
@@ -531,7 +533,6 @@ describe("SimulationRunsClient", () => {
                                             credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                             url: "url",
                                             backoffPlan: {
-                                                type: { key: "value" },
                                                 maxRetries: 0,
                                                 baseDelaySeconds: 1,
                                                 excludedStatusCodes: [
@@ -549,6 +550,8 @@ describe("SimulationRunsClient", () => {
                                                         target: { position: -1 },
                                                     },
                                                 ],
+                                                message:
+                                                    "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                             },
                                         },
                                     ],
@@ -559,7 +562,6 @@ describe("SimulationRunsClient", () => {
                                             credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                             staticIpAddressesEnabled: false,
                                             backoffPlan: {
-                                                type: { key: "value" },
                                                 maxRetries: 0,
                                                 baseDelaySeconds: 1,
                                                 excludedStatusCodes: [
@@ -574,9 +576,8 @@ describe("SimulationRunsClient", () => {
                                     model: "claude-3-opus-20240229",
                                 },
                                 voice: {
-                                    provider: "azure",
+                                    provider: "assembly-ai",
                                     cachingEnabled: true,
-                                    voiceId: "andrew",
                                     chunkPlan: {
                                         enabled: true,
                                         minCharacters: 30,
@@ -601,9 +602,8 @@ describe("SimulationRunsClient", () => {
                                     fallbackPlan: {
                                         voices: [
                                             {
-                                                provider: "azure",
+                                                provider: "assembly-ai",
                                                 cachingEnabled: true,
-                                                voiceId: "andrew",
                                                 chunkPlan: {
                                                     enabled: true,
                                                     minCharacters: 30,
@@ -677,7 +677,6 @@ describe("SimulationRunsClient", () => {
                                                     credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                                     url: "url",
                                                     backoffPlan: {
-                                                        type: { key: "value" },
                                                         maxRetries: 0,
                                                         baseDelaySeconds: 1,
                                                         excludedStatusCodes: [
@@ -695,6 +694,8 @@ describe("SimulationRunsClient", () => {
                                                                 target: { position: -1 },
                                                             },
                                                         ],
+                                                        message:
+                                                            "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                                     },
                                                 },
                                             },
@@ -707,9 +708,8 @@ describe("SimulationRunsClient", () => {
                                         message:
                                             "For quality purposes, this call may be recorded. Please stay on the line if you agree or end the call if you do not consent.",
                                         voice: {
-                                            provider: "azure",
+                                            provider: "assembly-ai",
                                             cachingEnabled: true,
-                                            voiceId: "andrew",
                                             chunkPlan: {
                                                 enabled: true,
                                                 minCharacters: 30,
@@ -734,9 +734,8 @@ describe("SimulationRunsClient", () => {
                                             fallbackPlan: {
                                                 voices: [
                                                     {
-                                                        provider: "azure",
+                                                        provider: "assembly-ai",
                                                         cachingEnabled: true,
-                                                        voiceId: "andrew",
                                                         chunkPlan: {
                                                             enabled: true,
                                                             minCharacters: 30,
@@ -766,6 +765,7 @@ describe("SimulationRunsClient", () => {
                                     },
                                 },
                                 backgroundSpeechDenoisingPlan: {
+                                    smartDenoisingPlan: { intensity: 100 },
                                     fourierDenoisingPlan: {
                                         mediaDetectionEnabled: true,
                                         staticThreshold: -35,
@@ -869,7 +869,6 @@ describe("SimulationRunsClient", () => {
                                     credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                     staticIpAddressesEnabled: false,
                                     backoffPlan: {
-                                        type: { key: "value" },
                                         maxRetries: 0,
                                         baseDelaySeconds: 1,
                                         excludedStatusCodes: [
@@ -921,7 +920,6 @@ describe("SimulationRunsClient", () => {
                                     credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                     url: "url",
                                     backoffPlan: {
-                                        type: { key: "value" },
                                         maxRetries: 0,
                                         baseDelaySeconds: 1,
                                         excludedStatusCodes: [
@@ -939,6 +937,8 @@ describe("SimulationRunsClient", () => {
                                                 target: { position: -1 },
                                             },
                                         ],
+                                        message:
+                                            "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                     },
                                 },
                             ],
@@ -949,7 +949,6 @@ describe("SimulationRunsClient", () => {
                                     credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                     staticIpAddressesEnabled: false,
                                     backoffPlan: {
-                                        type: { key: "value" },
                                         maxRetries: 0,
                                         baseDelaySeconds: 1,
                                         excludedStatusCodes: [
@@ -964,9 +963,8 @@ describe("SimulationRunsClient", () => {
                             model: "claude-3-opus-20240229",
                         },
                         voice: {
-                            provider: "azure",
+                            provider: "assembly-ai",
                             cachingEnabled: true,
-                            voiceId: "andrew",
                             chunkPlan: {
                                 enabled: true,
                                 minCharacters: 30,
@@ -991,9 +989,8 @@ describe("SimulationRunsClient", () => {
                             fallbackPlan: {
                                 voices: [
                                     {
-                                        provider: "azure",
+                                        provider: "assembly-ai",
                                         cachingEnabled: true,
-                                        voiceId: "andrew",
                                         chunkPlan: {
                                             enabled: true,
                                             minCharacters: 30,
@@ -1067,7 +1064,6 @@ describe("SimulationRunsClient", () => {
                                             credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                             url: "url",
                                             backoffPlan: {
-                                                type: { key: "value" },
                                                 maxRetries: 0,
                                                 baseDelaySeconds: 1,
                                                 excludedStatusCodes: [
@@ -1085,6 +1081,8 @@ describe("SimulationRunsClient", () => {
                                                         target: { position: -1 },
                                                     },
                                                 ],
+                                                message:
+                                                    "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                             },
                                         },
                                     },
@@ -1097,9 +1095,8 @@ describe("SimulationRunsClient", () => {
                                 message:
                                     "For quality purposes, this call may be recorded. Please stay on the line if you agree or end the call if you do not consent.",
                                 voice: {
-                                    provider: "azure",
+                                    provider: "assembly-ai",
                                     cachingEnabled: true,
-                                    voiceId: "andrew",
                                     chunkPlan: {
                                         enabled: true,
                                         minCharacters: 30,
@@ -1124,9 +1121,8 @@ describe("SimulationRunsClient", () => {
                                     fallbackPlan: {
                                         voices: [
                                             {
-                                                provider: "azure",
+                                                provider: "assembly-ai",
                                                 cachingEnabled: true,
-                                                voiceId: "andrew",
                                                 chunkPlan: {
                                                     enabled: true,
                                                     minCharacters: 30,
@@ -1156,6 +1152,7 @@ describe("SimulationRunsClient", () => {
                             },
                         },
                         backgroundSpeechDenoisingPlan: {
+                            smartDenoisingPlan: { intensity: 100 },
                             fourierDenoisingPlan: {
                                 mediaDetectionEnabled: true,
                                 staticThreshold: -35,
@@ -1259,7 +1256,6 @@ describe("SimulationRunsClient", () => {
                             credentialId: "550e8400-e29b-41d4-a716-446655440000",
                             staticIpAddressesEnabled: false,
                             backoffPlan: {
-                                type: { key: "value" },
                                 maxRetries: 0,
                                 baseDelaySeconds: 1,
                                 excludedStatusCodes: [
@@ -1307,6 +1303,7 @@ describe("SimulationRunsClient", () => {
                     distinctSimulationTotal: 1.1,
                     distinctSimulationFailed: 1.1,
                 },
+                includeTargetStructuredOutputs: true,
                 simulations: [
                     {
                         type: "simulation",
@@ -1351,9 +1348,6 @@ describe("SimulationRunsClient", () => {
                                                 credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                                 staticIpAddressesEnabled: false,
                                                 backoffPlan: {
-                                                    type: {
-                                                        key: "value",
-                                                    },
                                                     maxRetries: 0,
                                                     baseDelaySeconds: 1,
                                                     excludedStatusCodes: [
@@ -1377,28 +1371,6 @@ describe("SimulationRunsClient", () => {
                                 },
                             ],
                             targetOverrides: {
-                                transcriber: {
-                                    provider: "assembly-ai",
-                                    confidenceThreshold: 0.4,
-                                    formatTurns: true,
-                                    endOfTurnConfidenceThreshold: 0.7,
-                                    minEndOfTurnSilenceWhenConfident: 160,
-                                    maxTurnSilence: 400,
-                                    vadAssistedEndpointingEnabled: true,
-                                    fallbackPlan: {
-                                        transcribers: [
-                                            {
-                                                provider: "assembly-ai",
-                                                confidenceThreshold: 0.4,
-                                                formatTurns: true,
-                                                endOfTurnConfidenceThreshold: 0.7,
-                                                minEndOfTurnSilenceWhenConfident: 160,
-                                                maxTurnSilence: 400,
-                                                vadAssistedEndpointingEnabled: true,
-                                            },
-                                        ],
-                                    },
-                                },
                                 model: {
                                     provider: "anthropic",
                                     tools: [
@@ -1415,9 +1387,6 @@ describe("SimulationRunsClient", () => {
                                             credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                             url: "url",
                                             backoffPlan: {
-                                                type: {
-                                                    key: "value",
-                                                },
                                                 maxRetries: 0,
                                                 baseDelaySeconds: 1,
                                                 excludedStatusCodes: [
@@ -1445,6 +1414,8 @@ describe("SimulationRunsClient", () => {
                                                         },
                                                     },
                                                 ],
+                                                message:
+                                                    "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                             },
                                         },
                                     ],
@@ -1455,9 +1426,6 @@ describe("SimulationRunsClient", () => {
                                             credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                             staticIpAddressesEnabled: false,
                                             backoffPlan: {
-                                                type: {
-                                                    key: "value",
-                                                },
                                                 maxRetries: 0,
                                                 baseDelaySeconds: 1,
                                                 excludedStatusCodes: [
@@ -1478,68 +1446,6 @@ describe("SimulationRunsClient", () => {
                                         },
                                     },
                                     model: "claude-3-opus-20240229",
-                                },
-                                voice: {
-                                    provider: "azure",
-                                    cachingEnabled: true,
-                                    voiceId: "andrew",
-                                    chunkPlan: {
-                                        enabled: true,
-                                        minCharacters: 30,
-                                        punctuationBoundaries: [
-                                            "\u3002",
-                                            "\uFF0C",
-                                            ".",
-                                            "!",
-                                            "?",
-                                            ";",
-                                            "\u060C",
-                                            "\u06D4",
-                                            "\u0964",
-                                            "\u0965",
-                                            "|",
-                                            "||",
-                                            ",",
-                                            ":",
-                                        ],
-                                        formatPlan: {
-                                            enabled: true,
-                                            numberToDigitsCutoff: 2025,
-                                        },
-                                    },
-                                    fallbackPlan: {
-                                        voices: [
-                                            {
-                                                provider: "azure",
-                                                cachingEnabled: true,
-                                                voiceId: "andrew",
-                                                chunkPlan: {
-                                                    enabled: true,
-                                                    minCharacters: 30,
-                                                    punctuationBoundaries: [
-                                                        "\u3002",
-                                                        "\uFF0C",
-                                                        ".",
-                                                        "!",
-                                                        "?",
-                                                        ";",
-                                                        "\u060C",
-                                                        "\u06D4",
-                                                        "\u0964",
-                                                        "\u0965",
-                                                        "|",
-                                                        "||",
-                                                        ",",
-                                                        ":",
-                                                    ],
-                                                    formatPlan: {
-                                                        enabled: true,
-                                                        numberToDigitsCutoff: 2025,
-                                                    },
-                                                },
-                                            },
-                                        ],
-                                    },
                                 },
                                 firstMessage: "Hello! How can I help you today?",
                                 clientMessages: [
@@ -1605,9 +1511,6 @@ describe("SimulationRunsClient", () => {
                                                     credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                                     url: "url",
                                                     backoffPlan: {
-                                                        type: {
-                                                            key: "value",
-                                                        },
                                                         maxRetries: 0,
                                                         baseDelaySeconds: 1,
                                                         excludedStatusCodes: [
@@ -1635,12 +1538,96 @@ describe("SimulationRunsClient", () => {
                                                                 },
                                                             },
                                                         ],
+                                                        message:
+                                                            "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                                     },
                                                 },
                                             },
                                         ],
                                     },
                                 ],
+                                voice: {
+                                    provider: "assembly-ai",
+                                    cachingEnabled: true,
+                                    chunkPlan: {
+                                        enabled: true,
+                                        minCharacters: 30,
+                                        punctuationBoundaries: [
+                                            "\u3002",
+                                            "\uFF0C",
+                                            ".",
+                                            "!",
+                                            "?",
+                                            ";",
+                                            "\u060C",
+                                            "\u06D4",
+                                            "\u0964",
+                                            "\u0965",
+                                            "|",
+                                            "||",
+                                            ",",
+                                            ":",
+                                        ],
+                                        formatPlan: {
+                                            enabled: true,
+                                            numberToDigitsCutoff: 2025,
+                                        },
+                                    },
+                                    fallbackPlan: {
+                                        voices: [
+                                            {
+                                                provider: "assembly-ai",
+                                                cachingEnabled: true,
+                                                chunkPlan: {
+                                                    enabled: true,
+                                                    minCharacters: 30,
+                                                    punctuationBoundaries: [
+                                                        "\u3002",
+                                                        "\uFF0C",
+                                                        ".",
+                                                        "!",
+                                                        "?",
+                                                        ";",
+                                                        "\u060C",
+                                                        "\u06D4",
+                                                        "\u0964",
+                                                        "\u0965",
+                                                        "|",
+                                                        "||",
+                                                        ",",
+                                                        ":",
+                                                    ],
+                                                    formatPlan: {
+                                                        enabled: true,
+                                                        numberToDigitsCutoff: 2025,
+                                                    },
+                                                },
+                                            },
+                                        ],
+                                    },
+                                },
+                                transcriber: {
+                                    provider: "assembly-ai",
+                                    confidenceThreshold: 0.4,
+                                    formatTurns: true,
+                                    endOfTurnConfidenceThreshold: 0.7,
+                                    minEndOfTurnSilenceWhenConfident: 160,
+                                    maxTurnSilence: 400,
+                                    vadAssistedEndpointingEnabled: true,
+                                    fallbackPlan: {
+                                        transcribers: [
+                                            {
+                                                provider: "assembly-ai",
+                                                confidenceThreshold: 0.4,
+                                                formatTurns: true,
+                                                endOfTurnConfidenceThreshold: 0.7,
+                                                minEndOfTurnSilenceWhenConfident: 160,
+                                                maxTurnSilence: 400,
+                                                vadAssistedEndpointingEnabled: true,
+                                            },
+                                        ],
+                                    },
+                                },
                                 "tools:append": [
                                     {
                                         type: "apiRequest",
@@ -1655,9 +1642,6 @@ describe("SimulationRunsClient", () => {
                                         credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                         url: "url",
                                         backoffPlan: {
-                                            type: {
-                                                key: "value",
-                                            },
                                             maxRetries: 0,
                                             baseDelaySeconds: 1,
                                             excludedStatusCodes: [
@@ -1685,6 +1669,8 @@ describe("SimulationRunsClient", () => {
                                                     },
                                                 },
                                             ],
+                                            message:
+                                                "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                         },
                                     },
                                 ],
@@ -1694,9 +1680,8 @@ describe("SimulationRunsClient", () => {
                                         message:
                                             "For quality purposes, this call may be recorded. Please stay on the line if you agree or end the call if you do not consent.",
                                         voice: {
-                                            provider: "azure",
+                                            provider: "assembly-ai",
                                             cachingEnabled: true,
-                                            voiceId: "andrew",
                                             chunkPlan: {
                                                 enabled: true,
                                                 minCharacters: 30,
@@ -1724,9 +1709,8 @@ describe("SimulationRunsClient", () => {
                                             fallbackPlan: {
                                                 voices: [
                                                     {
-                                                        provider: "azure",
+                                                        provider: "assembly-ai",
                                                         cachingEnabled: true,
-                                                        voiceId: "andrew",
                                                         chunkPlan: {
                                                             enabled: true,
                                                             minCharacters: 30,
@@ -1759,6 +1743,9 @@ describe("SimulationRunsClient", () => {
                                     },
                                 },
                                 backgroundSpeechDenoisingPlan: {
+                                    smartDenoisingPlan: {
+                                        intensity: 100,
+                                    },
                                     fourierDenoisingPlan: {
                                         mediaDetectionEnabled: true,
                                         staticThreshold: -35,
@@ -1876,9 +1863,6 @@ describe("SimulationRunsClient", () => {
                                     credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                     staticIpAddressesEnabled: false,
                                     backoffPlan: {
-                                        type: {
-                                            key: "value",
-                                        },
                                         maxRetries: 0,
                                         baseDelaySeconds: 1,
                                         excludedStatusCodes: [
@@ -1905,6 +1889,17 @@ describe("SimulationRunsClient", () => {
                                     thresholdMs: 1200,
                                 },
                             ],
+                            transcriptReplay: {
+                                recordingUrl: "https://example.com/recordings/call-123.wav",
+                                answerKey: {
+                                    transcript: "transcript",
+                                    keyValues: [
+                                        {
+                                            value: "lisinopril",
+                                        },
+                                    ],
+                                },
+                            },
                         },
                         personality: {
                             name: "name",
@@ -1947,9 +1942,6 @@ describe("SimulationRunsClient", () => {
                                             credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                             url: "url",
                                             backoffPlan: {
-                                                type: {
-                                                    key: "value",
-                                                },
                                                 maxRetries: 0,
                                                 baseDelaySeconds: 1,
                                                 excludedStatusCodes: [
@@ -1977,6 +1969,8 @@ describe("SimulationRunsClient", () => {
                                                         },
                                                     },
                                                 ],
+                                                message:
+                                                    "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                             },
                                         },
                                     ],
@@ -1987,9 +1981,6 @@ describe("SimulationRunsClient", () => {
                                             credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                             staticIpAddressesEnabled: false,
                                             backoffPlan: {
-                                                type: {
-                                                    key: "value",
-                                                },
                                                 maxRetries: 0,
                                                 baseDelaySeconds: 1,
                                                 excludedStatusCodes: [
@@ -2012,9 +2003,8 @@ describe("SimulationRunsClient", () => {
                                     model: "claude-3-opus-20240229",
                                 },
                                 voice: {
-                                    provider: "azure",
+                                    provider: "assembly-ai",
                                     cachingEnabled: true,
-                                    voiceId: "andrew",
                                     chunkPlan: {
                                         enabled: true,
                                         minCharacters: 30,
@@ -2042,9 +2032,8 @@ describe("SimulationRunsClient", () => {
                                     fallbackPlan: {
                                         voices: [
                                             {
-                                                provider: "azure",
+                                                provider: "assembly-ai",
                                                 cachingEnabled: true,
-                                                voiceId: "andrew",
                                                 chunkPlan: {
                                                     enabled: true,
                                                     minCharacters: 30,
@@ -2137,9 +2126,6 @@ describe("SimulationRunsClient", () => {
                                                     credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                                     url: "url",
                                                     backoffPlan: {
-                                                        type: {
-                                                            key: "value",
-                                                        },
                                                         maxRetries: 0,
                                                         baseDelaySeconds: 1,
                                                         excludedStatusCodes: [
@@ -2167,6 +2153,8 @@ describe("SimulationRunsClient", () => {
                                                                 },
                                                             },
                                                         ],
+                                                        message:
+                                                            "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                                     },
                                                 },
                                             },
@@ -2179,9 +2167,8 @@ describe("SimulationRunsClient", () => {
                                         message:
                                             "For quality purposes, this call may be recorded. Please stay on the line if you agree or end the call if you do not consent.",
                                         voice: {
-                                            provider: "azure",
+                                            provider: "assembly-ai",
                                             cachingEnabled: true,
-                                            voiceId: "andrew",
                                             chunkPlan: {
                                                 enabled: true,
                                                 minCharacters: 30,
@@ -2209,9 +2196,8 @@ describe("SimulationRunsClient", () => {
                                             fallbackPlan: {
                                                 voices: [
                                                     {
-                                                        provider: "azure",
+                                                        provider: "assembly-ai",
                                                         cachingEnabled: true,
-                                                        voiceId: "andrew",
                                                         chunkPlan: {
                                                             enabled: true,
                                                             minCharacters: 30,
@@ -2244,6 +2230,9 @@ describe("SimulationRunsClient", () => {
                                     },
                                 },
                                 backgroundSpeechDenoisingPlan: {
+                                    smartDenoisingPlan: {
+                                        intensity: 100,
+                                    },
                                     fourierDenoisingPlan: {
                                         mediaDetectionEnabled: true,
                                         staticThreshold: -35,
@@ -2361,9 +2350,6 @@ describe("SimulationRunsClient", () => {
                                     credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                     staticIpAddressesEnabled: false,
                                     backoffPlan: {
-                                        type: {
-                                            key: "value",
-                                        },
                                         maxRetries: 0,
                                         baseDelaySeconds: 1,
                                         excludedStatusCodes: [
@@ -2428,9 +2414,6 @@ describe("SimulationRunsClient", () => {
                                     credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                     url: "url",
                                     backoffPlan: {
-                                        type: {
-                                            key: "value",
-                                        },
                                         maxRetries: 0,
                                         baseDelaySeconds: 1,
                                         excludedStatusCodes: [
@@ -2458,6 +2441,8 @@ describe("SimulationRunsClient", () => {
                                                 },
                                             },
                                         ],
+                                        message:
+                                            "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                     },
                                 },
                             ],
@@ -2468,9 +2453,6 @@ describe("SimulationRunsClient", () => {
                                     credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                     staticIpAddressesEnabled: false,
                                     backoffPlan: {
-                                        type: {
-                                            key: "value",
-                                        },
                                         maxRetries: 0,
                                         baseDelaySeconds: 1,
                                         excludedStatusCodes: [
@@ -2493,9 +2475,8 @@ describe("SimulationRunsClient", () => {
                             model: "claude-3-opus-20240229",
                         },
                         voice: {
-                            provider: "azure",
+                            provider: "assembly-ai",
                             cachingEnabled: true,
-                            voiceId: "andrew",
                             chunkPlan: {
                                 enabled: true,
                                 minCharacters: 30,
@@ -2523,9 +2504,8 @@ describe("SimulationRunsClient", () => {
                             fallbackPlan: {
                                 voices: [
                                     {
-                                        provider: "azure",
+                                        provider: "assembly-ai",
                                         cachingEnabled: true,
-                                        voiceId: "andrew",
                                         chunkPlan: {
                                             enabled: true,
                                             minCharacters: 30,
@@ -2618,9 +2598,6 @@ describe("SimulationRunsClient", () => {
                                             credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                             url: "url",
                                             backoffPlan: {
-                                                type: {
-                                                    key: "value",
-                                                },
                                                 maxRetries: 0,
                                                 baseDelaySeconds: 1,
                                                 excludedStatusCodes: [
@@ -2648,6 +2625,8 @@ describe("SimulationRunsClient", () => {
                                                         },
                                                     },
                                                 ],
+                                                message:
+                                                    "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                             },
                                         },
                                     },
@@ -2660,9 +2639,8 @@ describe("SimulationRunsClient", () => {
                                 message:
                                     "For quality purposes, this call may be recorded. Please stay on the line if you agree or end the call if you do not consent.",
                                 voice: {
-                                    provider: "azure",
+                                    provider: "assembly-ai",
                                     cachingEnabled: true,
-                                    voiceId: "andrew",
                                     chunkPlan: {
                                         enabled: true,
                                         minCharacters: 30,
@@ -2690,9 +2668,8 @@ describe("SimulationRunsClient", () => {
                                     fallbackPlan: {
                                         voices: [
                                             {
-                                                provider: "azure",
+                                                provider: "assembly-ai",
                                                 cachingEnabled: true,
-                                                voiceId: "andrew",
                                                 chunkPlan: {
                                                     enabled: true,
                                                     minCharacters: 30,
@@ -2725,6 +2702,9 @@ describe("SimulationRunsClient", () => {
                             },
                         },
                         backgroundSpeechDenoisingPlan: {
+                            smartDenoisingPlan: {
+                                intensity: 100,
+                            },
                             fourierDenoisingPlan: {
                                 mediaDetectionEnabled: true,
                                 staticThreshold: -35,
@@ -2842,9 +2822,6 @@ describe("SimulationRunsClient", () => {
                             credentialId: "550e8400-e29b-41d4-a716-446655440000",
                             staticIpAddressesEnabled: false,
                             backoffPlan: {
-                                type: {
-                                    key: "value",
-                                },
                                 maxRetries: 0,
                                 baseDelaySeconds: 1,
                                 excludedStatusCodes: [
@@ -2897,6 +2874,7 @@ describe("SimulationRunsClient", () => {
                 distinctSimulationTotal: 1.1,
                 distinctSimulationFailed: 1.1,
             },
+            includeTargetStructuredOutputs: true,
             simulations: [
                 {
                     type: "simulation",
@@ -2933,7 +2911,6 @@ describe("SimulationRunsClient", () => {
                                             credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                             staticIpAddressesEnabled: false,
                                             backoffPlan: {
-                                                type: { key: "value" },
                                                 maxRetries: 0,
                                                 baseDelaySeconds: 1,
                                                 excludedStatusCodes: [
@@ -2949,28 +2926,6 @@ describe("SimulationRunsClient", () => {
                             },
                         ],
                         targetOverrides: {
-                            transcriber: {
-                                provider: "assembly-ai",
-                                confidenceThreshold: 0.4,
-                                formatTurns: true,
-                                endOfTurnConfidenceThreshold: 0.7,
-                                minEndOfTurnSilenceWhenConfident: 160,
-                                maxTurnSilence: 400,
-                                vadAssistedEndpointingEnabled: true,
-                                fallbackPlan: {
-                                    transcribers: [
-                                        {
-                                            provider: "assembly-ai",
-                                            confidenceThreshold: 0.4,
-                                            formatTurns: true,
-                                            endOfTurnConfidenceThreshold: 0.7,
-                                            minEndOfTurnSilenceWhenConfident: 160,
-                                            maxTurnSilence: 400,
-                                            vadAssistedEndpointingEnabled: true,
-                                        },
-                                    ],
-                                },
-                            },
                             model: {
                                 provider: "anthropic",
                                 tools: [
@@ -2982,7 +2937,6 @@ describe("SimulationRunsClient", () => {
                                         credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                         url: "url",
                                         backoffPlan: {
-                                            type: { key: "value" },
                                             maxRetries: 0,
                                             baseDelaySeconds: 1,
                                             excludedStatusCodes: [
@@ -3000,6 +2954,8 @@ describe("SimulationRunsClient", () => {
                                                     target: { position: -1 },
                                                 },
                                             ],
+                                            message:
+                                                "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                         },
                                     },
                                 ],
@@ -3010,7 +2966,6 @@ describe("SimulationRunsClient", () => {
                                         credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                         staticIpAddressesEnabled: false,
                                         backoffPlan: {
-                                            type: { key: "value" },
                                             maxRetries: 0,
                                             baseDelaySeconds: 1,
                                             excludedStatusCodes: [
@@ -3023,62 +2978,6 @@ describe("SimulationRunsClient", () => {
                                     },
                                 },
                                 model: "claude-3-opus-20240229",
-                            },
-                            voice: {
-                                provider: "azure",
-                                cachingEnabled: true,
-                                voiceId: "andrew",
-                                chunkPlan: {
-                                    enabled: true,
-                                    minCharacters: 30,
-                                    punctuationBoundaries: [
-                                        "。",
-                                        "，",
-                                        ".",
-                                        "!",
-                                        "?",
-                                        ";",
-                                        "،",
-                                        "۔",
-                                        "।",
-                                        "॥",
-                                        "|",
-                                        "||",
-                                        ",",
-                                        ":",
-                                    ],
-                                    formatPlan: { enabled: true, numberToDigitsCutoff: 2025 },
-                                },
-                                fallbackPlan: {
-                                    voices: [
-                                        {
-                                            provider: "azure",
-                                            cachingEnabled: true,
-                                            voiceId: "andrew",
-                                            chunkPlan: {
-                                                enabled: true,
-                                                minCharacters: 30,
-                                                punctuationBoundaries: [
-                                                    "。",
-                                                    "，",
-                                                    ".",
-                                                    "!",
-                                                    "?",
-                                                    ";",
-                                                    "،",
-                                                    "۔",
-                                                    "।",
-                                                    "॥",
-                                                    "|",
-                                                    "||",
-                                                    ",",
-                                                    ":",
-                                                ],
-                                                formatPlan: { enabled: true, numberToDigitsCutoff: 2025 },
-                                            },
-                                        },
-                                    ],
-                                },
                             },
                             firstMessage: "Hello! How can I help you today?",
                             clientMessages: [
@@ -3128,7 +3027,6 @@ describe("SimulationRunsClient", () => {
                                                 credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                                 url: "url",
                                                 backoffPlan: {
-                                                    type: { key: "value" },
                                                     maxRetries: 0,
                                                     baseDelaySeconds: 1,
                                                     excludedStatusCodes: [
@@ -3146,12 +3044,90 @@ describe("SimulationRunsClient", () => {
                                                             target: { position: -1 },
                                                         },
                                                     ],
+                                                    message:
+                                                        "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                                 },
                                             },
                                         },
                                     ],
                                 },
                             ],
+                            voice: {
+                                provider: "assembly-ai",
+                                cachingEnabled: true,
+                                chunkPlan: {
+                                    enabled: true,
+                                    minCharacters: 30,
+                                    punctuationBoundaries: [
+                                        "。",
+                                        "，",
+                                        ".",
+                                        "!",
+                                        "?",
+                                        ";",
+                                        "،",
+                                        "۔",
+                                        "।",
+                                        "॥",
+                                        "|",
+                                        "||",
+                                        ",",
+                                        ":",
+                                    ],
+                                    formatPlan: { enabled: true, numberToDigitsCutoff: 2025 },
+                                },
+                                fallbackPlan: {
+                                    voices: [
+                                        {
+                                            provider: "assembly-ai",
+                                            cachingEnabled: true,
+                                            chunkPlan: {
+                                                enabled: true,
+                                                minCharacters: 30,
+                                                punctuationBoundaries: [
+                                                    "。",
+                                                    "，",
+                                                    ".",
+                                                    "!",
+                                                    "?",
+                                                    ";",
+                                                    "،",
+                                                    "۔",
+                                                    "।",
+                                                    "॥",
+                                                    "|",
+                                                    "||",
+                                                    ",",
+                                                    ":",
+                                                ],
+                                                formatPlan: { enabled: true, numberToDigitsCutoff: 2025 },
+                                            },
+                                        },
+                                    ],
+                                },
+                            },
+                            transcriber: {
+                                provider: "assembly-ai",
+                                confidenceThreshold: 0.4,
+                                formatTurns: true,
+                                endOfTurnConfidenceThreshold: 0.7,
+                                minEndOfTurnSilenceWhenConfident: 160,
+                                maxTurnSilence: 400,
+                                vadAssistedEndpointingEnabled: true,
+                                fallbackPlan: {
+                                    transcribers: [
+                                        {
+                                            provider: "assembly-ai",
+                                            confidenceThreshold: 0.4,
+                                            formatTurns: true,
+                                            endOfTurnConfidenceThreshold: 0.7,
+                                            minEndOfTurnSilenceWhenConfident: 160,
+                                            maxTurnSilence: 400,
+                                            vadAssistedEndpointingEnabled: true,
+                                        },
+                                    ],
+                                },
+                            },
                             "tools:append": [
                                 {
                                     type: "apiRequest",
@@ -3161,7 +3137,6 @@ describe("SimulationRunsClient", () => {
                                     credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                     url: "url",
                                     backoffPlan: {
-                                        type: { key: "value" },
                                         maxRetries: 0,
                                         baseDelaySeconds: 1,
                                         excludedStatusCodes: [
@@ -3179,6 +3154,8 @@ describe("SimulationRunsClient", () => {
                                                 target: { position: -1 },
                                             },
                                         ],
+                                        message:
+                                            "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                     },
                                 },
                             ],
@@ -3188,9 +3165,8 @@ describe("SimulationRunsClient", () => {
                                     message:
                                         "For quality purposes, this call may be recorded. Please stay on the line if you agree or end the call if you do not consent.",
                                     voice: {
-                                        provider: "azure",
+                                        provider: "assembly-ai",
                                         cachingEnabled: true,
-                                        voiceId: "andrew",
                                         chunkPlan: {
                                             enabled: true,
                                             minCharacters: 30,
@@ -3215,9 +3191,8 @@ describe("SimulationRunsClient", () => {
                                         fallbackPlan: {
                                             voices: [
                                                 {
-                                                    provider: "azure",
+                                                    provider: "assembly-ai",
                                                     cachingEnabled: true,
-                                                    voiceId: "andrew",
                                                     chunkPlan: {
                                                         enabled: true,
                                                         minCharacters: 30,
@@ -3247,6 +3222,7 @@ describe("SimulationRunsClient", () => {
                                 },
                             },
                             backgroundSpeechDenoisingPlan: {
+                                smartDenoisingPlan: { intensity: 100 },
                                 fourierDenoisingPlan: {
                                     mediaDetectionEnabled: true,
                                     staticThreshold: -35,
@@ -3350,7 +3326,6 @@ describe("SimulationRunsClient", () => {
                                 credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                 staticIpAddressesEnabled: false,
                                 backoffPlan: {
-                                    type: { key: "value" },
                                     maxRetries: 0,
                                     baseDelaySeconds: 1,
                                     excludedStatusCodes: [
@@ -3363,6 +3338,10 @@ describe("SimulationRunsClient", () => {
                             },
                         },
                         latencyExpectations: [{ metric: "turn", aggregation: "mean", thresholdMs: 1200 }],
+                        transcriptReplay: {
+                            recordingUrl: "https://example.com/recordings/call-123.wav",
+                            answerKey: { transcript: "transcript", keyValues: [{ value: "lisinopril" }] },
+                        },
                     },
                     personalityId: "personalityId",
                     personality: {
@@ -3401,7 +3380,6 @@ describe("SimulationRunsClient", () => {
                                         credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                         url: "url",
                                         backoffPlan: {
-                                            type: { key: "value" },
                                             maxRetries: 0,
                                             baseDelaySeconds: 1,
                                             excludedStatusCodes: [
@@ -3419,6 +3397,8 @@ describe("SimulationRunsClient", () => {
                                                     target: { position: -1 },
                                                 },
                                             ],
+                                            message:
+                                                "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                         },
                                     },
                                 ],
@@ -3429,7 +3409,6 @@ describe("SimulationRunsClient", () => {
                                         credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                         staticIpAddressesEnabled: false,
                                         backoffPlan: {
-                                            type: { key: "value" },
                                             maxRetries: 0,
                                             baseDelaySeconds: 1,
                                             excludedStatusCodes: [
@@ -3444,9 +3423,8 @@ describe("SimulationRunsClient", () => {
                                 model: "claude-3-opus-20240229",
                             },
                             voice: {
-                                provider: "azure",
+                                provider: "assembly-ai",
                                 cachingEnabled: true,
-                                voiceId: "andrew",
                                 chunkPlan: {
                                     enabled: true,
                                     minCharacters: 30,
@@ -3471,9 +3449,8 @@ describe("SimulationRunsClient", () => {
                                 fallbackPlan: {
                                     voices: [
                                         {
-                                            provider: "azure",
+                                            provider: "assembly-ai",
                                             cachingEnabled: true,
-                                            voiceId: "andrew",
                                             chunkPlan: {
                                                 enabled: true,
                                                 minCharacters: 30,
@@ -3547,7 +3524,6 @@ describe("SimulationRunsClient", () => {
                                                 credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                                 url: "url",
                                                 backoffPlan: {
-                                                    type: { key: "value" },
                                                     maxRetries: 0,
                                                     baseDelaySeconds: 1,
                                                     excludedStatusCodes: [
@@ -3565,6 +3541,8 @@ describe("SimulationRunsClient", () => {
                                                             target: { position: -1 },
                                                         },
                                                     ],
+                                                    message:
+                                                        "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                                 },
                                             },
                                         },
@@ -3577,9 +3555,8 @@ describe("SimulationRunsClient", () => {
                                     message:
                                         "For quality purposes, this call may be recorded. Please stay on the line if you agree or end the call if you do not consent.",
                                     voice: {
-                                        provider: "azure",
+                                        provider: "assembly-ai",
                                         cachingEnabled: true,
-                                        voiceId: "andrew",
                                         chunkPlan: {
                                             enabled: true,
                                             minCharacters: 30,
@@ -3604,9 +3581,8 @@ describe("SimulationRunsClient", () => {
                                         fallbackPlan: {
                                             voices: [
                                                 {
-                                                    provider: "azure",
+                                                    provider: "assembly-ai",
                                                     cachingEnabled: true,
-                                                    voiceId: "andrew",
                                                     chunkPlan: {
                                                         enabled: true,
                                                         minCharacters: 30,
@@ -3636,6 +3612,7 @@ describe("SimulationRunsClient", () => {
                                 },
                             },
                             backgroundSpeechDenoisingPlan: {
+                                smartDenoisingPlan: { intensity: 100 },
                                 fourierDenoisingPlan: {
                                     mediaDetectionEnabled: true,
                                     staticThreshold: -35,
@@ -3739,7 +3716,6 @@ describe("SimulationRunsClient", () => {
                                 credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                 staticIpAddressesEnabled: false,
                                 backoffPlan: {
-                                    type: { key: "value" },
                                     maxRetries: 0,
                                     baseDelaySeconds: 1,
                                     excludedStatusCodes: [
@@ -3792,7 +3768,6 @@ describe("SimulationRunsClient", () => {
                                 credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                 url: "url",
                                 backoffPlan: {
-                                    type: { key: "value" },
                                     maxRetries: 0,
                                     baseDelaySeconds: 1,
                                     excludedStatusCodes: [
@@ -3810,6 +3785,8 @@ describe("SimulationRunsClient", () => {
                                             target: { position: -1 },
                                         },
                                     ],
+                                    message:
+                                        "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                 },
                             },
                         ],
@@ -3820,7 +3797,6 @@ describe("SimulationRunsClient", () => {
                                 credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                 staticIpAddressesEnabled: false,
                                 backoffPlan: {
-                                    type: { key: "value" },
                                     maxRetries: 0,
                                     baseDelaySeconds: 1,
                                     excludedStatusCodes: [
@@ -3835,9 +3811,8 @@ describe("SimulationRunsClient", () => {
                         model: "claude-3-opus-20240229",
                     },
                     voice: {
-                        provider: "azure",
+                        provider: "assembly-ai",
                         cachingEnabled: true,
-                        voiceId: "andrew",
                         chunkPlan: {
                             enabled: true,
                             minCharacters: 30,
@@ -3862,9 +3837,8 @@ describe("SimulationRunsClient", () => {
                         fallbackPlan: {
                             voices: [
                                 {
-                                    provider: "azure",
+                                    provider: "assembly-ai",
                                     cachingEnabled: true,
-                                    voiceId: "andrew",
                                     chunkPlan: {
                                         enabled: true,
                                         minCharacters: 30,
@@ -3942,7 +3916,6 @@ describe("SimulationRunsClient", () => {
                                         credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                         url: "url",
                                         backoffPlan: {
-                                            type: { key: "value" },
                                             maxRetries: 0,
                                             baseDelaySeconds: 1,
                                             excludedStatusCodes: [
@@ -3960,6 +3933,8 @@ describe("SimulationRunsClient", () => {
                                                     target: { position: -1 },
                                                 },
                                             ],
+                                            message:
+                                                "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                         },
                                     },
                                 },
@@ -3976,9 +3951,8 @@ describe("SimulationRunsClient", () => {
                             message:
                                 "For quality purposes, this call may be recorded. Please stay on the line if you agree or end the call if you do not consent.",
                             voice: {
-                                provider: "azure",
+                                provider: "assembly-ai",
                                 cachingEnabled: true,
-                                voiceId: "andrew",
                                 chunkPlan: {
                                     enabled: true,
                                     minCharacters: 30,
@@ -4003,9 +3977,8 @@ describe("SimulationRunsClient", () => {
                                 fallbackPlan: {
                                     voices: [
                                         {
-                                            provider: "azure",
+                                            provider: "assembly-ai",
                                             cachingEnabled: true,
-                                            voiceId: "andrew",
                                             chunkPlan: {
                                                 enabled: true,
                                                 minCharacters: 30,
@@ -4036,6 +4009,7 @@ describe("SimulationRunsClient", () => {
                     },
                     metadata: { key: "value" },
                     backgroundSpeechDenoisingPlan: {
+                        smartDenoisingPlan: { intensity: 100 },
                         fourierDenoisingPlan: {
                             mediaDetectionEnabled: true,
                             staticThreshold: -35,
@@ -4140,7 +4114,6 @@ describe("SimulationRunsClient", () => {
                         credentialId: "550e8400-e29b-41d4-a716-446655440000",
                         staticIpAddressesEnabled: false,
                         backoffPlan: {
-                            type: { key: "value" },
                             maxRetries: 0,
                             baseDelaySeconds: 1,
                             excludedStatusCodes: [
@@ -4158,6 +4131,7 @@ describe("SimulationRunsClient", () => {
             simulationRunItemIds: ["simulationRunItemIds"],
             message: "message",
             url: "url",
+            reused: true,
         };
 
         server
@@ -4199,6 +4173,7 @@ describe("SimulationRunsClient", () => {
                 distinctSimulationTotal: 1.1,
                 distinctSimulationFailed: 1.1,
             },
+            includeTargetStructuredOutputs: true,
             simulations: [
                 {
                     type: "simulation",
@@ -4245,9 +4220,6 @@ describe("SimulationRunsClient", () => {
                                             credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                             staticIpAddressesEnabled: false,
                                             backoffPlan: {
-                                                type: {
-                                                    key: "value",
-                                                },
                                                 maxRetries: 0,
                                                 baseDelaySeconds: 1,
                                                 excludedStatusCodes: [
@@ -4271,28 +4243,6 @@ describe("SimulationRunsClient", () => {
                             },
                         ],
                         targetOverrides: {
-                            transcriber: {
-                                provider: "assembly-ai",
-                                confidenceThreshold: 0.4,
-                                formatTurns: true,
-                                endOfTurnConfidenceThreshold: 0.7,
-                                minEndOfTurnSilenceWhenConfident: 160,
-                                maxTurnSilence: 400,
-                                vadAssistedEndpointingEnabled: true,
-                                fallbackPlan: {
-                                    transcribers: [
-                                        {
-                                            provider: "assembly-ai",
-                                            confidenceThreshold: 0.4,
-                                            formatTurns: true,
-                                            endOfTurnConfidenceThreshold: 0.7,
-                                            minEndOfTurnSilenceWhenConfident: 160,
-                                            maxTurnSilence: 400,
-                                            vadAssistedEndpointingEnabled: true,
-                                        },
-                                    ],
-                                },
-                            },
                             model: {
                                 provider: "anthropic",
                                 tools: [
@@ -4309,9 +4259,6 @@ describe("SimulationRunsClient", () => {
                                         credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                         url: "url",
                                         backoffPlan: {
-                                            type: {
-                                                key: "value",
-                                            },
                                             maxRetries: 0,
                                             baseDelaySeconds: 1,
                                             excludedStatusCodes: [
@@ -4339,6 +4286,8 @@ describe("SimulationRunsClient", () => {
                                                     },
                                                 },
                                             ],
+                                            message:
+                                                "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                         },
                                     },
                                 ],
@@ -4349,9 +4298,6 @@ describe("SimulationRunsClient", () => {
                                         credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                         staticIpAddressesEnabled: false,
                                         backoffPlan: {
-                                            type: {
-                                                key: "value",
-                                            },
                                             maxRetries: 0,
                                             baseDelaySeconds: 1,
                                             excludedStatusCodes: [
@@ -4372,68 +4318,6 @@ describe("SimulationRunsClient", () => {
                                     },
                                 },
                                 model: "claude-3-opus-20240229",
-                            },
-                            voice: {
-                                provider: "azure",
-                                cachingEnabled: true,
-                                voiceId: "andrew",
-                                chunkPlan: {
-                                    enabled: true,
-                                    minCharacters: 30,
-                                    punctuationBoundaries: [
-                                        "\u3002",
-                                        "\uFF0C",
-                                        ".",
-                                        "!",
-                                        "?",
-                                        ";",
-                                        "\u060C",
-                                        "\u06D4",
-                                        "\u0964",
-                                        "\u0965",
-                                        "|",
-                                        "||",
-                                        ",",
-                                        ":",
-                                    ],
-                                    formatPlan: {
-                                        enabled: true,
-                                        numberToDigitsCutoff: 2025,
-                                    },
-                                },
-                                fallbackPlan: {
-                                    voices: [
-                                        {
-                                            provider: "azure",
-                                            cachingEnabled: true,
-                                            voiceId: "andrew",
-                                            chunkPlan: {
-                                                enabled: true,
-                                                minCharacters: 30,
-                                                punctuationBoundaries: [
-                                                    "\u3002",
-                                                    "\uFF0C",
-                                                    ".",
-                                                    "!",
-                                                    "?",
-                                                    ";",
-                                                    "\u060C",
-                                                    "\u06D4",
-                                                    "\u0964",
-                                                    "\u0965",
-                                                    "|",
-                                                    "||",
-                                                    ",",
-                                                    ":",
-                                                ],
-                                                formatPlan: {
-                                                    enabled: true,
-                                                    numberToDigitsCutoff: 2025,
-                                                },
-                                            },
-                                        },
-                                    ],
-                                },
                             },
                             firstMessage: "Hello! How can I help you today?",
                             clientMessages: [
@@ -4499,9 +4383,6 @@ describe("SimulationRunsClient", () => {
                                                 credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                                 url: "url",
                                                 backoffPlan: {
-                                                    type: {
-                                                        key: "value",
-                                                    },
                                                     maxRetries: 0,
                                                     baseDelaySeconds: 1,
                                                     excludedStatusCodes: [
@@ -4529,12 +4410,96 @@ describe("SimulationRunsClient", () => {
                                                             },
                                                         },
                                                     ],
+                                                    message:
+                                                        "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                                 },
                                             },
                                         },
                                     ],
                                 },
                             ],
+                            voice: {
+                                provider: "assembly-ai",
+                                cachingEnabled: true,
+                                chunkPlan: {
+                                    enabled: true,
+                                    minCharacters: 30,
+                                    punctuationBoundaries: [
+                                        "\u3002",
+                                        "\uFF0C",
+                                        ".",
+                                        "!",
+                                        "?",
+                                        ";",
+                                        "\u060C",
+                                        "\u06D4",
+                                        "\u0964",
+                                        "\u0965",
+                                        "|",
+                                        "||",
+                                        ",",
+                                        ":",
+                                    ],
+                                    formatPlan: {
+                                        enabled: true,
+                                        numberToDigitsCutoff: 2025,
+                                    },
+                                },
+                                fallbackPlan: {
+                                    voices: [
+                                        {
+                                            provider: "assembly-ai",
+                                            cachingEnabled: true,
+                                            chunkPlan: {
+                                                enabled: true,
+                                                minCharacters: 30,
+                                                punctuationBoundaries: [
+                                                    "\u3002",
+                                                    "\uFF0C",
+                                                    ".",
+                                                    "!",
+                                                    "?",
+                                                    ";",
+                                                    "\u060C",
+                                                    "\u06D4",
+                                                    "\u0964",
+                                                    "\u0965",
+                                                    "|",
+                                                    "||",
+                                                    ",",
+                                                    ":",
+                                                ],
+                                                formatPlan: {
+                                                    enabled: true,
+                                                    numberToDigitsCutoff: 2025,
+                                                },
+                                            },
+                                        },
+                                    ],
+                                },
+                            },
+                            transcriber: {
+                                provider: "assembly-ai",
+                                confidenceThreshold: 0.4,
+                                formatTurns: true,
+                                endOfTurnConfidenceThreshold: 0.7,
+                                minEndOfTurnSilenceWhenConfident: 160,
+                                maxTurnSilence: 400,
+                                vadAssistedEndpointingEnabled: true,
+                                fallbackPlan: {
+                                    transcribers: [
+                                        {
+                                            provider: "assembly-ai",
+                                            confidenceThreshold: 0.4,
+                                            formatTurns: true,
+                                            endOfTurnConfidenceThreshold: 0.7,
+                                            minEndOfTurnSilenceWhenConfident: 160,
+                                            maxTurnSilence: 400,
+                                            vadAssistedEndpointingEnabled: true,
+                                        },
+                                    ],
+                                },
+                            },
                             "tools:append": [
                                 {
                                     type: "apiRequest",
@@ -4549,9 +4514,6 @@ describe("SimulationRunsClient", () => {
                                     credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                     url: "url",
                                     backoffPlan: {
-                                        type: {
-                                            key: "value",
-                                        },
                                         maxRetries: 0,
                                         baseDelaySeconds: 1,
                                         excludedStatusCodes: [
@@ -4579,6 +4541,8 @@ describe("SimulationRunsClient", () => {
                                                 },
                                             },
                                         ],
+                                        message:
+                                            "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                     },
                                 },
                             ],
@@ -4588,9 +4552,8 @@ describe("SimulationRunsClient", () => {
                                     message:
                                         "For quality purposes, this call may be recorded. Please stay on the line if you agree or end the call if you do not consent.",
                                     voice: {
-                                        provider: "azure",
+                                        provider: "assembly-ai",
                                         cachingEnabled: true,
-                                        voiceId: "andrew",
                                         chunkPlan: {
                                             enabled: true,
                                             minCharacters: 30,
@@ -4618,9 +4581,8 @@ describe("SimulationRunsClient", () => {
                                         fallbackPlan: {
                                             voices: [
                                                 {
-                                                    provider: "azure",
+                                                    provider: "assembly-ai",
                                                     cachingEnabled: true,
-                                                    voiceId: "andrew",
                                                     chunkPlan: {
                                                         enabled: true,
                                                         minCharacters: 30,
@@ -4653,6 +4615,9 @@ describe("SimulationRunsClient", () => {
                                 },
                             },
                             backgroundSpeechDenoisingPlan: {
+                                smartDenoisingPlan: {
+                                    intensity: 100,
+                                },
                                 fourierDenoisingPlan: {
                                     mediaDetectionEnabled: true,
                                     staticThreshold: -35,
@@ -4770,9 +4735,6 @@ describe("SimulationRunsClient", () => {
                                 credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                 staticIpAddressesEnabled: false,
                                 backoffPlan: {
-                                    type: {
-                                        key: "value",
-                                    },
                                     maxRetries: 0,
                                     baseDelaySeconds: 1,
                                     excludedStatusCodes: [
@@ -4799,6 +4761,17 @@ describe("SimulationRunsClient", () => {
                                 thresholdMs: 1200,
                             },
                         ],
+                        transcriptReplay: {
+                            recordingUrl: "https://example.com/recordings/call-123.wav",
+                            answerKey: {
+                                transcript: "transcript",
+                                keyValues: [
+                                    {
+                                        value: "lisinopril",
+                                    },
+                                ],
+                            },
+                        },
                     },
                     personalityId: "personalityId",
                     personality: {
@@ -4842,9 +4815,6 @@ describe("SimulationRunsClient", () => {
                                         credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                         url: "url",
                                         backoffPlan: {
-                                            type: {
-                                                key: "value",
-                                            },
                                             maxRetries: 0,
                                             baseDelaySeconds: 1,
                                             excludedStatusCodes: [
@@ -4872,6 +4842,8 @@ describe("SimulationRunsClient", () => {
                                                     },
                                                 },
                                             ],
+                                            message:
+                                                "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                         },
                                     },
                                 ],
@@ -4882,9 +4854,6 @@ describe("SimulationRunsClient", () => {
                                         credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                         staticIpAddressesEnabled: false,
                                         backoffPlan: {
-                                            type: {
-                                                key: "value",
-                                            },
                                             maxRetries: 0,
                                             baseDelaySeconds: 1,
                                             excludedStatusCodes: [
@@ -4907,9 +4876,8 @@ describe("SimulationRunsClient", () => {
                                 model: "claude-3-opus-20240229",
                             },
                             voice: {
-                                provider: "azure",
+                                provider: "assembly-ai",
                                 cachingEnabled: true,
-                                voiceId: "andrew",
                                 chunkPlan: {
                                     enabled: true,
                                     minCharacters: 30,
@@ -4937,9 +4905,8 @@ describe("SimulationRunsClient", () => {
                                 fallbackPlan: {
                                     voices: [
                                         {
-                                            provider: "azure",
+                                            provider: "assembly-ai",
                                             cachingEnabled: true,
-                                            voiceId: "andrew",
                                             chunkPlan: {
                                                 enabled: true,
                                                 minCharacters: 30,
@@ -5032,9 +4999,6 @@ describe("SimulationRunsClient", () => {
                                                 credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                                 url: "url",
                                                 backoffPlan: {
-                                                    type: {
-                                                        key: "value",
-                                                    },
                                                     maxRetries: 0,
                                                     baseDelaySeconds: 1,
                                                     excludedStatusCodes: [
@@ -5062,6 +5026,8 @@ describe("SimulationRunsClient", () => {
                                                             },
                                                         },
                                                     ],
+                                                    message:
+                                                        "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                                 },
                                             },
                                         },
@@ -5074,9 +5040,8 @@ describe("SimulationRunsClient", () => {
                                     message:
                                         "For quality purposes, this call may be recorded. Please stay on the line if you agree or end the call if you do not consent.",
                                     voice: {
-                                        provider: "azure",
+                                        provider: "assembly-ai",
                                         cachingEnabled: true,
-                                        voiceId: "andrew",
                                         chunkPlan: {
                                             enabled: true,
                                             minCharacters: 30,
@@ -5104,9 +5069,8 @@ describe("SimulationRunsClient", () => {
                                         fallbackPlan: {
                                             voices: [
                                                 {
-                                                    provider: "azure",
+                                                    provider: "assembly-ai",
                                                     cachingEnabled: true,
-                                                    voiceId: "andrew",
                                                     chunkPlan: {
                                                         enabled: true,
                                                         minCharacters: 30,
@@ -5139,6 +5103,9 @@ describe("SimulationRunsClient", () => {
                                 },
                             },
                             backgroundSpeechDenoisingPlan: {
+                                smartDenoisingPlan: {
+                                    intensity: 100,
+                                },
                                 fourierDenoisingPlan: {
                                     mediaDetectionEnabled: true,
                                     staticThreshold: -35,
@@ -5256,9 +5223,6 @@ describe("SimulationRunsClient", () => {
                                 credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                 staticIpAddressesEnabled: false,
                                 backoffPlan: {
-                                    type: {
-                                        key: "value",
-                                    },
                                     maxRetries: 0,
                                     baseDelaySeconds: 1,
                                     excludedStatusCodes: [
@@ -5324,9 +5288,6 @@ describe("SimulationRunsClient", () => {
                                 credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                 url: "url",
                                 backoffPlan: {
-                                    type: {
-                                        key: "value",
-                                    },
                                     maxRetries: 0,
                                     baseDelaySeconds: 1,
                                     excludedStatusCodes: [
@@ -5354,6 +5315,8 @@ describe("SimulationRunsClient", () => {
                                             },
                                         },
                                     ],
+                                    message:
+                                        "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                 },
                             },
                         ],
@@ -5364,9 +5327,6 @@ describe("SimulationRunsClient", () => {
                                 credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                 staticIpAddressesEnabled: false,
                                 backoffPlan: {
-                                    type: {
-                                        key: "value",
-                                    },
                                     maxRetries: 0,
                                     baseDelaySeconds: 1,
                                     excludedStatusCodes: [
@@ -5389,9 +5349,8 @@ describe("SimulationRunsClient", () => {
                         model: "claude-3-opus-20240229",
                     },
                     voice: {
-                        provider: "azure",
+                        provider: "assembly-ai",
                         cachingEnabled: true,
-                        voiceId: "andrew",
                         chunkPlan: {
                             enabled: true,
                             minCharacters: 30,
@@ -5419,9 +5378,8 @@ describe("SimulationRunsClient", () => {
                         fallbackPlan: {
                             voices: [
                                 {
-                                    provider: "azure",
+                                    provider: "assembly-ai",
                                     cachingEnabled: true,
-                                    voiceId: "andrew",
                                     chunkPlan: {
                                         enabled: true,
                                         minCharacters: 30,
@@ -5521,9 +5479,6 @@ describe("SimulationRunsClient", () => {
                                         credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                         url: "url",
                                         backoffPlan: {
-                                            type: {
-                                                key: "value",
-                                            },
                                             maxRetries: 0,
                                             baseDelaySeconds: 1,
                                             excludedStatusCodes: [
@@ -5551,6 +5506,8 @@ describe("SimulationRunsClient", () => {
                                                     },
                                                 },
                                             ],
+                                            message:
+                                                "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                         },
                                     },
                                 },
@@ -5567,9 +5524,8 @@ describe("SimulationRunsClient", () => {
                             message:
                                 "For quality purposes, this call may be recorded. Please stay on the line if you agree or end the call if you do not consent.",
                             voice: {
-                                provider: "azure",
+                                provider: "assembly-ai",
                                 cachingEnabled: true,
-                                voiceId: "andrew",
                                 chunkPlan: {
                                     enabled: true,
                                     minCharacters: 30,
@@ -5597,9 +5553,8 @@ describe("SimulationRunsClient", () => {
                                 fallbackPlan: {
                                     voices: [
                                         {
-                                            provider: "azure",
+                                            provider: "assembly-ai",
                                             cachingEnabled: true,
-                                            voiceId: "andrew",
                                             chunkPlan: {
                                                 enabled: true,
                                                 minCharacters: 30,
@@ -5635,6 +5590,9 @@ describe("SimulationRunsClient", () => {
                         key: "value",
                     },
                     backgroundSpeechDenoisingPlan: {
+                        smartDenoisingPlan: {
+                            intensity: 100,
+                        },
                         fourierDenoisingPlan: {
                             mediaDetectionEnabled: true,
                             staticThreshold: -35,
@@ -5753,9 +5711,6 @@ describe("SimulationRunsClient", () => {
                         credentialId: "550e8400-e29b-41d4-a716-446655440000",
                         staticIpAddressesEnabled: false,
                         backoffPlan: {
-                            type: {
-                                key: "value",
-                            },
                             maxRetries: 0,
                             baseDelaySeconds: 1,
                             excludedStatusCodes: [
@@ -5783,6 +5738,7 @@ describe("SimulationRunsClient", () => {
             simulationRunItemIds: ["simulationRunItemIds"],
             message: "message",
             url: "url",
+            reused: true,
         });
     });
 
@@ -5821,6 +5777,41 @@ describe("SimulationRunsClient", () => {
         }).rejects.toThrow(Vapi.PaymentRequiredError);
     });
 
+    test("SimulationRunController_create (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new VapiClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = {
+            simulations: [{ type: "simulation" }, { type: "simulation" }],
+            target: { type: "assistant" },
+        };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/eval/simulation/run")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.simulationRuns.simulationRunControllerCreate({
+                simulations: [
+                    {
+                        type: "simulation",
+                    },
+                    {
+                        type: "simulation",
+                    },
+                ],
+                target: {
+                    type: "assistant",
+                },
+            });
+        }).rejects.toThrow(Vapi.ConflictError);
+    });
+
     test("SimulationRunController_findOne", async () => {
         const server = mockServerPool.createServer();
         const client = new VapiClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
@@ -5845,6 +5836,7 @@ describe("SimulationRunsClient", () => {
                 distinctSimulationTotal: 1.1,
                 distinctSimulationFailed: 1.1,
             },
+            includeTargetStructuredOutputs: true,
             simulations: [
                 {
                     type: "simulation",
@@ -5881,7 +5873,6 @@ describe("SimulationRunsClient", () => {
                                             credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                             staticIpAddressesEnabled: false,
                                             backoffPlan: {
-                                                type: { key: "value" },
                                                 maxRetries: 0,
                                                 baseDelaySeconds: 1,
                                                 excludedStatusCodes: [
@@ -5897,28 +5888,6 @@ describe("SimulationRunsClient", () => {
                             },
                         ],
                         targetOverrides: {
-                            transcriber: {
-                                provider: "assembly-ai",
-                                confidenceThreshold: 0.4,
-                                formatTurns: true,
-                                endOfTurnConfidenceThreshold: 0.7,
-                                minEndOfTurnSilenceWhenConfident: 160,
-                                maxTurnSilence: 400,
-                                vadAssistedEndpointingEnabled: true,
-                                fallbackPlan: {
-                                    transcribers: [
-                                        {
-                                            provider: "assembly-ai",
-                                            confidenceThreshold: 0.4,
-                                            formatTurns: true,
-                                            endOfTurnConfidenceThreshold: 0.7,
-                                            minEndOfTurnSilenceWhenConfident: 160,
-                                            maxTurnSilence: 400,
-                                            vadAssistedEndpointingEnabled: true,
-                                        },
-                                    ],
-                                },
-                            },
                             model: {
                                 provider: "anthropic",
                                 tools: [
@@ -5930,7 +5899,6 @@ describe("SimulationRunsClient", () => {
                                         credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                         url: "url",
                                         backoffPlan: {
-                                            type: { key: "value" },
                                             maxRetries: 0,
                                             baseDelaySeconds: 1,
                                             excludedStatusCodes: [
@@ -5948,6 +5916,8 @@ describe("SimulationRunsClient", () => {
                                                     target: { position: -1 },
                                                 },
                                             ],
+                                            message:
+                                                "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                         },
                                     },
                                 ],
@@ -5958,7 +5928,6 @@ describe("SimulationRunsClient", () => {
                                         credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                         staticIpAddressesEnabled: false,
                                         backoffPlan: {
-                                            type: { key: "value" },
                                             maxRetries: 0,
                                             baseDelaySeconds: 1,
                                             excludedStatusCodes: [
@@ -5971,62 +5940,6 @@ describe("SimulationRunsClient", () => {
                                     },
                                 },
                                 model: "claude-3-opus-20240229",
-                            },
-                            voice: {
-                                provider: "azure",
-                                cachingEnabled: true,
-                                voiceId: "andrew",
-                                chunkPlan: {
-                                    enabled: true,
-                                    minCharacters: 30,
-                                    punctuationBoundaries: [
-                                        "。",
-                                        "，",
-                                        ".",
-                                        "!",
-                                        "?",
-                                        ";",
-                                        "،",
-                                        "۔",
-                                        "।",
-                                        "॥",
-                                        "|",
-                                        "||",
-                                        ",",
-                                        ":",
-                                    ],
-                                    formatPlan: { enabled: true, numberToDigitsCutoff: 2025 },
-                                },
-                                fallbackPlan: {
-                                    voices: [
-                                        {
-                                            provider: "azure",
-                                            cachingEnabled: true,
-                                            voiceId: "andrew",
-                                            chunkPlan: {
-                                                enabled: true,
-                                                minCharacters: 30,
-                                                punctuationBoundaries: [
-                                                    "。",
-                                                    "，",
-                                                    ".",
-                                                    "!",
-                                                    "?",
-                                                    ";",
-                                                    "،",
-                                                    "۔",
-                                                    "।",
-                                                    "॥",
-                                                    "|",
-                                                    "||",
-                                                    ",",
-                                                    ":",
-                                                ],
-                                                formatPlan: { enabled: true, numberToDigitsCutoff: 2025 },
-                                            },
-                                        },
-                                    ],
-                                },
                             },
                             firstMessage: "Hello! How can I help you today?",
                             clientMessages: [
@@ -6076,7 +5989,6 @@ describe("SimulationRunsClient", () => {
                                                 credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                                 url: "url",
                                                 backoffPlan: {
-                                                    type: { key: "value" },
                                                     maxRetries: 0,
                                                     baseDelaySeconds: 1,
                                                     excludedStatusCodes: [
@@ -6094,12 +6006,90 @@ describe("SimulationRunsClient", () => {
                                                             target: { position: -1 },
                                                         },
                                                     ],
+                                                    message:
+                                                        "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                                 },
                                             },
                                         },
                                     ],
                                 },
                             ],
+                            voice: {
+                                provider: "assembly-ai",
+                                cachingEnabled: true,
+                                chunkPlan: {
+                                    enabled: true,
+                                    minCharacters: 30,
+                                    punctuationBoundaries: [
+                                        "。",
+                                        "，",
+                                        ".",
+                                        "!",
+                                        "?",
+                                        ";",
+                                        "،",
+                                        "۔",
+                                        "।",
+                                        "॥",
+                                        "|",
+                                        "||",
+                                        ",",
+                                        ":",
+                                    ],
+                                    formatPlan: { enabled: true, numberToDigitsCutoff: 2025 },
+                                },
+                                fallbackPlan: {
+                                    voices: [
+                                        {
+                                            provider: "assembly-ai",
+                                            cachingEnabled: true,
+                                            chunkPlan: {
+                                                enabled: true,
+                                                minCharacters: 30,
+                                                punctuationBoundaries: [
+                                                    "。",
+                                                    "，",
+                                                    ".",
+                                                    "!",
+                                                    "?",
+                                                    ";",
+                                                    "،",
+                                                    "۔",
+                                                    "।",
+                                                    "॥",
+                                                    "|",
+                                                    "||",
+                                                    ",",
+                                                    ":",
+                                                ],
+                                                formatPlan: { enabled: true, numberToDigitsCutoff: 2025 },
+                                            },
+                                        },
+                                    ],
+                                },
+                            },
+                            transcriber: {
+                                provider: "assembly-ai",
+                                confidenceThreshold: 0.4,
+                                formatTurns: true,
+                                endOfTurnConfidenceThreshold: 0.7,
+                                minEndOfTurnSilenceWhenConfident: 160,
+                                maxTurnSilence: 400,
+                                vadAssistedEndpointingEnabled: true,
+                                fallbackPlan: {
+                                    transcribers: [
+                                        {
+                                            provider: "assembly-ai",
+                                            confidenceThreshold: 0.4,
+                                            formatTurns: true,
+                                            endOfTurnConfidenceThreshold: 0.7,
+                                            minEndOfTurnSilenceWhenConfident: 160,
+                                            maxTurnSilence: 400,
+                                            vadAssistedEndpointingEnabled: true,
+                                        },
+                                    ],
+                                },
+                            },
                             "tools:append": [
                                 {
                                     type: "apiRequest",
@@ -6109,7 +6099,6 @@ describe("SimulationRunsClient", () => {
                                     credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                     url: "url",
                                     backoffPlan: {
-                                        type: { key: "value" },
                                         maxRetries: 0,
                                         baseDelaySeconds: 1,
                                         excludedStatusCodes: [
@@ -6127,6 +6116,8 @@ describe("SimulationRunsClient", () => {
                                                 target: { position: -1 },
                                             },
                                         ],
+                                        message:
+                                            "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                     },
                                 },
                             ],
@@ -6136,9 +6127,8 @@ describe("SimulationRunsClient", () => {
                                     message:
                                         "For quality purposes, this call may be recorded. Please stay on the line if you agree or end the call if you do not consent.",
                                     voice: {
-                                        provider: "azure",
+                                        provider: "assembly-ai",
                                         cachingEnabled: true,
-                                        voiceId: "andrew",
                                         chunkPlan: {
                                             enabled: true,
                                             minCharacters: 30,
@@ -6163,9 +6153,8 @@ describe("SimulationRunsClient", () => {
                                         fallbackPlan: {
                                             voices: [
                                                 {
-                                                    provider: "azure",
+                                                    provider: "assembly-ai",
                                                     cachingEnabled: true,
-                                                    voiceId: "andrew",
                                                     chunkPlan: {
                                                         enabled: true,
                                                         minCharacters: 30,
@@ -6195,6 +6184,7 @@ describe("SimulationRunsClient", () => {
                                 },
                             },
                             backgroundSpeechDenoisingPlan: {
+                                smartDenoisingPlan: { intensity: 100 },
                                 fourierDenoisingPlan: {
                                     mediaDetectionEnabled: true,
                                     staticThreshold: -35,
@@ -6298,7 +6288,6 @@ describe("SimulationRunsClient", () => {
                                 credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                 staticIpAddressesEnabled: false,
                                 backoffPlan: {
-                                    type: { key: "value" },
                                     maxRetries: 0,
                                     baseDelaySeconds: 1,
                                     excludedStatusCodes: [
@@ -6311,6 +6300,10 @@ describe("SimulationRunsClient", () => {
                             },
                         },
                         latencyExpectations: [{ metric: "turn", aggregation: "mean", thresholdMs: 1200 }],
+                        transcriptReplay: {
+                            recordingUrl: "https://example.com/recordings/call-123.wav",
+                            answerKey: { transcript: "transcript", keyValues: [{ value: "lisinopril" }] },
+                        },
                     },
                     personalityId: "personalityId",
                     personality: {
@@ -6349,7 +6342,6 @@ describe("SimulationRunsClient", () => {
                                         credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                         url: "url",
                                         backoffPlan: {
-                                            type: { key: "value" },
                                             maxRetries: 0,
                                             baseDelaySeconds: 1,
                                             excludedStatusCodes: [
@@ -6367,6 +6359,8 @@ describe("SimulationRunsClient", () => {
                                                     target: { position: -1 },
                                                 },
                                             ],
+                                            message:
+                                                "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                         },
                                     },
                                 ],
@@ -6377,7 +6371,6 @@ describe("SimulationRunsClient", () => {
                                         credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                         staticIpAddressesEnabled: false,
                                         backoffPlan: {
-                                            type: { key: "value" },
                                             maxRetries: 0,
                                             baseDelaySeconds: 1,
                                             excludedStatusCodes: [
@@ -6392,9 +6385,8 @@ describe("SimulationRunsClient", () => {
                                 model: "claude-3-opus-20240229",
                             },
                             voice: {
-                                provider: "azure",
+                                provider: "assembly-ai",
                                 cachingEnabled: true,
-                                voiceId: "andrew",
                                 chunkPlan: {
                                     enabled: true,
                                     minCharacters: 30,
@@ -6419,9 +6411,8 @@ describe("SimulationRunsClient", () => {
                                 fallbackPlan: {
                                     voices: [
                                         {
-                                            provider: "azure",
+                                            provider: "assembly-ai",
                                             cachingEnabled: true,
-                                            voiceId: "andrew",
                                             chunkPlan: {
                                                 enabled: true,
                                                 minCharacters: 30,
@@ -6495,7 +6486,6 @@ describe("SimulationRunsClient", () => {
                                                 credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                                 url: "url",
                                                 backoffPlan: {
-                                                    type: { key: "value" },
                                                     maxRetries: 0,
                                                     baseDelaySeconds: 1,
                                                     excludedStatusCodes: [
@@ -6513,6 +6503,8 @@ describe("SimulationRunsClient", () => {
                                                             target: { position: -1 },
                                                         },
                                                     ],
+                                                    message:
+                                                        "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                                 },
                                             },
                                         },
@@ -6525,9 +6517,8 @@ describe("SimulationRunsClient", () => {
                                     message:
                                         "For quality purposes, this call may be recorded. Please stay on the line if you agree or end the call if you do not consent.",
                                     voice: {
-                                        provider: "azure",
+                                        provider: "assembly-ai",
                                         cachingEnabled: true,
-                                        voiceId: "andrew",
                                         chunkPlan: {
                                             enabled: true,
                                             minCharacters: 30,
@@ -6552,9 +6543,8 @@ describe("SimulationRunsClient", () => {
                                         fallbackPlan: {
                                             voices: [
                                                 {
-                                                    provider: "azure",
+                                                    provider: "assembly-ai",
                                                     cachingEnabled: true,
-                                                    voiceId: "andrew",
                                                     chunkPlan: {
                                                         enabled: true,
                                                         minCharacters: 30,
@@ -6584,6 +6574,7 @@ describe("SimulationRunsClient", () => {
                                 },
                             },
                             backgroundSpeechDenoisingPlan: {
+                                smartDenoisingPlan: { intensity: 100 },
                                 fourierDenoisingPlan: {
                                     mediaDetectionEnabled: true,
                                     staticThreshold: -35,
@@ -6687,7 +6678,6 @@ describe("SimulationRunsClient", () => {
                                 credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                 staticIpAddressesEnabled: false,
                                 backoffPlan: {
-                                    type: { key: "value" },
                                     maxRetries: 0,
                                     baseDelaySeconds: 1,
                                     excludedStatusCodes: [
@@ -6740,7 +6730,6 @@ describe("SimulationRunsClient", () => {
                                 credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                 url: "url",
                                 backoffPlan: {
-                                    type: { key: "value" },
                                     maxRetries: 0,
                                     baseDelaySeconds: 1,
                                     excludedStatusCodes: [
@@ -6758,6 +6747,8 @@ describe("SimulationRunsClient", () => {
                                             target: { position: -1 },
                                         },
                                     ],
+                                    message:
+                                        "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                 },
                             },
                         ],
@@ -6768,7 +6759,6 @@ describe("SimulationRunsClient", () => {
                                 credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                 staticIpAddressesEnabled: false,
                                 backoffPlan: {
-                                    type: { key: "value" },
                                     maxRetries: 0,
                                     baseDelaySeconds: 1,
                                     excludedStatusCodes: [
@@ -6783,9 +6773,8 @@ describe("SimulationRunsClient", () => {
                         model: "claude-3-opus-20240229",
                     },
                     voice: {
-                        provider: "azure",
+                        provider: "assembly-ai",
                         cachingEnabled: true,
-                        voiceId: "andrew",
                         chunkPlan: {
                             enabled: true,
                             minCharacters: 30,
@@ -6810,9 +6799,8 @@ describe("SimulationRunsClient", () => {
                         fallbackPlan: {
                             voices: [
                                 {
-                                    provider: "azure",
+                                    provider: "assembly-ai",
                                     cachingEnabled: true,
-                                    voiceId: "andrew",
                                     chunkPlan: {
                                         enabled: true,
                                         minCharacters: 30,
@@ -6890,7 +6878,6 @@ describe("SimulationRunsClient", () => {
                                         credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                         url: "url",
                                         backoffPlan: {
-                                            type: { key: "value" },
                                             maxRetries: 0,
                                             baseDelaySeconds: 1,
                                             excludedStatusCodes: [
@@ -6908,6 +6895,8 @@ describe("SimulationRunsClient", () => {
                                                     target: { position: -1 },
                                                 },
                                             ],
+                                            message:
+                                                "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                         },
                                     },
                                 },
@@ -6924,9 +6913,8 @@ describe("SimulationRunsClient", () => {
                             message:
                                 "For quality purposes, this call may be recorded. Please stay on the line if you agree or end the call if you do not consent.",
                             voice: {
-                                provider: "azure",
+                                provider: "assembly-ai",
                                 cachingEnabled: true,
-                                voiceId: "andrew",
                                 chunkPlan: {
                                     enabled: true,
                                     minCharacters: 30,
@@ -6951,9 +6939,8 @@ describe("SimulationRunsClient", () => {
                                 fallbackPlan: {
                                     voices: [
                                         {
-                                            provider: "azure",
+                                            provider: "assembly-ai",
                                             cachingEnabled: true,
-                                            voiceId: "andrew",
                                             chunkPlan: {
                                                 enabled: true,
                                                 minCharacters: 30,
@@ -6984,6 +6971,7 @@ describe("SimulationRunsClient", () => {
                     },
                     metadata: { key: "value" },
                     backgroundSpeechDenoisingPlan: {
+                        smartDenoisingPlan: { intensity: 100 },
                         fourierDenoisingPlan: {
                             mediaDetectionEnabled: true,
                             staticThreshold: -35,
@@ -7088,7 +7076,6 @@ describe("SimulationRunsClient", () => {
                         credentialId: "550e8400-e29b-41d4-a716-446655440000",
                         staticIpAddressesEnabled: false,
                         backoffPlan: {
-                            type: { key: "value" },
                             maxRetries: 0,
                             baseDelaySeconds: 1,
                             excludedStatusCodes: [
@@ -7136,6 +7123,7 @@ describe("SimulationRunsClient", () => {
                 distinctSimulationTotal: 1.1,
                 distinctSimulationFailed: 1.1,
             },
+            includeTargetStructuredOutputs: true,
             simulations: [
                 {
                     type: "simulation",
@@ -7182,9 +7170,6 @@ describe("SimulationRunsClient", () => {
                                             credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                             staticIpAddressesEnabled: false,
                                             backoffPlan: {
-                                                type: {
-                                                    key: "value",
-                                                },
                                                 maxRetries: 0,
                                                 baseDelaySeconds: 1,
                                                 excludedStatusCodes: [
@@ -7208,28 +7193,6 @@ describe("SimulationRunsClient", () => {
                             },
                         ],
                         targetOverrides: {
-                            transcriber: {
-                                provider: "assembly-ai",
-                                confidenceThreshold: 0.4,
-                                formatTurns: true,
-                                endOfTurnConfidenceThreshold: 0.7,
-                                minEndOfTurnSilenceWhenConfident: 160,
-                                maxTurnSilence: 400,
-                                vadAssistedEndpointingEnabled: true,
-                                fallbackPlan: {
-                                    transcribers: [
-                                        {
-                                            provider: "assembly-ai",
-                                            confidenceThreshold: 0.4,
-                                            formatTurns: true,
-                                            endOfTurnConfidenceThreshold: 0.7,
-                                            minEndOfTurnSilenceWhenConfident: 160,
-                                            maxTurnSilence: 400,
-                                            vadAssistedEndpointingEnabled: true,
-                                        },
-                                    ],
-                                },
-                            },
                             model: {
                                 provider: "anthropic",
                                 tools: [
@@ -7246,9 +7209,6 @@ describe("SimulationRunsClient", () => {
                                         credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                         url: "url",
                                         backoffPlan: {
-                                            type: {
-                                                key: "value",
-                                            },
                                             maxRetries: 0,
                                             baseDelaySeconds: 1,
                                             excludedStatusCodes: [
@@ -7276,6 +7236,8 @@ describe("SimulationRunsClient", () => {
                                                     },
                                                 },
                                             ],
+                                            message:
+                                                "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                         },
                                     },
                                 ],
@@ -7286,9 +7248,6 @@ describe("SimulationRunsClient", () => {
                                         credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                         staticIpAddressesEnabled: false,
                                         backoffPlan: {
-                                            type: {
-                                                key: "value",
-                                            },
                                             maxRetries: 0,
                                             baseDelaySeconds: 1,
                                             excludedStatusCodes: [
@@ -7309,68 +7268,6 @@ describe("SimulationRunsClient", () => {
                                     },
                                 },
                                 model: "claude-3-opus-20240229",
-                            },
-                            voice: {
-                                provider: "azure",
-                                cachingEnabled: true,
-                                voiceId: "andrew",
-                                chunkPlan: {
-                                    enabled: true,
-                                    minCharacters: 30,
-                                    punctuationBoundaries: [
-                                        "\u3002",
-                                        "\uFF0C",
-                                        ".",
-                                        "!",
-                                        "?",
-                                        ";",
-                                        "\u060C",
-                                        "\u06D4",
-                                        "\u0964",
-                                        "\u0965",
-                                        "|",
-                                        "||",
-                                        ",",
-                                        ":",
-                                    ],
-                                    formatPlan: {
-                                        enabled: true,
-                                        numberToDigitsCutoff: 2025,
-                                    },
-                                },
-                                fallbackPlan: {
-                                    voices: [
-                                        {
-                                            provider: "azure",
-                                            cachingEnabled: true,
-                                            voiceId: "andrew",
-                                            chunkPlan: {
-                                                enabled: true,
-                                                minCharacters: 30,
-                                                punctuationBoundaries: [
-                                                    "\u3002",
-                                                    "\uFF0C",
-                                                    ".",
-                                                    "!",
-                                                    "?",
-                                                    ";",
-                                                    "\u060C",
-                                                    "\u06D4",
-                                                    "\u0964",
-                                                    "\u0965",
-                                                    "|",
-                                                    "||",
-                                                    ",",
-                                                    ":",
-                                                ],
-                                                formatPlan: {
-                                                    enabled: true,
-                                                    numberToDigitsCutoff: 2025,
-                                                },
-                                            },
-                                        },
-                                    ],
-                                },
                             },
                             firstMessage: "Hello! How can I help you today?",
                             clientMessages: [
@@ -7436,9 +7333,6 @@ describe("SimulationRunsClient", () => {
                                                 credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                                 url: "url",
                                                 backoffPlan: {
-                                                    type: {
-                                                        key: "value",
-                                                    },
                                                     maxRetries: 0,
                                                     baseDelaySeconds: 1,
                                                     excludedStatusCodes: [
@@ -7466,12 +7360,96 @@ describe("SimulationRunsClient", () => {
                                                             },
                                                         },
                                                     ],
+                                                    message:
+                                                        "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                                 },
                                             },
                                         },
                                     ],
                                 },
                             ],
+                            voice: {
+                                provider: "assembly-ai",
+                                cachingEnabled: true,
+                                chunkPlan: {
+                                    enabled: true,
+                                    minCharacters: 30,
+                                    punctuationBoundaries: [
+                                        "\u3002",
+                                        "\uFF0C",
+                                        ".",
+                                        "!",
+                                        "?",
+                                        ";",
+                                        "\u060C",
+                                        "\u06D4",
+                                        "\u0964",
+                                        "\u0965",
+                                        "|",
+                                        "||",
+                                        ",",
+                                        ":",
+                                    ],
+                                    formatPlan: {
+                                        enabled: true,
+                                        numberToDigitsCutoff: 2025,
+                                    },
+                                },
+                                fallbackPlan: {
+                                    voices: [
+                                        {
+                                            provider: "assembly-ai",
+                                            cachingEnabled: true,
+                                            chunkPlan: {
+                                                enabled: true,
+                                                minCharacters: 30,
+                                                punctuationBoundaries: [
+                                                    "\u3002",
+                                                    "\uFF0C",
+                                                    ".",
+                                                    "!",
+                                                    "?",
+                                                    ";",
+                                                    "\u060C",
+                                                    "\u06D4",
+                                                    "\u0964",
+                                                    "\u0965",
+                                                    "|",
+                                                    "||",
+                                                    ",",
+                                                    ":",
+                                                ],
+                                                formatPlan: {
+                                                    enabled: true,
+                                                    numberToDigitsCutoff: 2025,
+                                                },
+                                            },
+                                        },
+                                    ],
+                                },
+                            },
+                            transcriber: {
+                                provider: "assembly-ai",
+                                confidenceThreshold: 0.4,
+                                formatTurns: true,
+                                endOfTurnConfidenceThreshold: 0.7,
+                                minEndOfTurnSilenceWhenConfident: 160,
+                                maxTurnSilence: 400,
+                                vadAssistedEndpointingEnabled: true,
+                                fallbackPlan: {
+                                    transcribers: [
+                                        {
+                                            provider: "assembly-ai",
+                                            confidenceThreshold: 0.4,
+                                            formatTurns: true,
+                                            endOfTurnConfidenceThreshold: 0.7,
+                                            minEndOfTurnSilenceWhenConfident: 160,
+                                            maxTurnSilence: 400,
+                                            vadAssistedEndpointingEnabled: true,
+                                        },
+                                    ],
+                                },
+                            },
                             "tools:append": [
                                 {
                                     type: "apiRequest",
@@ -7486,9 +7464,6 @@ describe("SimulationRunsClient", () => {
                                     credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                     url: "url",
                                     backoffPlan: {
-                                        type: {
-                                            key: "value",
-                                        },
                                         maxRetries: 0,
                                         baseDelaySeconds: 1,
                                         excludedStatusCodes: [
@@ -7516,6 +7491,8 @@ describe("SimulationRunsClient", () => {
                                                 },
                                             },
                                         ],
+                                        message:
+                                            "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                     },
                                 },
                             ],
@@ -7525,9 +7502,8 @@ describe("SimulationRunsClient", () => {
                                     message:
                                         "For quality purposes, this call may be recorded. Please stay on the line if you agree or end the call if you do not consent.",
                                     voice: {
-                                        provider: "azure",
+                                        provider: "assembly-ai",
                                         cachingEnabled: true,
-                                        voiceId: "andrew",
                                         chunkPlan: {
                                             enabled: true,
                                             minCharacters: 30,
@@ -7555,9 +7531,8 @@ describe("SimulationRunsClient", () => {
                                         fallbackPlan: {
                                             voices: [
                                                 {
-                                                    provider: "azure",
+                                                    provider: "assembly-ai",
                                                     cachingEnabled: true,
-                                                    voiceId: "andrew",
                                                     chunkPlan: {
                                                         enabled: true,
                                                         minCharacters: 30,
@@ -7590,6 +7565,9 @@ describe("SimulationRunsClient", () => {
                                 },
                             },
                             backgroundSpeechDenoisingPlan: {
+                                smartDenoisingPlan: {
+                                    intensity: 100,
+                                },
                                 fourierDenoisingPlan: {
                                     mediaDetectionEnabled: true,
                                     staticThreshold: -35,
@@ -7707,9 +7685,6 @@ describe("SimulationRunsClient", () => {
                                 credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                 staticIpAddressesEnabled: false,
                                 backoffPlan: {
-                                    type: {
-                                        key: "value",
-                                    },
                                     maxRetries: 0,
                                     baseDelaySeconds: 1,
                                     excludedStatusCodes: [
@@ -7736,6 +7711,17 @@ describe("SimulationRunsClient", () => {
                                 thresholdMs: 1200,
                             },
                         ],
+                        transcriptReplay: {
+                            recordingUrl: "https://example.com/recordings/call-123.wav",
+                            answerKey: {
+                                transcript: "transcript",
+                                keyValues: [
+                                    {
+                                        value: "lisinopril",
+                                    },
+                                ],
+                            },
+                        },
                     },
                     personalityId: "personalityId",
                     personality: {
@@ -7779,9 +7765,6 @@ describe("SimulationRunsClient", () => {
                                         credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                         url: "url",
                                         backoffPlan: {
-                                            type: {
-                                                key: "value",
-                                            },
                                             maxRetries: 0,
                                             baseDelaySeconds: 1,
                                             excludedStatusCodes: [
@@ -7809,6 +7792,8 @@ describe("SimulationRunsClient", () => {
                                                     },
                                                 },
                                             ],
+                                            message:
+                                                "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                         },
                                     },
                                 ],
@@ -7819,9 +7804,6 @@ describe("SimulationRunsClient", () => {
                                         credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                         staticIpAddressesEnabled: false,
                                         backoffPlan: {
-                                            type: {
-                                                key: "value",
-                                            },
                                             maxRetries: 0,
                                             baseDelaySeconds: 1,
                                             excludedStatusCodes: [
@@ -7844,9 +7826,8 @@ describe("SimulationRunsClient", () => {
                                 model: "claude-3-opus-20240229",
                             },
                             voice: {
-                                provider: "azure",
+                                provider: "assembly-ai",
                                 cachingEnabled: true,
-                                voiceId: "andrew",
                                 chunkPlan: {
                                     enabled: true,
                                     minCharacters: 30,
@@ -7874,9 +7855,8 @@ describe("SimulationRunsClient", () => {
                                 fallbackPlan: {
                                     voices: [
                                         {
-                                            provider: "azure",
+                                            provider: "assembly-ai",
                                             cachingEnabled: true,
-                                            voiceId: "andrew",
                                             chunkPlan: {
                                                 enabled: true,
                                                 minCharacters: 30,
@@ -7969,9 +7949,6 @@ describe("SimulationRunsClient", () => {
                                                 credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                                 url: "url",
                                                 backoffPlan: {
-                                                    type: {
-                                                        key: "value",
-                                                    },
                                                     maxRetries: 0,
                                                     baseDelaySeconds: 1,
                                                     excludedStatusCodes: [
@@ -7999,6 +7976,8 @@ describe("SimulationRunsClient", () => {
                                                             },
                                                         },
                                                     ],
+                                                    message:
+                                                        "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                                 },
                                             },
                                         },
@@ -8011,9 +7990,8 @@ describe("SimulationRunsClient", () => {
                                     message:
                                         "For quality purposes, this call may be recorded. Please stay on the line if you agree or end the call if you do not consent.",
                                     voice: {
-                                        provider: "azure",
+                                        provider: "assembly-ai",
                                         cachingEnabled: true,
-                                        voiceId: "andrew",
                                         chunkPlan: {
                                             enabled: true,
                                             minCharacters: 30,
@@ -8041,9 +8019,8 @@ describe("SimulationRunsClient", () => {
                                         fallbackPlan: {
                                             voices: [
                                                 {
-                                                    provider: "azure",
+                                                    provider: "assembly-ai",
                                                     cachingEnabled: true,
-                                                    voiceId: "andrew",
                                                     chunkPlan: {
                                                         enabled: true,
                                                         minCharacters: 30,
@@ -8076,6 +8053,9 @@ describe("SimulationRunsClient", () => {
                                 },
                             },
                             backgroundSpeechDenoisingPlan: {
+                                smartDenoisingPlan: {
+                                    intensity: 100,
+                                },
                                 fourierDenoisingPlan: {
                                     mediaDetectionEnabled: true,
                                     staticThreshold: -35,
@@ -8193,9 +8173,6 @@ describe("SimulationRunsClient", () => {
                                 credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                 staticIpAddressesEnabled: false,
                                 backoffPlan: {
-                                    type: {
-                                        key: "value",
-                                    },
                                     maxRetries: 0,
                                     baseDelaySeconds: 1,
                                     excludedStatusCodes: [
@@ -8261,9 +8238,6 @@ describe("SimulationRunsClient", () => {
                                 credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                 url: "url",
                                 backoffPlan: {
-                                    type: {
-                                        key: "value",
-                                    },
                                     maxRetries: 0,
                                     baseDelaySeconds: 1,
                                     excludedStatusCodes: [
@@ -8291,6 +8265,8 @@ describe("SimulationRunsClient", () => {
                                             },
                                         },
                                     ],
+                                    message:
+                                        "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                 },
                             },
                         ],
@@ -8301,9 +8277,6 @@ describe("SimulationRunsClient", () => {
                                 credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                 staticIpAddressesEnabled: false,
                                 backoffPlan: {
-                                    type: {
-                                        key: "value",
-                                    },
                                     maxRetries: 0,
                                     baseDelaySeconds: 1,
                                     excludedStatusCodes: [
@@ -8326,9 +8299,8 @@ describe("SimulationRunsClient", () => {
                         model: "claude-3-opus-20240229",
                     },
                     voice: {
-                        provider: "azure",
+                        provider: "assembly-ai",
                         cachingEnabled: true,
-                        voiceId: "andrew",
                         chunkPlan: {
                             enabled: true,
                             minCharacters: 30,
@@ -8356,9 +8328,8 @@ describe("SimulationRunsClient", () => {
                         fallbackPlan: {
                             voices: [
                                 {
-                                    provider: "azure",
+                                    provider: "assembly-ai",
                                     cachingEnabled: true,
-                                    voiceId: "andrew",
                                     chunkPlan: {
                                         enabled: true,
                                         minCharacters: 30,
@@ -8458,9 +8429,6 @@ describe("SimulationRunsClient", () => {
                                         credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                         url: "url",
                                         backoffPlan: {
-                                            type: {
-                                                key: "value",
-                                            },
                                             maxRetries: 0,
                                             baseDelaySeconds: 1,
                                             excludedStatusCodes: [
@@ -8488,6 +8456,8 @@ describe("SimulationRunsClient", () => {
                                                     },
                                                 },
                                             ],
+                                            message:
+                                                "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                         },
                                     },
                                 },
@@ -8504,9 +8474,8 @@ describe("SimulationRunsClient", () => {
                             message:
                                 "For quality purposes, this call may be recorded. Please stay on the line if you agree or end the call if you do not consent.",
                             voice: {
-                                provider: "azure",
+                                provider: "assembly-ai",
                                 cachingEnabled: true,
-                                voiceId: "andrew",
                                 chunkPlan: {
                                     enabled: true,
                                     minCharacters: 30,
@@ -8534,9 +8503,8 @@ describe("SimulationRunsClient", () => {
                                 fallbackPlan: {
                                     voices: [
                                         {
-                                            provider: "azure",
+                                            provider: "assembly-ai",
                                             cachingEnabled: true,
-                                            voiceId: "andrew",
                                             chunkPlan: {
                                                 enabled: true,
                                                 minCharacters: 30,
@@ -8572,6 +8540,9 @@ describe("SimulationRunsClient", () => {
                         key: "value",
                     },
                     backgroundSpeechDenoisingPlan: {
+                        smartDenoisingPlan: {
+                            intensity: 100,
+                        },
                         fourierDenoisingPlan: {
                             mediaDetectionEnabled: true,
                             staticThreshold: -35,
@@ -8690,9 +8661,6 @@ describe("SimulationRunsClient", () => {
                         credentialId: "550e8400-e29b-41d4-a716-446655440000",
                         staticIpAddressesEnabled: false,
                         backoffPlan: {
-                            type: {
-                                key: "value",
-                            },
                             maxRetries: 0,
                             baseDelaySeconds: 1,
                             excludedStatusCodes: [
@@ -8744,6 +8712,7 @@ describe("SimulationRunsClient", () => {
                 distinctSimulationTotal: 1.1,
                 distinctSimulationFailed: 1.1,
             },
+            includeTargetStructuredOutputs: true,
             simulations: [
                 {
                     type: "simulation",
@@ -8780,7 +8749,6 @@ describe("SimulationRunsClient", () => {
                                             credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                             staticIpAddressesEnabled: false,
                                             backoffPlan: {
-                                                type: { key: "value" },
                                                 maxRetries: 0,
                                                 baseDelaySeconds: 1,
                                                 excludedStatusCodes: [
@@ -8796,28 +8764,6 @@ describe("SimulationRunsClient", () => {
                             },
                         ],
                         targetOverrides: {
-                            transcriber: {
-                                provider: "assembly-ai",
-                                confidenceThreshold: 0.4,
-                                formatTurns: true,
-                                endOfTurnConfidenceThreshold: 0.7,
-                                minEndOfTurnSilenceWhenConfident: 160,
-                                maxTurnSilence: 400,
-                                vadAssistedEndpointingEnabled: true,
-                                fallbackPlan: {
-                                    transcribers: [
-                                        {
-                                            provider: "assembly-ai",
-                                            confidenceThreshold: 0.4,
-                                            formatTurns: true,
-                                            endOfTurnConfidenceThreshold: 0.7,
-                                            minEndOfTurnSilenceWhenConfident: 160,
-                                            maxTurnSilence: 400,
-                                            vadAssistedEndpointingEnabled: true,
-                                        },
-                                    ],
-                                },
-                            },
                             model: {
                                 provider: "anthropic",
                                 tools: [
@@ -8829,7 +8775,6 @@ describe("SimulationRunsClient", () => {
                                         credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                         url: "url",
                                         backoffPlan: {
-                                            type: { key: "value" },
                                             maxRetries: 0,
                                             baseDelaySeconds: 1,
                                             excludedStatusCodes: [
@@ -8847,6 +8792,8 @@ describe("SimulationRunsClient", () => {
                                                     target: { position: -1 },
                                                 },
                                             ],
+                                            message:
+                                                "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                         },
                                     },
                                 ],
@@ -8857,7 +8804,6 @@ describe("SimulationRunsClient", () => {
                                         credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                         staticIpAddressesEnabled: false,
                                         backoffPlan: {
-                                            type: { key: "value" },
                                             maxRetries: 0,
                                             baseDelaySeconds: 1,
                                             excludedStatusCodes: [
@@ -8870,62 +8816,6 @@ describe("SimulationRunsClient", () => {
                                     },
                                 },
                                 model: "claude-3-opus-20240229",
-                            },
-                            voice: {
-                                provider: "azure",
-                                cachingEnabled: true,
-                                voiceId: "andrew",
-                                chunkPlan: {
-                                    enabled: true,
-                                    minCharacters: 30,
-                                    punctuationBoundaries: [
-                                        "。",
-                                        "，",
-                                        ".",
-                                        "!",
-                                        "?",
-                                        ";",
-                                        "،",
-                                        "۔",
-                                        "।",
-                                        "॥",
-                                        "|",
-                                        "||",
-                                        ",",
-                                        ":",
-                                    ],
-                                    formatPlan: { enabled: true, numberToDigitsCutoff: 2025 },
-                                },
-                                fallbackPlan: {
-                                    voices: [
-                                        {
-                                            provider: "azure",
-                                            cachingEnabled: true,
-                                            voiceId: "andrew",
-                                            chunkPlan: {
-                                                enabled: true,
-                                                minCharacters: 30,
-                                                punctuationBoundaries: [
-                                                    "。",
-                                                    "，",
-                                                    ".",
-                                                    "!",
-                                                    "?",
-                                                    ";",
-                                                    "،",
-                                                    "۔",
-                                                    "।",
-                                                    "॥",
-                                                    "|",
-                                                    "||",
-                                                    ",",
-                                                    ":",
-                                                ],
-                                                formatPlan: { enabled: true, numberToDigitsCutoff: 2025 },
-                                            },
-                                        },
-                                    ],
-                                },
                             },
                             firstMessage: "Hello! How can I help you today?",
                             clientMessages: [
@@ -8975,7 +8865,6 @@ describe("SimulationRunsClient", () => {
                                                 credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                                 url: "url",
                                                 backoffPlan: {
-                                                    type: { key: "value" },
                                                     maxRetries: 0,
                                                     baseDelaySeconds: 1,
                                                     excludedStatusCodes: [
@@ -8993,12 +8882,90 @@ describe("SimulationRunsClient", () => {
                                                             target: { position: -1 },
                                                         },
                                                     ],
+                                                    message:
+                                                        "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                                 },
                                             },
                                         },
                                     ],
                                 },
                             ],
+                            voice: {
+                                provider: "assembly-ai",
+                                cachingEnabled: true,
+                                chunkPlan: {
+                                    enabled: true,
+                                    minCharacters: 30,
+                                    punctuationBoundaries: [
+                                        "。",
+                                        "，",
+                                        ".",
+                                        "!",
+                                        "?",
+                                        ";",
+                                        "،",
+                                        "۔",
+                                        "।",
+                                        "॥",
+                                        "|",
+                                        "||",
+                                        ",",
+                                        ":",
+                                    ],
+                                    formatPlan: { enabled: true, numberToDigitsCutoff: 2025 },
+                                },
+                                fallbackPlan: {
+                                    voices: [
+                                        {
+                                            provider: "assembly-ai",
+                                            cachingEnabled: true,
+                                            chunkPlan: {
+                                                enabled: true,
+                                                minCharacters: 30,
+                                                punctuationBoundaries: [
+                                                    "。",
+                                                    "，",
+                                                    ".",
+                                                    "!",
+                                                    "?",
+                                                    ";",
+                                                    "،",
+                                                    "۔",
+                                                    "।",
+                                                    "॥",
+                                                    "|",
+                                                    "||",
+                                                    ",",
+                                                    ":",
+                                                ],
+                                                formatPlan: { enabled: true, numberToDigitsCutoff: 2025 },
+                                            },
+                                        },
+                                    ],
+                                },
+                            },
+                            transcriber: {
+                                provider: "assembly-ai",
+                                confidenceThreshold: 0.4,
+                                formatTurns: true,
+                                endOfTurnConfidenceThreshold: 0.7,
+                                minEndOfTurnSilenceWhenConfident: 160,
+                                maxTurnSilence: 400,
+                                vadAssistedEndpointingEnabled: true,
+                                fallbackPlan: {
+                                    transcribers: [
+                                        {
+                                            provider: "assembly-ai",
+                                            confidenceThreshold: 0.4,
+                                            formatTurns: true,
+                                            endOfTurnConfidenceThreshold: 0.7,
+                                            minEndOfTurnSilenceWhenConfident: 160,
+                                            maxTurnSilence: 400,
+                                            vadAssistedEndpointingEnabled: true,
+                                        },
+                                    ],
+                                },
+                            },
                             "tools:append": [
                                 {
                                     type: "apiRequest",
@@ -9008,7 +8975,6 @@ describe("SimulationRunsClient", () => {
                                     credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                     url: "url",
                                     backoffPlan: {
-                                        type: { key: "value" },
                                         maxRetries: 0,
                                         baseDelaySeconds: 1,
                                         excludedStatusCodes: [
@@ -9026,6 +8992,8 @@ describe("SimulationRunsClient", () => {
                                                 target: { position: -1 },
                                             },
                                         ],
+                                        message:
+                                            "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                     },
                                 },
                             ],
@@ -9035,9 +9003,8 @@ describe("SimulationRunsClient", () => {
                                     message:
                                         "For quality purposes, this call may be recorded. Please stay on the line if you agree or end the call if you do not consent.",
                                     voice: {
-                                        provider: "azure",
+                                        provider: "assembly-ai",
                                         cachingEnabled: true,
-                                        voiceId: "andrew",
                                         chunkPlan: {
                                             enabled: true,
                                             minCharacters: 30,
@@ -9062,9 +9029,8 @@ describe("SimulationRunsClient", () => {
                                         fallbackPlan: {
                                             voices: [
                                                 {
-                                                    provider: "azure",
+                                                    provider: "assembly-ai",
                                                     cachingEnabled: true,
-                                                    voiceId: "andrew",
                                                     chunkPlan: {
                                                         enabled: true,
                                                         minCharacters: 30,
@@ -9094,6 +9060,7 @@ describe("SimulationRunsClient", () => {
                                 },
                             },
                             backgroundSpeechDenoisingPlan: {
+                                smartDenoisingPlan: { intensity: 100 },
                                 fourierDenoisingPlan: {
                                     mediaDetectionEnabled: true,
                                     staticThreshold: -35,
@@ -9197,7 +9164,6 @@ describe("SimulationRunsClient", () => {
                                 credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                 staticIpAddressesEnabled: false,
                                 backoffPlan: {
-                                    type: { key: "value" },
                                     maxRetries: 0,
                                     baseDelaySeconds: 1,
                                     excludedStatusCodes: [
@@ -9210,6 +9176,10 @@ describe("SimulationRunsClient", () => {
                             },
                         },
                         latencyExpectations: [{ metric: "turn", aggregation: "mean", thresholdMs: 1200 }],
+                        transcriptReplay: {
+                            recordingUrl: "https://example.com/recordings/call-123.wav",
+                            answerKey: { transcript: "transcript", keyValues: [{ value: "lisinopril" }] },
+                        },
                     },
                     personalityId: "personalityId",
                     personality: {
@@ -9248,7 +9218,6 @@ describe("SimulationRunsClient", () => {
                                         credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                         url: "url",
                                         backoffPlan: {
-                                            type: { key: "value" },
                                             maxRetries: 0,
                                             baseDelaySeconds: 1,
                                             excludedStatusCodes: [
@@ -9266,6 +9235,8 @@ describe("SimulationRunsClient", () => {
                                                     target: { position: -1 },
                                                 },
                                             ],
+                                            message:
+                                                "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                         },
                                     },
                                 ],
@@ -9276,7 +9247,6 @@ describe("SimulationRunsClient", () => {
                                         credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                         staticIpAddressesEnabled: false,
                                         backoffPlan: {
-                                            type: { key: "value" },
                                             maxRetries: 0,
                                             baseDelaySeconds: 1,
                                             excludedStatusCodes: [
@@ -9291,9 +9261,8 @@ describe("SimulationRunsClient", () => {
                                 model: "claude-3-opus-20240229",
                             },
                             voice: {
-                                provider: "azure",
+                                provider: "assembly-ai",
                                 cachingEnabled: true,
-                                voiceId: "andrew",
                                 chunkPlan: {
                                     enabled: true,
                                     minCharacters: 30,
@@ -9318,9 +9287,8 @@ describe("SimulationRunsClient", () => {
                                 fallbackPlan: {
                                     voices: [
                                         {
-                                            provider: "azure",
+                                            provider: "assembly-ai",
                                             cachingEnabled: true,
-                                            voiceId: "andrew",
                                             chunkPlan: {
                                                 enabled: true,
                                                 minCharacters: 30,
@@ -9394,7 +9362,6 @@ describe("SimulationRunsClient", () => {
                                                 credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                                 url: "url",
                                                 backoffPlan: {
-                                                    type: { key: "value" },
                                                     maxRetries: 0,
                                                     baseDelaySeconds: 1,
                                                     excludedStatusCodes: [
@@ -9412,6 +9379,8 @@ describe("SimulationRunsClient", () => {
                                                             target: { position: -1 },
                                                         },
                                                     ],
+                                                    message:
+                                                        "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                                 },
                                             },
                                         },
@@ -9424,9 +9393,8 @@ describe("SimulationRunsClient", () => {
                                     message:
                                         "For quality purposes, this call may be recorded. Please stay on the line if you agree or end the call if you do not consent.",
                                     voice: {
-                                        provider: "azure",
+                                        provider: "assembly-ai",
                                         cachingEnabled: true,
-                                        voiceId: "andrew",
                                         chunkPlan: {
                                             enabled: true,
                                             minCharacters: 30,
@@ -9451,9 +9419,8 @@ describe("SimulationRunsClient", () => {
                                         fallbackPlan: {
                                             voices: [
                                                 {
-                                                    provider: "azure",
+                                                    provider: "assembly-ai",
                                                     cachingEnabled: true,
-                                                    voiceId: "andrew",
                                                     chunkPlan: {
                                                         enabled: true,
                                                         minCharacters: 30,
@@ -9483,6 +9450,7 @@ describe("SimulationRunsClient", () => {
                                 },
                             },
                             backgroundSpeechDenoisingPlan: {
+                                smartDenoisingPlan: { intensity: 100 },
                                 fourierDenoisingPlan: {
                                     mediaDetectionEnabled: true,
                                     staticThreshold: -35,
@@ -9586,7 +9554,6 @@ describe("SimulationRunsClient", () => {
                                 credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                 staticIpAddressesEnabled: false,
                                 backoffPlan: {
-                                    type: { key: "value" },
                                     maxRetries: 0,
                                     baseDelaySeconds: 1,
                                     excludedStatusCodes: [
@@ -9639,7 +9606,6 @@ describe("SimulationRunsClient", () => {
                                 credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                 url: "url",
                                 backoffPlan: {
-                                    type: { key: "value" },
                                     maxRetries: 0,
                                     baseDelaySeconds: 1,
                                     excludedStatusCodes: [
@@ -9657,6 +9623,8 @@ describe("SimulationRunsClient", () => {
                                             target: { position: -1 },
                                         },
                                     ],
+                                    message:
+                                        "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                 },
                             },
                         ],
@@ -9667,7 +9635,6 @@ describe("SimulationRunsClient", () => {
                                 credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                 staticIpAddressesEnabled: false,
                                 backoffPlan: {
-                                    type: { key: "value" },
                                     maxRetries: 0,
                                     baseDelaySeconds: 1,
                                     excludedStatusCodes: [
@@ -9682,9 +9649,8 @@ describe("SimulationRunsClient", () => {
                         model: "claude-3-opus-20240229",
                     },
                     voice: {
-                        provider: "azure",
+                        provider: "assembly-ai",
                         cachingEnabled: true,
-                        voiceId: "andrew",
                         chunkPlan: {
                             enabled: true,
                             minCharacters: 30,
@@ -9709,9 +9675,8 @@ describe("SimulationRunsClient", () => {
                         fallbackPlan: {
                             voices: [
                                 {
-                                    provider: "azure",
+                                    provider: "assembly-ai",
                                     cachingEnabled: true,
-                                    voiceId: "andrew",
                                     chunkPlan: {
                                         enabled: true,
                                         minCharacters: 30,
@@ -9789,7 +9754,6 @@ describe("SimulationRunsClient", () => {
                                         credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                         url: "url",
                                         backoffPlan: {
-                                            type: { key: "value" },
                                             maxRetries: 0,
                                             baseDelaySeconds: 1,
                                             excludedStatusCodes: [
@@ -9807,6 +9771,8 @@ describe("SimulationRunsClient", () => {
                                                     target: { position: -1 },
                                                 },
                                             ],
+                                            message:
+                                                "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                         },
                                     },
                                 },
@@ -9823,9 +9789,8 @@ describe("SimulationRunsClient", () => {
                             message:
                                 "For quality purposes, this call may be recorded. Please stay on the line if you agree or end the call if you do not consent.",
                             voice: {
-                                provider: "azure",
+                                provider: "assembly-ai",
                                 cachingEnabled: true,
-                                voiceId: "andrew",
                                 chunkPlan: {
                                     enabled: true,
                                     minCharacters: 30,
@@ -9850,9 +9815,8 @@ describe("SimulationRunsClient", () => {
                                 fallbackPlan: {
                                     voices: [
                                         {
-                                            provider: "azure",
+                                            provider: "assembly-ai",
                                             cachingEnabled: true,
-                                            voiceId: "andrew",
                                             chunkPlan: {
                                                 enabled: true,
                                                 minCharacters: 30,
@@ -9883,6 +9847,7 @@ describe("SimulationRunsClient", () => {
                     },
                     metadata: { key: "value" },
                     backgroundSpeechDenoisingPlan: {
+                        smartDenoisingPlan: { intensity: 100 },
                         fourierDenoisingPlan: {
                             mediaDetectionEnabled: true,
                             staticThreshold: -35,
@@ -9987,7 +9952,6 @@ describe("SimulationRunsClient", () => {
                         credentialId: "550e8400-e29b-41d4-a716-446655440000",
                         staticIpAddressesEnabled: false,
                         backoffPlan: {
-                            type: { key: "value" },
                             maxRetries: 0,
                             baseDelaySeconds: 1,
                             excludedStatusCodes: [
@@ -10035,6 +9999,7 @@ describe("SimulationRunsClient", () => {
                 distinctSimulationTotal: 1.1,
                 distinctSimulationFailed: 1.1,
             },
+            includeTargetStructuredOutputs: true,
             simulations: [
                 {
                     type: "simulation",
@@ -10081,9 +10046,6 @@ describe("SimulationRunsClient", () => {
                                             credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                             staticIpAddressesEnabled: false,
                                             backoffPlan: {
-                                                type: {
-                                                    key: "value",
-                                                },
                                                 maxRetries: 0,
                                                 baseDelaySeconds: 1,
                                                 excludedStatusCodes: [
@@ -10107,28 +10069,6 @@ describe("SimulationRunsClient", () => {
                             },
                         ],
                         targetOverrides: {
-                            transcriber: {
-                                provider: "assembly-ai",
-                                confidenceThreshold: 0.4,
-                                formatTurns: true,
-                                endOfTurnConfidenceThreshold: 0.7,
-                                minEndOfTurnSilenceWhenConfident: 160,
-                                maxTurnSilence: 400,
-                                vadAssistedEndpointingEnabled: true,
-                                fallbackPlan: {
-                                    transcribers: [
-                                        {
-                                            provider: "assembly-ai",
-                                            confidenceThreshold: 0.4,
-                                            formatTurns: true,
-                                            endOfTurnConfidenceThreshold: 0.7,
-                                            minEndOfTurnSilenceWhenConfident: 160,
-                                            maxTurnSilence: 400,
-                                            vadAssistedEndpointingEnabled: true,
-                                        },
-                                    ],
-                                },
-                            },
                             model: {
                                 provider: "anthropic",
                                 tools: [
@@ -10145,9 +10085,6 @@ describe("SimulationRunsClient", () => {
                                         credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                         url: "url",
                                         backoffPlan: {
-                                            type: {
-                                                key: "value",
-                                            },
                                             maxRetries: 0,
                                             baseDelaySeconds: 1,
                                             excludedStatusCodes: [
@@ -10175,6 +10112,8 @@ describe("SimulationRunsClient", () => {
                                                     },
                                                 },
                                             ],
+                                            message:
+                                                "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                         },
                                     },
                                 ],
@@ -10185,9 +10124,6 @@ describe("SimulationRunsClient", () => {
                                         credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                         staticIpAddressesEnabled: false,
                                         backoffPlan: {
-                                            type: {
-                                                key: "value",
-                                            },
                                             maxRetries: 0,
                                             baseDelaySeconds: 1,
                                             excludedStatusCodes: [
@@ -10208,68 +10144,6 @@ describe("SimulationRunsClient", () => {
                                     },
                                 },
                                 model: "claude-3-opus-20240229",
-                            },
-                            voice: {
-                                provider: "azure",
-                                cachingEnabled: true,
-                                voiceId: "andrew",
-                                chunkPlan: {
-                                    enabled: true,
-                                    minCharacters: 30,
-                                    punctuationBoundaries: [
-                                        "\u3002",
-                                        "\uFF0C",
-                                        ".",
-                                        "!",
-                                        "?",
-                                        ";",
-                                        "\u060C",
-                                        "\u06D4",
-                                        "\u0964",
-                                        "\u0965",
-                                        "|",
-                                        "||",
-                                        ",",
-                                        ":",
-                                    ],
-                                    formatPlan: {
-                                        enabled: true,
-                                        numberToDigitsCutoff: 2025,
-                                    },
-                                },
-                                fallbackPlan: {
-                                    voices: [
-                                        {
-                                            provider: "azure",
-                                            cachingEnabled: true,
-                                            voiceId: "andrew",
-                                            chunkPlan: {
-                                                enabled: true,
-                                                minCharacters: 30,
-                                                punctuationBoundaries: [
-                                                    "\u3002",
-                                                    "\uFF0C",
-                                                    ".",
-                                                    "!",
-                                                    "?",
-                                                    ";",
-                                                    "\u060C",
-                                                    "\u06D4",
-                                                    "\u0964",
-                                                    "\u0965",
-                                                    "|",
-                                                    "||",
-                                                    ",",
-                                                    ":",
-                                                ],
-                                                formatPlan: {
-                                                    enabled: true,
-                                                    numberToDigitsCutoff: 2025,
-                                                },
-                                            },
-                                        },
-                                    ],
-                                },
                             },
                             firstMessage: "Hello! How can I help you today?",
                             clientMessages: [
@@ -10335,9 +10209,6 @@ describe("SimulationRunsClient", () => {
                                                 credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                                 url: "url",
                                                 backoffPlan: {
-                                                    type: {
-                                                        key: "value",
-                                                    },
                                                     maxRetries: 0,
                                                     baseDelaySeconds: 1,
                                                     excludedStatusCodes: [
@@ -10365,12 +10236,96 @@ describe("SimulationRunsClient", () => {
                                                             },
                                                         },
                                                     ],
+                                                    message:
+                                                        "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                                 },
                                             },
                                         },
                                     ],
                                 },
                             ],
+                            voice: {
+                                provider: "assembly-ai",
+                                cachingEnabled: true,
+                                chunkPlan: {
+                                    enabled: true,
+                                    minCharacters: 30,
+                                    punctuationBoundaries: [
+                                        "\u3002",
+                                        "\uFF0C",
+                                        ".",
+                                        "!",
+                                        "?",
+                                        ";",
+                                        "\u060C",
+                                        "\u06D4",
+                                        "\u0964",
+                                        "\u0965",
+                                        "|",
+                                        "||",
+                                        ",",
+                                        ":",
+                                    ],
+                                    formatPlan: {
+                                        enabled: true,
+                                        numberToDigitsCutoff: 2025,
+                                    },
+                                },
+                                fallbackPlan: {
+                                    voices: [
+                                        {
+                                            provider: "assembly-ai",
+                                            cachingEnabled: true,
+                                            chunkPlan: {
+                                                enabled: true,
+                                                minCharacters: 30,
+                                                punctuationBoundaries: [
+                                                    "\u3002",
+                                                    "\uFF0C",
+                                                    ".",
+                                                    "!",
+                                                    "?",
+                                                    ";",
+                                                    "\u060C",
+                                                    "\u06D4",
+                                                    "\u0964",
+                                                    "\u0965",
+                                                    "|",
+                                                    "||",
+                                                    ",",
+                                                    ":",
+                                                ],
+                                                formatPlan: {
+                                                    enabled: true,
+                                                    numberToDigitsCutoff: 2025,
+                                                },
+                                            },
+                                        },
+                                    ],
+                                },
+                            },
+                            transcriber: {
+                                provider: "assembly-ai",
+                                confidenceThreshold: 0.4,
+                                formatTurns: true,
+                                endOfTurnConfidenceThreshold: 0.7,
+                                minEndOfTurnSilenceWhenConfident: 160,
+                                maxTurnSilence: 400,
+                                vadAssistedEndpointingEnabled: true,
+                                fallbackPlan: {
+                                    transcribers: [
+                                        {
+                                            provider: "assembly-ai",
+                                            confidenceThreshold: 0.4,
+                                            formatTurns: true,
+                                            endOfTurnConfidenceThreshold: 0.7,
+                                            minEndOfTurnSilenceWhenConfident: 160,
+                                            maxTurnSilence: 400,
+                                            vadAssistedEndpointingEnabled: true,
+                                        },
+                                    ],
+                                },
+                            },
                             "tools:append": [
                                 {
                                     type: "apiRequest",
@@ -10385,9 +10340,6 @@ describe("SimulationRunsClient", () => {
                                     credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                     url: "url",
                                     backoffPlan: {
-                                        type: {
-                                            key: "value",
-                                        },
                                         maxRetries: 0,
                                         baseDelaySeconds: 1,
                                         excludedStatusCodes: [
@@ -10415,6 +10367,8 @@ describe("SimulationRunsClient", () => {
                                                 },
                                             },
                                         ],
+                                        message:
+                                            "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                     },
                                 },
                             ],
@@ -10424,9 +10378,8 @@ describe("SimulationRunsClient", () => {
                                     message:
                                         "For quality purposes, this call may be recorded. Please stay on the line if you agree or end the call if you do not consent.",
                                     voice: {
-                                        provider: "azure",
+                                        provider: "assembly-ai",
                                         cachingEnabled: true,
-                                        voiceId: "andrew",
                                         chunkPlan: {
                                             enabled: true,
                                             minCharacters: 30,
@@ -10454,9 +10407,8 @@ describe("SimulationRunsClient", () => {
                                         fallbackPlan: {
                                             voices: [
                                                 {
-                                                    provider: "azure",
+                                                    provider: "assembly-ai",
                                                     cachingEnabled: true,
-                                                    voiceId: "andrew",
                                                     chunkPlan: {
                                                         enabled: true,
                                                         minCharacters: 30,
@@ -10489,6 +10441,9 @@ describe("SimulationRunsClient", () => {
                                 },
                             },
                             backgroundSpeechDenoisingPlan: {
+                                smartDenoisingPlan: {
+                                    intensity: 100,
+                                },
                                 fourierDenoisingPlan: {
                                     mediaDetectionEnabled: true,
                                     staticThreshold: -35,
@@ -10606,9 +10561,6 @@ describe("SimulationRunsClient", () => {
                                 credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                 staticIpAddressesEnabled: false,
                                 backoffPlan: {
-                                    type: {
-                                        key: "value",
-                                    },
                                     maxRetries: 0,
                                     baseDelaySeconds: 1,
                                     excludedStatusCodes: [
@@ -10635,6 +10587,17 @@ describe("SimulationRunsClient", () => {
                                 thresholdMs: 1200,
                             },
                         ],
+                        transcriptReplay: {
+                            recordingUrl: "https://example.com/recordings/call-123.wav",
+                            answerKey: {
+                                transcript: "transcript",
+                                keyValues: [
+                                    {
+                                        value: "lisinopril",
+                                    },
+                                ],
+                            },
+                        },
                     },
                     personalityId: "personalityId",
                     personality: {
@@ -10678,9 +10641,6 @@ describe("SimulationRunsClient", () => {
                                         credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                         url: "url",
                                         backoffPlan: {
-                                            type: {
-                                                key: "value",
-                                            },
                                             maxRetries: 0,
                                             baseDelaySeconds: 1,
                                             excludedStatusCodes: [
@@ -10708,6 +10668,8 @@ describe("SimulationRunsClient", () => {
                                                     },
                                                 },
                                             ],
+                                            message:
+                                                "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                         },
                                     },
                                 ],
@@ -10718,9 +10680,6 @@ describe("SimulationRunsClient", () => {
                                         credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                         staticIpAddressesEnabled: false,
                                         backoffPlan: {
-                                            type: {
-                                                key: "value",
-                                            },
                                             maxRetries: 0,
                                             baseDelaySeconds: 1,
                                             excludedStatusCodes: [
@@ -10743,9 +10702,8 @@ describe("SimulationRunsClient", () => {
                                 model: "claude-3-opus-20240229",
                             },
                             voice: {
-                                provider: "azure",
+                                provider: "assembly-ai",
                                 cachingEnabled: true,
-                                voiceId: "andrew",
                                 chunkPlan: {
                                     enabled: true,
                                     minCharacters: 30,
@@ -10773,9 +10731,8 @@ describe("SimulationRunsClient", () => {
                                 fallbackPlan: {
                                     voices: [
                                         {
-                                            provider: "azure",
+                                            provider: "assembly-ai",
                                             cachingEnabled: true,
-                                            voiceId: "andrew",
                                             chunkPlan: {
                                                 enabled: true,
                                                 minCharacters: 30,
@@ -10868,9 +10825,6 @@ describe("SimulationRunsClient", () => {
                                                 credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                                 url: "url",
                                                 backoffPlan: {
-                                                    type: {
-                                                        key: "value",
-                                                    },
                                                     maxRetries: 0,
                                                     baseDelaySeconds: 1,
                                                     excludedStatusCodes: [
@@ -10898,6 +10852,8 @@ describe("SimulationRunsClient", () => {
                                                             },
                                                         },
                                                     ],
+                                                    message:
+                                                        "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                                 },
                                             },
                                         },
@@ -10910,9 +10866,8 @@ describe("SimulationRunsClient", () => {
                                     message:
                                         "For quality purposes, this call may be recorded. Please stay on the line if you agree or end the call if you do not consent.",
                                     voice: {
-                                        provider: "azure",
+                                        provider: "assembly-ai",
                                         cachingEnabled: true,
-                                        voiceId: "andrew",
                                         chunkPlan: {
                                             enabled: true,
                                             minCharacters: 30,
@@ -10940,9 +10895,8 @@ describe("SimulationRunsClient", () => {
                                         fallbackPlan: {
                                             voices: [
                                                 {
-                                                    provider: "azure",
+                                                    provider: "assembly-ai",
                                                     cachingEnabled: true,
-                                                    voiceId: "andrew",
                                                     chunkPlan: {
                                                         enabled: true,
                                                         minCharacters: 30,
@@ -10975,6 +10929,9 @@ describe("SimulationRunsClient", () => {
                                 },
                             },
                             backgroundSpeechDenoisingPlan: {
+                                smartDenoisingPlan: {
+                                    intensity: 100,
+                                },
                                 fourierDenoisingPlan: {
                                     mediaDetectionEnabled: true,
                                     staticThreshold: -35,
@@ -11092,9 +11049,6 @@ describe("SimulationRunsClient", () => {
                                 credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                 staticIpAddressesEnabled: false,
                                 backoffPlan: {
-                                    type: {
-                                        key: "value",
-                                    },
                                     maxRetries: 0,
                                     baseDelaySeconds: 1,
                                     excludedStatusCodes: [
@@ -11160,9 +11114,6 @@ describe("SimulationRunsClient", () => {
                                 credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                 url: "url",
                                 backoffPlan: {
-                                    type: {
-                                        key: "value",
-                                    },
                                     maxRetries: 0,
                                     baseDelaySeconds: 1,
                                     excludedStatusCodes: [
@@ -11190,6 +11141,8 @@ describe("SimulationRunsClient", () => {
                                             },
                                         },
                                     ],
+                                    message:
+                                        "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                 },
                             },
                         ],
@@ -11200,9 +11153,6 @@ describe("SimulationRunsClient", () => {
                                 credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                 staticIpAddressesEnabled: false,
                                 backoffPlan: {
-                                    type: {
-                                        key: "value",
-                                    },
                                     maxRetries: 0,
                                     baseDelaySeconds: 1,
                                     excludedStatusCodes: [
@@ -11225,9 +11175,8 @@ describe("SimulationRunsClient", () => {
                         model: "claude-3-opus-20240229",
                     },
                     voice: {
-                        provider: "azure",
+                        provider: "assembly-ai",
                         cachingEnabled: true,
-                        voiceId: "andrew",
                         chunkPlan: {
                             enabled: true,
                             minCharacters: 30,
@@ -11255,9 +11204,8 @@ describe("SimulationRunsClient", () => {
                         fallbackPlan: {
                             voices: [
                                 {
-                                    provider: "azure",
+                                    provider: "assembly-ai",
                                     cachingEnabled: true,
-                                    voiceId: "andrew",
                                     chunkPlan: {
                                         enabled: true,
                                         minCharacters: 30,
@@ -11357,9 +11305,6 @@ describe("SimulationRunsClient", () => {
                                         credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                         url: "url",
                                         backoffPlan: {
-                                            type: {
-                                                key: "value",
-                                            },
                                             maxRetries: 0,
                                             baseDelaySeconds: 1,
                                             excludedStatusCodes: [
@@ -11387,6 +11332,8 @@ describe("SimulationRunsClient", () => {
                                                     },
                                                 },
                                             ],
+                                            message:
+                                                "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                         },
                                     },
                                 },
@@ -11403,9 +11350,8 @@ describe("SimulationRunsClient", () => {
                             message:
                                 "For quality purposes, this call may be recorded. Please stay on the line if you agree or end the call if you do not consent.",
                             voice: {
-                                provider: "azure",
+                                provider: "assembly-ai",
                                 cachingEnabled: true,
-                                voiceId: "andrew",
                                 chunkPlan: {
                                     enabled: true,
                                     minCharacters: 30,
@@ -11433,9 +11379,8 @@ describe("SimulationRunsClient", () => {
                                 fallbackPlan: {
                                     voices: [
                                         {
-                                            provider: "azure",
+                                            provider: "assembly-ai",
                                             cachingEnabled: true,
-                                            voiceId: "andrew",
                                             chunkPlan: {
                                                 enabled: true,
                                                 minCharacters: 30,
@@ -11471,6 +11416,9 @@ describe("SimulationRunsClient", () => {
                         key: "value",
                     },
                     backgroundSpeechDenoisingPlan: {
+                        smartDenoisingPlan: {
+                            intensity: 100,
+                        },
                         fourierDenoisingPlan: {
                             mediaDetectionEnabled: true,
                             staticThreshold: -35,
@@ -11589,9 +11537,6 @@ describe("SimulationRunsClient", () => {
                         credentialId: "550e8400-e29b-41d4-a716-446655440000",
                         staticIpAddressesEnabled: false,
                         backoffPlan: {
-                            type: {
-                                key: "value",
-                            },
                             maxRetries: 0,
                             baseDelaySeconds: 1,
                             excludedStatusCodes: [
@@ -11650,7 +11595,6 @@ describe("SimulationRunsClient", () => {
                                     credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                     staticIpAddressesEnabled: false,
                                     backoffPlan: {
-                                        type: { key: "value" },
                                         maxRetries: 0,
                                         baseDelaySeconds: 1,
                                         excludedStatusCodes: [
@@ -11678,6 +11622,9 @@ describe("SimulationRunsClient", () => {
                     hooks: { key: "value" },
                 },
                 results: {
+                    structuredOutputs: { key: { name: "name", result: null } },
+                    skippedStructuredOutputs: { key: { name: "name" } },
+                    structuredOutputError: "structuredOutputError",
                     evaluations: [
                         {
                             structuredOutputId: "structuredOutputId",
@@ -11701,6 +11648,28 @@ describe("SimulationRunsClient", () => {
                             required: true,
                         },
                     ],
+                    transcriptEvaluation: {
+                        wer: null,
+                        hits: 1.1,
+                        substitutions: 1.1,
+                        deletions: 1.1,
+                        insertions: 1.1,
+                        referenceWordCount: 1.1,
+                        hypothesisWordCount: 1.1,
+                        keyValues: [{ index: 1.1, verdict: "exact", required: true }],
+                        evaluations: [
+                            {
+                                index: 1.1,
+                                metric: "wer",
+                                comparator: "=",
+                                expectedValue: 1.1,
+                                actualValue: null,
+                                passed: true,
+                                required: true,
+                            },
+                        ],
+                        passed: true,
+                    },
                 },
                 improvementSuggestions: {
                     analysis: "analysis",
@@ -11709,7 +11678,7 @@ describe("SimulationRunsClient", () => {
                     scenarioSuggestions: [{ issue: "issue", suggestion: "suggestion" }],
                     suggestedSystemPrompt: "suggestedSystemPrompt",
                 },
-                configurations: { transport: { provider: "vapi.websocket" } },
+                configurations: { includeTargetStructuredOutputs: true, transport: { provider: "vapi.websocket" } },
             },
         ];
 
@@ -11751,9 +11720,6 @@ describe("SimulationRunsClient", () => {
                                     credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                     staticIpAddressesEnabled: false,
                                     backoffPlan: {
-                                        type: {
-                                            key: "value",
-                                        },
                                         maxRetries: 0,
                                         baseDelaySeconds: 1,
                                         excludedStatusCodes: [
@@ -11801,6 +11767,18 @@ describe("SimulationRunsClient", () => {
                     },
                 },
                 results: {
+                    structuredOutputs: {
+                        key: {
+                            name: "name",
+                            result: null,
+                        },
+                    },
+                    skippedStructuredOutputs: {
+                        key: {
+                            name: "name",
+                        },
+                    },
+                    structuredOutputError: "structuredOutputError",
                     evaluations: [
                         {
                             structuredOutputId: "structuredOutputId",
@@ -11826,6 +11804,34 @@ describe("SimulationRunsClient", () => {
                             required: true,
                         },
                     ],
+                    transcriptEvaluation: {
+                        wer: null,
+                        hits: 1.1,
+                        substitutions: 1.1,
+                        deletions: 1.1,
+                        insertions: 1.1,
+                        referenceWordCount: 1.1,
+                        hypothesisWordCount: 1.1,
+                        keyValues: [
+                            {
+                                index: 1.1,
+                                verdict: "exact",
+                                required: true,
+                            },
+                        ],
+                        evaluations: [
+                            {
+                                index: 1.1,
+                                metric: "wer",
+                                comparator: "=",
+                                expectedValue: 1.1,
+                                actualValue: null,
+                                passed: true,
+                                required: true,
+                            },
+                        ],
+                        passed: true,
+                    },
                 },
                 improvementSuggestions: {
                     analysis: "analysis",
@@ -11850,6 +11856,7 @@ describe("SimulationRunsClient", () => {
                     suggestedSystemPrompt: "suggestedSystemPrompt",
                 },
                 configurations: {
+                    includeTargetStructuredOutputs: true,
                     transport: {
                         provider: "vapi.websocket",
                     },
@@ -11888,7 +11895,6 @@ describe("SimulationRunsClient", () => {
                                 credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                 staticIpAddressesEnabled: false,
                                 backoffPlan: {
-                                    type: { key: "value" },
                                     maxRetries: 0,
                                     baseDelaySeconds: 1,
                                     excludedStatusCodes: [
@@ -11917,6 +11923,9 @@ describe("SimulationRunsClient", () => {
                 hooks: { key: "value" },
             },
             results: {
+                structuredOutputs: { key: { name: "name", result: null } },
+                skippedStructuredOutputs: { key: { name: "name" } },
+                structuredOutputError: "structuredOutputError",
                 evaluations: [
                     {
                         structuredOutputId: "structuredOutputId",
@@ -11947,6 +11956,28 @@ describe("SimulationRunsClient", () => {
                         required: true,
                     },
                 ],
+                transcriptEvaluation: {
+                    wer: 1.1,
+                    hits: 1.1,
+                    substitutions: 1.1,
+                    deletions: 1.1,
+                    insertions: 1.1,
+                    referenceWordCount: 1.1,
+                    hypothesisWordCount: 1.1,
+                    keyValues: [{ index: 1.1, verdict: "exact", required: true }],
+                    evaluations: [
+                        {
+                            index: 1.1,
+                            metric: "wer",
+                            comparator: "=",
+                            expectedValue: 1.1,
+                            actualValue: null,
+                            passed: true,
+                            required: true,
+                        },
+                    ],
+                    passed: true,
+                },
             },
             improvementSuggestions: {
                 analysis: "analysis",
@@ -11955,7 +11986,7 @@ describe("SimulationRunsClient", () => {
                 scenarioSuggestions: [{ issue: "issue", suggestion: "suggestion" }],
                 suggestedSystemPrompt: "suggestedSystemPrompt",
             },
-            configurations: { transport: { provider: "vapi.websocket" } },
+            configurations: { includeTargetStructuredOutputs: true, transport: { provider: "vapi.websocket" } },
         };
 
         server
@@ -11996,9 +12027,6 @@ describe("SimulationRunsClient", () => {
                                 credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                 staticIpAddressesEnabled: false,
                                 backoffPlan: {
-                                    type: {
-                                        key: "value",
-                                    },
                                     maxRetries: 0,
                                     baseDelaySeconds: 1,
                                     excludedStatusCodes: [
@@ -12055,6 +12083,18 @@ describe("SimulationRunsClient", () => {
                 },
             },
             results: {
+                structuredOutputs: {
+                    key: {
+                        name: "name",
+                        result: null,
+                    },
+                },
+                skippedStructuredOutputs: {
+                    key: {
+                        name: "name",
+                    },
+                },
+                structuredOutputError: "structuredOutputError",
                 evaluations: [
                     {
                         structuredOutputId: "structuredOutputId",
@@ -12085,6 +12125,34 @@ describe("SimulationRunsClient", () => {
                         required: true,
                     },
                 ],
+                transcriptEvaluation: {
+                    wer: 1.1,
+                    hits: 1.1,
+                    substitutions: 1.1,
+                    deletions: 1.1,
+                    insertions: 1.1,
+                    referenceWordCount: 1.1,
+                    hypothesisWordCount: 1.1,
+                    keyValues: [
+                        {
+                            index: 1.1,
+                            verdict: "exact",
+                            required: true,
+                        },
+                    ],
+                    evaluations: [
+                        {
+                            index: 1.1,
+                            metric: "wer",
+                            comparator: "=",
+                            expectedValue: 1.1,
+                            actualValue: null,
+                            passed: true,
+                            required: true,
+                        },
+                    ],
+                    passed: true,
+                },
             },
             improvementSuggestions: {
                 analysis: "analysis",
@@ -12109,6 +12177,7 @@ describe("SimulationRunsClient", () => {
                 suggestedSystemPrompt: "suggestedSystemPrompt",
             },
             configurations: {
+                includeTargetStructuredOutputs: true,
                 transport: {
                     provider: "vapi.websocket",
                 },
@@ -12146,7 +12215,6 @@ describe("SimulationRunsClient", () => {
                                 credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                 staticIpAddressesEnabled: false,
                                 backoffPlan: {
-                                    type: { key: "value" },
                                     maxRetries: 0,
                                     baseDelaySeconds: 1,
                                     excludedStatusCodes: [
@@ -12175,6 +12243,9 @@ describe("SimulationRunsClient", () => {
                 hooks: { key: "value" },
             },
             results: {
+                structuredOutputs: { key: { name: "name", result: null } },
+                skippedStructuredOutputs: { key: { name: "name" } },
+                structuredOutputError: "structuredOutputError",
                 evaluations: [
                     {
                         structuredOutputId: "structuredOutputId",
@@ -12205,6 +12276,28 @@ describe("SimulationRunsClient", () => {
                         required: true,
                     },
                 ],
+                transcriptEvaluation: {
+                    wer: 1.1,
+                    hits: 1.1,
+                    substitutions: 1.1,
+                    deletions: 1.1,
+                    insertions: 1.1,
+                    referenceWordCount: 1.1,
+                    hypothesisWordCount: 1.1,
+                    keyValues: [{ index: 1.1, verdict: "exact", required: true }],
+                    evaluations: [
+                        {
+                            index: 1.1,
+                            metric: "wer",
+                            comparator: "=",
+                            expectedValue: 1.1,
+                            actualValue: null,
+                            passed: true,
+                            required: true,
+                        },
+                    ],
+                    passed: true,
+                },
             },
             improvementSuggestions: {
                 analysis: "analysis",
@@ -12213,7 +12306,7 @@ describe("SimulationRunsClient", () => {
                 scenarioSuggestions: [{ issue: "issue", suggestion: "suggestion" }],
                 suggestedSystemPrompt: "suggestedSystemPrompt",
             },
-            configurations: { transport: { provider: "vapi.websocket" } },
+            configurations: { includeTargetStructuredOutputs: true, transport: { provider: "vapi.websocket" } },
         };
 
         server
@@ -12254,9 +12347,6 @@ describe("SimulationRunsClient", () => {
                                 credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                 staticIpAddressesEnabled: false,
                                 backoffPlan: {
-                                    type: {
-                                        key: "value",
-                                    },
                                     maxRetries: 0,
                                     baseDelaySeconds: 1,
                                     excludedStatusCodes: [
@@ -12313,6 +12403,18 @@ describe("SimulationRunsClient", () => {
                 },
             },
             results: {
+                structuredOutputs: {
+                    key: {
+                        name: "name",
+                        result: null,
+                    },
+                },
+                skippedStructuredOutputs: {
+                    key: {
+                        name: "name",
+                    },
+                },
+                structuredOutputError: "structuredOutputError",
                 evaluations: [
                     {
                         structuredOutputId: "structuredOutputId",
@@ -12343,6 +12445,34 @@ describe("SimulationRunsClient", () => {
                         required: true,
                     },
                 ],
+                transcriptEvaluation: {
+                    wer: 1.1,
+                    hits: 1.1,
+                    substitutions: 1.1,
+                    deletions: 1.1,
+                    insertions: 1.1,
+                    referenceWordCount: 1.1,
+                    hypothesisWordCount: 1.1,
+                    keyValues: [
+                        {
+                            index: 1.1,
+                            verdict: "exact",
+                            required: true,
+                        },
+                    ],
+                    evaluations: [
+                        {
+                            index: 1.1,
+                            metric: "wer",
+                            comparator: "=",
+                            expectedValue: 1.1,
+                            actualValue: null,
+                            passed: true,
+                            required: true,
+                        },
+                    ],
+                    passed: true,
+                },
             },
             improvementSuggestions: {
                 analysis: "analysis",
@@ -12367,6 +12497,7 @@ describe("SimulationRunsClient", () => {
                 suggestedSystemPrompt: "suggestedSystemPrompt",
             },
             configurations: {
+                includeTargetStructuredOutputs: true,
                 transport: {
                     provider: "vapi.websocket",
                 },

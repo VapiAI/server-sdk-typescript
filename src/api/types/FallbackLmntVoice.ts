@@ -8,8 +8,7 @@ import type * as Vapi from "../index.js";
 export interface FallbackLmntVoice {
     /** This is the flag to toggle voice caching for the assistant. */
     cachingEnabled?: boolean | undefined;
-    /** This is the provider-specific ID that will be used. */
-    voiceId: Vapi.FallbackLmntVoiceId;
+    voiceId?: unknown | undefined;
     /** This is the speed multiplier that will be used. */
     speed?: number | undefined;
     /** Two letter ISO 639-1 language code. Use "auto" for auto-detection. */

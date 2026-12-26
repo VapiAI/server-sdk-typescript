@@ -20,6 +20,8 @@ export type CreateAssistantDtoModel =
     | Vapi.CreateAssistantDtoModel.Openai
     | Vapi.CreateAssistantDtoModel.Openrouter
     | Vapi.CreateAssistantDtoModel.PerplexityAi
+    | Vapi.CreateAssistantDtoModel.Phonic
+    | Vapi.CreateAssistantDtoModel.RimeAi
     | Vapi.CreateAssistantDtoModel.TogetherAi
     | Vapi.CreateAssistantDtoModel.Xai
     | Vapi.CreateAssistantDtoModel.Vapi;
@@ -81,6 +83,14 @@ export namespace CreateAssistantDtoModel {
         provider: "perplexity-ai";
     }
 
+    export interface Phonic extends Vapi.PhonicModel {
+        provider: "phonic";
+    }
+
+    export interface RimeAi extends Vapi.RimeAiModel {
+        provider: "rime-ai";
+    }
+
     export interface TogetherAi extends Vapi.TogetherAiModel {
         provider: "together-ai";
     }
@@ -111,6 +121,8 @@ export namespace CreateAssistantDtoModel {
         | Vapi.CreateAssistantDtoModel.Openai
         | Vapi.CreateAssistantDtoModel.Openrouter
         | Vapi.CreateAssistantDtoModel.PerplexityAi
+        | Vapi.CreateAssistantDtoModel.Phonic
+        | Vapi.CreateAssistantDtoModel.RimeAi
         | Vapi.CreateAssistantDtoModel.TogetherAi
         | Vapi.CreateAssistantDtoModel.Xai
         | Vapi.CreateAssistantDtoModel.Vapi;

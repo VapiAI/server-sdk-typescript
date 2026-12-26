@@ -8,8 +8,8 @@ import type * as Vapi from "../index.js";
 export interface FallbackSesameVoice {
     /** This is the flag to toggle voice caching for the assistant. */
     cachingEnabled?: boolean | undefined;
-    /** This is the provider-specific ID that will be used. */
-    voiceId: string;
+    /** Use a built-in Sesame voice name or a custom voice UUID. */
+    voiceId: Vapi.FallbackSesameVoiceVoiceId;
     /** This is the model that will be used. */
     model: Vapi.FallbackSesameVoiceModel;
     /** This is the plan for chunking the model output before it is sent to the voice provider. */

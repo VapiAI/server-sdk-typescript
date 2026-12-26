@@ -20,6 +20,7 @@ export const CreateAssistantDraftDtoClientMessagesItem = {
     VoiceInput: "voice-input",
     WorkflowNodeStarted: "workflow.node.started",
     AssistantStarted: "assistant.started",
+    GuardrailEvent: "guardrail-event",
 } as const;
 export type CreateAssistantDraftDtoClientMessagesItem =
     (typeof CreateAssistantDraftDtoClientMessagesItem)[keyof typeof CreateAssistantDraftDtoClientMessagesItem];

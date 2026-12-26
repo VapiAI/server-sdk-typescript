@@ -27,4 +27,5 @@ export type ClientMessageMessage =
     | Vapi.ClientMessageSessionUpdated
     | Vapi.ClientMessageSessionDeleted
     | Vapi.ClientMessageCallDeleted
-    | Vapi.ClientMessageCallDeleteFailed;
+    | Vapi.ClientMessageCallDeleteFailed
+    | Vapi.ClientMessageGuardrailEvent;

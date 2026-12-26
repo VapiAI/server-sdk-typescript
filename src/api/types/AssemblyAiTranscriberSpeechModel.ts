@@ -2,8 +2,8 @@
 
 /**
  * This is the speech model used for the streaming session.
- * Keyterms prompting is supported on universal-streaming-english, universal-3-5-pro and universal-3-6-pro.
- * universal-3-6-pro is AssemblyAI's newest and most accurate voice-agent model.
+ * Keyterms prompting is supported on universal-streaming-english, the Universal Pro models, and both AssemblyAI STT 3.7 models.
+ * assemblyai-stt-3-7-realtime-agent is optimized for voice agents; assemblyai-stt-3-7-realtime is optimized for general real-time transcription.
  * @default 'universal-streaming-english'
  */
 export const AssemblyAiTranscriberSpeechModel = {
@@ -11,6 +11,8 @@ export const AssemblyAiTranscriberSpeechModel = {
     UniversalStreamingMultilingual: "universal-streaming-multilingual",
     Universal35Pro: "universal-3-5-pro",
     Universal36Pro: "universal-3-6-pro",
+    AssemblyaiStt37RealtimeAgent: "assemblyai-stt-3-7-realtime-agent",
+    AssemblyaiStt37Realtime: "assemblyai-stt-3-7-realtime",
 } as const;
 export type AssemblyAiTranscriberSpeechModel =
     (typeof AssemblyAiTranscriberSpeechModel)[keyof typeof AssemblyAiTranscriberSpeechModel];

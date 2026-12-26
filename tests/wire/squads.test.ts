@@ -60,7 +60,6 @@ describe("SquadsClient", () => {
                                         credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                         url: "url",
                                         backoffPlan: {
-                                            type: { key: "value" },
                                             maxRetries: 0,
                                             baseDelaySeconds: 1,
                                             excludedStatusCodes: [
@@ -78,6 +77,8 @@ describe("SquadsClient", () => {
                                                     target: { position: -1 },
                                                 },
                                             ],
+                                            message:
+                                                "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                         },
                                     },
                                 ],
@@ -88,7 +89,6 @@ describe("SquadsClient", () => {
                                         credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                         staticIpAddressesEnabled: false,
                                         backoffPlan: {
-                                            type: { key: "value" },
                                             maxRetries: 0,
                                             baseDelaySeconds: 1,
                                             excludedStatusCodes: [
@@ -103,9 +103,8 @@ describe("SquadsClient", () => {
                                 model: "claude-3-opus-20240229",
                             },
                             voice: {
-                                provider: "azure",
+                                provider: "assembly-ai",
                                 cachingEnabled: true,
-                                voiceId: "andrew",
                                 chunkPlan: {
                                     enabled: true,
                                     minCharacters: 30,
@@ -130,9 +129,8 @@ describe("SquadsClient", () => {
                                 fallbackPlan: {
                                     voices: [
                                         {
-                                            provider: "azure",
+                                            provider: "assembly-ai",
                                             cachingEnabled: true,
-                                            voiceId: "andrew",
                                             chunkPlan: {
                                                 enabled: true,
                                                 minCharacters: 30,
@@ -206,7 +204,6 @@ describe("SquadsClient", () => {
                                                 credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                                 url: "url",
                                                 backoffPlan: {
-                                                    type: { key: "value" },
                                                     maxRetries: 0,
                                                     baseDelaySeconds: 1,
                                                     excludedStatusCodes: [
@@ -224,6 +221,8 @@ describe("SquadsClient", () => {
                                                             target: { position: -1 },
                                                         },
                                                     ],
+                                                    message:
+                                                        "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                                 },
                                             },
                                         },
@@ -236,9 +235,8 @@ describe("SquadsClient", () => {
                                     message:
                                         "For quality purposes, this call may be recorded. Please stay on the line if you agree or end the call if you do not consent.",
                                     voice: {
-                                        provider: "azure",
+                                        provider: "assembly-ai",
                                         cachingEnabled: true,
-                                        voiceId: "andrew",
                                         chunkPlan: {
                                             enabled: true,
                                             minCharacters: 30,
@@ -263,9 +261,8 @@ describe("SquadsClient", () => {
                                         fallbackPlan: {
                                             voices: [
                                                 {
-                                                    provider: "azure",
+                                                    provider: "assembly-ai",
                                                     cachingEnabled: true,
-                                                    voiceId: "andrew",
                                                     chunkPlan: {
                                                         enabled: true,
                                                         minCharacters: 30,
@@ -295,6 +292,7 @@ describe("SquadsClient", () => {
                                 },
                             },
                             backgroundSpeechDenoisingPlan: {
+                                smartDenoisingPlan: { intensity: 100 },
                                 fourierDenoisingPlan: {
                                     mediaDetectionEnabled: true,
                                     staticThreshold: -35,
@@ -398,7 +396,6 @@ describe("SquadsClient", () => {
                                 credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                 staticIpAddressesEnabled: false,
                                 backoffPlan: {
-                                    type: { key: "value" },
                                     maxRetries: 0,
                                     baseDelaySeconds: 1,
                                     excludedStatusCodes: [
@@ -411,6 +408,186 @@ describe("SquadsClient", () => {
                             },
                         },
                         assistantOverrides: {
+                            model: {
+                                provider: "anthropic",
+                                tools: [
+                                    {
+                                        type: "apiRequest",
+                                        messages: [{ type: "request-start", blocking: false }],
+                                        method: "POST",
+                                        timeoutSeconds: 20,
+                                        credentialId: "550e8400-e29b-41d4-a716-446655440000",
+                                        url: "url",
+                                        backoffPlan: {
+                                            maxRetries: 0,
+                                            baseDelaySeconds: 1,
+                                            excludedStatusCodes: [
+                                                { key: "value" },
+                                                { key: "value" },
+                                                { key: "value" },
+                                                { key: "value" },
+                                            ],
+                                        },
+                                        rejectionPlan: {
+                                            conditions: [
+                                                {
+                                                    type: "regex",
+                                                    regex: "\\\\b(cancel|stop|wait)\\\\b - Matches whole words",
+                                                    target: { position: -1 },
+                                                },
+                                            ],
+                                            message:
+                                                "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
+                                        },
+                                    },
+                                ],
+                                knowledgeBase: {
+                                    provider: "custom-knowledge-base",
+                                    server: {
+                                        timeoutSeconds: 20,
+                                        credentialId: "550e8400-e29b-41d4-a716-446655440000",
+                                        staticIpAddressesEnabled: false,
+                                        backoffPlan: {
+                                            maxRetries: 0,
+                                            baseDelaySeconds: 1,
+                                            excludedStatusCodes: [
+                                                { key: "value" },
+                                                { key: "value" },
+                                                { key: "value" },
+                                                { key: "value" },
+                                            ],
+                                        },
+                                    },
+                                },
+                                model: "claude-3-opus-20240229",
+                            },
+                            firstMessage: "Hello! How can I help you today?",
+                            clientMessages: [
+                                "conversation-update",
+                                "function-call",
+                                "hang",
+                                "model-output",
+                                "speech-update",
+                                "status-update",
+                                "transfer-update",
+                                "transcript",
+                                "tool-calls",
+                                "user-interrupted",
+                                "voice-input",
+                                "workflow.node.started",
+                                "assistant.started",
+                            ],
+                            serverMessages: [
+                                "conversation-update",
+                                "end-of-call-report",
+                                "function-call",
+                                "hang",
+                                "speech-update",
+                                "status-update",
+                                "tool-calls",
+                                "transfer-destination-request",
+                                "handoff-destination-request",
+                                "user-interrupted",
+                                "assistant.started",
+                            ],
+                            maxDurationSeconds: 600,
+                            backgroundSound: "https://example.com/my-sound.mp3",
+                            modelOutputInMessagesEnabled: false,
+                            transportConfigurations: [{ provider: "twilio", timeout: 60, record: false }],
+                            credentials: [{ provider: "11labs", apiKey: "apiKey" }],
+                            hooks: [
+                                {
+                                    on: "call.ending",
+                                    do: [
+                                        {
+                                            type: "tool",
+                                            tool: {
+                                                type: "apiRequest",
+                                                messages: [{ type: "request-start", blocking: false }],
+                                                method: "POST",
+                                                timeoutSeconds: 20,
+                                                credentialId: "550e8400-e29b-41d4-a716-446655440000",
+                                                url: "url",
+                                                backoffPlan: {
+                                                    maxRetries: 0,
+                                                    baseDelaySeconds: 1,
+                                                    excludedStatusCodes: [
+                                                        { key: "value" },
+                                                        { key: "value" },
+                                                        { key: "value" },
+                                                        { key: "value" },
+                                                    ],
+                                                },
+                                                rejectionPlan: {
+                                                    conditions: [
+                                                        {
+                                                            type: "regex",
+                                                            regex: "\\\\b(cancel|stop|wait)\\\\b - Matches whole words",
+                                                            target: { position: -1 },
+                                                        },
+                                                    ],
+                                                    message:
+                                                        "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
+                                                },
+                                            },
+                                        },
+                                    ],
+                                },
+                            ],
+                            voice: {
+                                provider: "assembly-ai",
+                                cachingEnabled: true,
+                                chunkPlan: {
+                                    enabled: true,
+                                    minCharacters: 30,
+                                    punctuationBoundaries: [
+                                        "。",
+                                        "，",
+                                        ".",
+                                        "!",
+                                        "?",
+                                        ";",
+                                        "،",
+                                        "۔",
+                                        "।",
+                                        "॥",
+                                        "|",
+                                        "||",
+                                        ",",
+                                        ":",
+                                    ],
+                                    formatPlan: { enabled: true, numberToDigitsCutoff: 2025 },
+                                },
+                                fallbackPlan: {
+                                    voices: [
+                                        {
+                                            provider: "assembly-ai",
+                                            cachingEnabled: true,
+                                            chunkPlan: {
+                                                enabled: true,
+                                                minCharacters: 30,
+                                                punctuationBoundaries: [
+                                                    "。",
+                                                    "，",
+                                                    ".",
+                                                    "!",
+                                                    "?",
+                                                    ";",
+                                                    "،",
+                                                    "۔",
+                                                    "।",
+                                                    "॥",
+                                                    "|",
+                                                    "||",
+                                                    ",",
+                                                    ":",
+                                                ],
+                                                formatPlan: { enabled: true, numberToDigitsCutoff: 2025 },
+                                            },
+                                        },
+                                    ],
+                                },
+                            },
                             transcriber: {
                                 provider: "assembly-ai",
                                 confidenceThreshold: 0.4,
@@ -433,187 +610,6 @@ describe("SquadsClient", () => {
                                     ],
                                 },
                             },
-                            model: {
-                                provider: "anthropic",
-                                tools: [
-                                    {
-                                        type: "apiRequest",
-                                        messages: [{ type: "request-start", blocking: false }],
-                                        method: "POST",
-                                        timeoutSeconds: 20,
-                                        credentialId: "550e8400-e29b-41d4-a716-446655440000",
-                                        url: "url",
-                                        backoffPlan: {
-                                            type: { key: "value" },
-                                            maxRetries: 0,
-                                            baseDelaySeconds: 1,
-                                            excludedStatusCodes: [
-                                                { key: "value" },
-                                                { key: "value" },
-                                                { key: "value" },
-                                                { key: "value" },
-                                            ],
-                                        },
-                                        rejectionPlan: {
-                                            conditions: [
-                                                {
-                                                    type: "regex",
-                                                    regex: "\\\\b(cancel|stop|wait)\\\\b - Matches whole words",
-                                                    target: { position: -1 },
-                                                },
-                                            ],
-                                        },
-                                    },
-                                ],
-                                knowledgeBase: {
-                                    provider: "custom-knowledge-base",
-                                    server: {
-                                        timeoutSeconds: 20,
-                                        credentialId: "550e8400-e29b-41d4-a716-446655440000",
-                                        staticIpAddressesEnabled: false,
-                                        backoffPlan: {
-                                            type: { key: "value" },
-                                            maxRetries: 0,
-                                            baseDelaySeconds: 1,
-                                            excludedStatusCodes: [
-                                                { key: "value" },
-                                                { key: "value" },
-                                                { key: "value" },
-                                                { key: "value" },
-                                            ],
-                                        },
-                                    },
-                                },
-                                model: "claude-3-opus-20240229",
-                            },
-                            voice: {
-                                provider: "azure",
-                                cachingEnabled: true,
-                                voiceId: "andrew",
-                                chunkPlan: {
-                                    enabled: true,
-                                    minCharacters: 30,
-                                    punctuationBoundaries: [
-                                        "。",
-                                        "，",
-                                        ".",
-                                        "!",
-                                        "?",
-                                        ";",
-                                        "،",
-                                        "۔",
-                                        "।",
-                                        "॥",
-                                        "|",
-                                        "||",
-                                        ",",
-                                        ":",
-                                    ],
-                                    formatPlan: { enabled: true, numberToDigitsCutoff: 2025 },
-                                },
-                                fallbackPlan: {
-                                    voices: [
-                                        {
-                                            provider: "azure",
-                                            cachingEnabled: true,
-                                            voiceId: "andrew",
-                                            chunkPlan: {
-                                                enabled: true,
-                                                minCharacters: 30,
-                                                punctuationBoundaries: [
-                                                    "。",
-                                                    "，",
-                                                    ".",
-                                                    "!",
-                                                    "?",
-                                                    ";",
-                                                    "،",
-                                                    "۔",
-                                                    "।",
-                                                    "॥",
-                                                    "|",
-                                                    "||",
-                                                    ",",
-                                                    ":",
-                                                ],
-                                                formatPlan: { enabled: true, numberToDigitsCutoff: 2025 },
-                                            },
-                                        },
-                                    ],
-                                },
-                            },
-                            firstMessage: "Hello! How can I help you today?",
-                            clientMessages: [
-                                "conversation-update",
-                                "function-call",
-                                "hang",
-                                "model-output",
-                                "speech-update",
-                                "status-update",
-                                "transfer-update",
-                                "transcript",
-                                "tool-calls",
-                                "user-interrupted",
-                                "voice-input",
-                                "workflow.node.started",
-                                "assistant.started",
-                            ],
-                            serverMessages: [
-                                "conversation-update",
-                                "end-of-call-report",
-                                "function-call",
-                                "hang",
-                                "speech-update",
-                                "status-update",
-                                "tool-calls",
-                                "transfer-destination-request",
-                                "handoff-destination-request",
-                                "user-interrupted",
-                                "assistant.started",
-                            ],
-                            maxDurationSeconds: 600,
-                            backgroundSound: "https://example.com/my-sound.mp3",
-                            modelOutputInMessagesEnabled: false,
-                            transportConfigurations: [{ provider: "twilio", timeout: 60, record: false }],
-                            credentials: [{ provider: "11labs", apiKey: "apiKey" }],
-                            hooks: [
-                                {
-                                    on: "call.ending",
-                                    do: [
-                                        {
-                                            type: "tool",
-                                            tool: {
-                                                type: "apiRequest",
-                                                messages: [{ type: "request-start", blocking: false }],
-                                                method: "POST",
-                                                timeoutSeconds: 20,
-                                                credentialId: "550e8400-e29b-41d4-a716-446655440000",
-                                                url: "url",
-                                                backoffPlan: {
-                                                    type: { key: "value" },
-                                                    maxRetries: 0,
-                                                    baseDelaySeconds: 1,
-                                                    excludedStatusCodes: [
-                                                        { key: "value" },
-                                                        { key: "value" },
-                                                        { key: "value" },
-                                                        { key: "value" },
-                                                    ],
-                                                },
-                                                rejectionPlan: {
-                                                    conditions: [
-                                                        {
-                                                            type: "regex",
-                                                            regex: "\\\\b(cancel|stop|wait)\\\\b - Matches whole words",
-                                                            target: { position: -1 },
-                                                        },
-                                                    ],
-                                                },
-                                            },
-                                        },
-                                    ],
-                                },
-                            ],
                             "tools:append": [
                                 {
                                     type: "apiRequest",
@@ -623,7 +619,6 @@ describe("SquadsClient", () => {
                                     credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                     url: "url",
                                     backoffPlan: {
-                                        type: { key: "value" },
                                         maxRetries: 0,
                                         baseDelaySeconds: 1,
                                         excludedStatusCodes: [
@@ -641,6 +636,8 @@ describe("SquadsClient", () => {
                                                 target: { position: -1 },
                                             },
                                         ],
+                                        message:
+                                            "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                     },
                                 },
                             ],
@@ -650,9 +647,8 @@ describe("SquadsClient", () => {
                                     message:
                                         "For quality purposes, this call may be recorded. Please stay on the line if you agree or end the call if you do not consent.",
                                     voice: {
-                                        provider: "azure",
+                                        provider: "assembly-ai",
                                         cachingEnabled: true,
-                                        voiceId: "andrew",
                                         chunkPlan: {
                                             enabled: true,
                                             minCharacters: 30,
@@ -677,9 +673,8 @@ describe("SquadsClient", () => {
                                         fallbackPlan: {
                                             voices: [
                                                 {
-                                                    provider: "azure",
+                                                    provider: "assembly-ai",
                                                     cachingEnabled: true,
-                                                    voiceId: "andrew",
                                                     chunkPlan: {
                                                         enabled: true,
                                                         minCharacters: 30,
@@ -709,6 +704,7 @@ describe("SquadsClient", () => {
                                 },
                             },
                             backgroundSpeechDenoisingPlan: {
+                                smartDenoisingPlan: { intensity: 100 },
                                 fourierDenoisingPlan: {
                                     mediaDetectionEnabled: true,
                                     staticThreshold: -35,
@@ -812,7 +808,6 @@ describe("SquadsClient", () => {
                                 credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                 staticIpAddressesEnabled: false,
                                 backoffPlan: {
-                                    type: { key: "value" },
                                     maxRetries: 0,
                                     baseDelaySeconds: 1,
                                     excludedStatusCodes: [
@@ -827,28 +822,6 @@ describe("SquadsClient", () => {
                     },
                 ],
                 membersOverrides: {
-                    transcriber: {
-                        provider: "assembly-ai",
-                        confidenceThreshold: 0.4,
-                        formatTurns: true,
-                        endOfTurnConfidenceThreshold: 0.7,
-                        minEndOfTurnSilenceWhenConfident: 160,
-                        maxTurnSilence: 400,
-                        vadAssistedEndpointingEnabled: true,
-                        fallbackPlan: {
-                            transcribers: [
-                                {
-                                    provider: "assembly-ai",
-                                    confidenceThreshold: 0.4,
-                                    formatTurns: true,
-                                    endOfTurnConfidenceThreshold: 0.7,
-                                    minEndOfTurnSilenceWhenConfident: 160,
-                                    maxTurnSilence: 400,
-                                    vadAssistedEndpointingEnabled: true,
-                                },
-                            ],
-                        },
-                    },
                     model: {
                         provider: "anthropic",
                         tools: [
@@ -860,7 +833,6 @@ describe("SquadsClient", () => {
                                 credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                 url: "url",
                                 backoffPlan: {
-                                    type: { key: "value" },
                                     maxRetries: 0,
                                     baseDelaySeconds: 1,
                                     excludedStatusCodes: [
@@ -878,6 +850,8 @@ describe("SquadsClient", () => {
                                             target: { position: -1 },
                                         },
                                     ],
+                                    message:
+                                        "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                 },
                             },
                         ],
@@ -888,7 +862,6 @@ describe("SquadsClient", () => {
                                 credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                 staticIpAddressesEnabled: false,
                                 backoffPlan: {
-                                    type: { key: "value" },
                                     maxRetries: 0,
                                     baseDelaySeconds: 1,
                                     excludedStatusCodes: [
@@ -901,62 +874,6 @@ describe("SquadsClient", () => {
                             },
                         },
                         model: "claude-3-opus-20240229",
-                    },
-                    voice: {
-                        provider: "azure",
-                        cachingEnabled: true,
-                        voiceId: "andrew",
-                        chunkPlan: {
-                            enabled: true,
-                            minCharacters: 30,
-                            punctuationBoundaries: [
-                                "。",
-                                "，",
-                                ".",
-                                "!",
-                                "?",
-                                ";",
-                                "،",
-                                "۔",
-                                "।",
-                                "॥",
-                                "|",
-                                "||",
-                                ",",
-                                ":",
-                            ],
-                            formatPlan: { enabled: true, numberToDigitsCutoff: 2025 },
-                        },
-                        fallbackPlan: {
-                            voices: [
-                                {
-                                    provider: "azure",
-                                    cachingEnabled: true,
-                                    voiceId: "andrew",
-                                    chunkPlan: {
-                                        enabled: true,
-                                        minCharacters: 30,
-                                        punctuationBoundaries: [
-                                            "。",
-                                            "，",
-                                            ".",
-                                            "!",
-                                            "?",
-                                            ";",
-                                            "،",
-                                            "۔",
-                                            "।",
-                                            "॥",
-                                            "|",
-                                            "||",
-                                            ",",
-                                            ":",
-                                        ],
-                                        formatPlan: { enabled: true, numberToDigitsCutoff: 2025 },
-                                    },
-                                },
-                            ],
-                        },
                     },
                     firstMessage: "Hello! How can I help you today?",
                     firstMessageInterruptionsEnabled: true,
@@ -1010,7 +927,6 @@ describe("SquadsClient", () => {
                                         credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                         url: "url",
                                         backoffPlan: {
-                                            type: { key: "value" },
                                             maxRetries: 0,
                                             baseDelaySeconds: 1,
                                             excludedStatusCodes: [
@@ -1028,12 +944,90 @@ describe("SquadsClient", () => {
                                                     target: { position: -1 },
                                                 },
                                             ],
+                                            message:
+                                                "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                         },
                                     },
                                 },
                             ],
                         },
                     ],
+                    voice: {
+                        provider: "assembly-ai",
+                        cachingEnabled: true,
+                        chunkPlan: {
+                            enabled: true,
+                            minCharacters: 30,
+                            punctuationBoundaries: [
+                                "。",
+                                "，",
+                                ".",
+                                "!",
+                                "?",
+                                ";",
+                                "،",
+                                "۔",
+                                "।",
+                                "॥",
+                                "|",
+                                "||",
+                                ",",
+                                ":",
+                            ],
+                            formatPlan: { enabled: true, numberToDigitsCutoff: 2025 },
+                        },
+                        fallbackPlan: {
+                            voices: [
+                                {
+                                    provider: "assembly-ai",
+                                    cachingEnabled: true,
+                                    chunkPlan: {
+                                        enabled: true,
+                                        minCharacters: 30,
+                                        punctuationBoundaries: [
+                                            "。",
+                                            "，",
+                                            ".",
+                                            "!",
+                                            "?",
+                                            ";",
+                                            "،",
+                                            "۔",
+                                            "।",
+                                            "॥",
+                                            "|",
+                                            "||",
+                                            ",",
+                                            ":",
+                                        ],
+                                        formatPlan: { enabled: true, numberToDigitsCutoff: 2025 },
+                                    },
+                                },
+                            ],
+                        },
+                    },
+                    transcriber: {
+                        provider: "assembly-ai",
+                        confidenceThreshold: 0.4,
+                        formatTurns: true,
+                        endOfTurnConfidenceThreshold: 0.7,
+                        minEndOfTurnSilenceWhenConfident: 160,
+                        maxTurnSilence: 400,
+                        vadAssistedEndpointingEnabled: true,
+                        fallbackPlan: {
+                            transcribers: [
+                                {
+                                    provider: "assembly-ai",
+                                    confidenceThreshold: 0.4,
+                                    formatTurns: true,
+                                    endOfTurnConfidenceThreshold: 0.7,
+                                    minEndOfTurnSilenceWhenConfident: 160,
+                                    maxTurnSilence: 400,
+                                    vadAssistedEndpointingEnabled: true,
+                                },
+                            ],
+                        },
+                    },
                     "tools:append": [
                         {
                             type: "apiRequest",
@@ -1043,7 +1037,6 @@ describe("SquadsClient", () => {
                             credentialId: "550e8400-e29b-41d4-a716-446655440000",
                             url: "url",
                             backoffPlan: {
-                                type: { key: "value" },
                                 maxRetries: 0,
                                 baseDelaySeconds: 1,
                                 excludedStatusCodes: [
@@ -1061,6 +1054,8 @@ describe("SquadsClient", () => {
                                         target: { position: -1 },
                                     },
                                 ],
+                                message:
+                                    "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                             },
                         },
                     ],
@@ -1075,9 +1070,8 @@ describe("SquadsClient", () => {
                             message:
                                 "For quality purposes, this call may be recorded. Please stay on the line if you agree or end the call if you do not consent.",
                             voice: {
-                                provider: "azure",
+                                provider: "assembly-ai",
                                 cachingEnabled: true,
-                                voiceId: "andrew",
                                 chunkPlan: {
                                     enabled: true,
                                     minCharacters: 30,
@@ -1102,9 +1096,8 @@ describe("SquadsClient", () => {
                                 fallbackPlan: {
                                     voices: [
                                         {
-                                            provider: "azure",
+                                            provider: "assembly-ai",
                                             cachingEnabled: true,
-                                            voiceId: "andrew",
                                             chunkPlan: {
                                                 enabled: true,
                                                 minCharacters: 30,
@@ -1135,6 +1128,7 @@ describe("SquadsClient", () => {
                     },
                     metadata: { key: "value" },
                     backgroundSpeechDenoisingPlan: {
+                        smartDenoisingPlan: { intensity: 100 },
                         fourierDenoisingPlan: {
                             mediaDetectionEnabled: true,
                             staticThreshold: -35,
@@ -1239,7 +1233,6 @@ describe("SquadsClient", () => {
                         credentialId: "550e8400-e29b-41d4-a716-446655440000",
                         staticIpAddressesEnabled: false,
                         backoffPlan: {
-                            type: { key: "value" },
                             maxRetries: 0,
                             baseDelaySeconds: 1,
                             excludedStatusCodes: [
@@ -1323,9 +1316,6 @@ describe("SquadsClient", () => {
                                         credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                         url: "url",
                                         backoffPlan: {
-                                            type: {
-                                                key: "value",
-                                            },
                                             maxRetries: 0,
                                             baseDelaySeconds: 1,
                                             excludedStatusCodes: [
@@ -1353,6 +1343,8 @@ describe("SquadsClient", () => {
                                                     },
                                                 },
                                             ],
+                                            message:
+                                                "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                         },
                                     },
                                 ],
@@ -1363,9 +1355,6 @@ describe("SquadsClient", () => {
                                         credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                         staticIpAddressesEnabled: false,
                                         backoffPlan: {
-                                            type: {
-                                                key: "value",
-                                            },
                                             maxRetries: 0,
                                             baseDelaySeconds: 1,
                                             excludedStatusCodes: [
@@ -1388,9 +1377,8 @@ describe("SquadsClient", () => {
                                 model: "claude-3-opus-20240229",
                             },
                             voice: {
-                                provider: "azure",
+                                provider: "assembly-ai",
                                 cachingEnabled: true,
-                                voiceId: "andrew",
                                 chunkPlan: {
                                     enabled: true,
                                     minCharacters: 30,
@@ -1418,9 +1406,8 @@ describe("SquadsClient", () => {
                                 fallbackPlan: {
                                     voices: [
                                         {
-                                            provider: "azure",
+                                            provider: "assembly-ai",
                                             cachingEnabled: true,
-                                            voiceId: "andrew",
                                             chunkPlan: {
                                                 enabled: true,
                                                 minCharacters: 30,
@@ -1513,9 +1500,6 @@ describe("SquadsClient", () => {
                                                 credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                                 url: "url",
                                                 backoffPlan: {
-                                                    type: {
-                                                        key: "value",
-                                                    },
                                                     maxRetries: 0,
                                                     baseDelaySeconds: 1,
                                                     excludedStatusCodes: [
@@ -1543,6 +1527,8 @@ describe("SquadsClient", () => {
                                                             },
                                                         },
                                                     ],
+                                                    message:
+                                                        "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                                 },
                                             },
                                         },
@@ -1555,9 +1541,8 @@ describe("SquadsClient", () => {
                                     message:
                                         "For quality purposes, this call may be recorded. Please stay on the line if you agree or end the call if you do not consent.",
                                     voice: {
-                                        provider: "azure",
+                                        provider: "assembly-ai",
                                         cachingEnabled: true,
-                                        voiceId: "andrew",
                                         chunkPlan: {
                                             enabled: true,
                                             minCharacters: 30,
@@ -1585,9 +1570,8 @@ describe("SquadsClient", () => {
                                         fallbackPlan: {
                                             voices: [
                                                 {
-                                                    provider: "azure",
+                                                    provider: "assembly-ai",
                                                     cachingEnabled: true,
-                                                    voiceId: "andrew",
                                                     chunkPlan: {
                                                         enabled: true,
                                                         minCharacters: 30,
@@ -1620,6 +1604,9 @@ describe("SquadsClient", () => {
                                 },
                             },
                             backgroundSpeechDenoisingPlan: {
+                                smartDenoisingPlan: {
+                                    intensity: 100,
+                                },
                                 fourierDenoisingPlan: {
                                     mediaDetectionEnabled: true,
                                     staticThreshold: -35,
@@ -1737,9 +1724,6 @@ describe("SquadsClient", () => {
                                 credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                 staticIpAddressesEnabled: false,
                                 backoffPlan: {
-                                    type: {
-                                        key: "value",
-                                    },
                                     maxRetries: 0,
                                     baseDelaySeconds: 1,
                                     excludedStatusCodes: [
@@ -1760,28 +1744,6 @@ describe("SquadsClient", () => {
                             },
                         },
                         assistantOverrides: {
-                            transcriber: {
-                                provider: "assembly-ai",
-                                confidenceThreshold: 0.4,
-                                formatTurns: true,
-                                endOfTurnConfidenceThreshold: 0.7,
-                                minEndOfTurnSilenceWhenConfident: 160,
-                                maxTurnSilence: 400,
-                                vadAssistedEndpointingEnabled: true,
-                                fallbackPlan: {
-                                    transcribers: [
-                                        {
-                                            provider: "assembly-ai",
-                                            confidenceThreshold: 0.4,
-                                            formatTurns: true,
-                                            endOfTurnConfidenceThreshold: 0.7,
-                                            minEndOfTurnSilenceWhenConfident: 160,
-                                            maxTurnSilence: 400,
-                                            vadAssistedEndpointingEnabled: true,
-                                        },
-                                    ],
-                                },
-                            },
                             model: {
                                 provider: "anthropic",
                                 tools: [
@@ -1798,9 +1760,6 @@ describe("SquadsClient", () => {
                                         credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                         url: "url",
                                         backoffPlan: {
-                                            type: {
-                                                key: "value",
-                                            },
                                             maxRetries: 0,
                                             baseDelaySeconds: 1,
                                             excludedStatusCodes: [
@@ -1828,6 +1787,8 @@ describe("SquadsClient", () => {
                                                     },
                                                 },
                                             ],
+                                            message:
+                                                "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                         },
                                     },
                                 ],
@@ -1838,9 +1799,6 @@ describe("SquadsClient", () => {
                                         credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                         staticIpAddressesEnabled: false,
                                         backoffPlan: {
-                                            type: {
-                                                key: "value",
-                                            },
                                             maxRetries: 0,
                                             baseDelaySeconds: 1,
                                             excludedStatusCodes: [
@@ -1861,68 +1819,6 @@ describe("SquadsClient", () => {
                                     },
                                 },
                                 model: "claude-3-opus-20240229",
-                            },
-                            voice: {
-                                provider: "azure",
-                                cachingEnabled: true,
-                                voiceId: "andrew",
-                                chunkPlan: {
-                                    enabled: true,
-                                    minCharacters: 30,
-                                    punctuationBoundaries: [
-                                        "\u3002",
-                                        "\uFF0C",
-                                        ".",
-                                        "!",
-                                        "?",
-                                        ";",
-                                        "\u060C",
-                                        "\u06D4",
-                                        "\u0964",
-                                        "\u0965",
-                                        "|",
-                                        "||",
-                                        ",",
-                                        ":",
-                                    ],
-                                    formatPlan: {
-                                        enabled: true,
-                                        numberToDigitsCutoff: 2025,
-                                    },
-                                },
-                                fallbackPlan: {
-                                    voices: [
-                                        {
-                                            provider: "azure",
-                                            cachingEnabled: true,
-                                            voiceId: "andrew",
-                                            chunkPlan: {
-                                                enabled: true,
-                                                minCharacters: 30,
-                                                punctuationBoundaries: [
-                                                    "\u3002",
-                                                    "\uFF0C",
-                                                    ".",
-                                                    "!",
-                                                    "?",
-                                                    ";",
-                                                    "\u060C",
-                                                    "\u06D4",
-                                                    "\u0964",
-                                                    "\u0965",
-                                                    "|",
-                                                    "||",
-                                                    ",",
-                                                    ":",
-                                                ],
-                                                formatPlan: {
-                                                    enabled: true,
-                                                    numberToDigitsCutoff: 2025,
-                                                },
-                                            },
-                                        },
-                                    ],
-                                },
                             },
                             firstMessage: "Hello! How can I help you today?",
                             clientMessages: [
@@ -1988,9 +1884,6 @@ describe("SquadsClient", () => {
                                                 credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                                 url: "url",
                                                 backoffPlan: {
-                                                    type: {
-                                                        key: "value",
-                                                    },
                                                     maxRetries: 0,
                                                     baseDelaySeconds: 1,
                                                     excludedStatusCodes: [
@@ -2018,12 +1911,96 @@ describe("SquadsClient", () => {
                                                             },
                                                         },
                                                     ],
+                                                    message:
+                                                        "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                                 },
                                             },
                                         },
                                     ],
                                 },
                             ],
+                            voice: {
+                                provider: "assembly-ai",
+                                cachingEnabled: true,
+                                chunkPlan: {
+                                    enabled: true,
+                                    minCharacters: 30,
+                                    punctuationBoundaries: [
+                                        "\u3002",
+                                        "\uFF0C",
+                                        ".",
+                                        "!",
+                                        "?",
+                                        ";",
+                                        "\u060C",
+                                        "\u06D4",
+                                        "\u0964",
+                                        "\u0965",
+                                        "|",
+                                        "||",
+                                        ",",
+                                        ":",
+                                    ],
+                                    formatPlan: {
+                                        enabled: true,
+                                        numberToDigitsCutoff: 2025,
+                                    },
+                                },
+                                fallbackPlan: {
+                                    voices: [
+                                        {
+                                            provider: "assembly-ai",
+                                            cachingEnabled: true,
+                                            chunkPlan: {
+                                                enabled: true,
+                                                minCharacters: 30,
+                                                punctuationBoundaries: [
+                                                    "\u3002",
+                                                    "\uFF0C",
+                                                    ".",
+                                                    "!",
+                                                    "?",
+                                                    ";",
+                                                    "\u060C",
+                                                    "\u06D4",
+                                                    "\u0964",
+                                                    "\u0965",
+                                                    "|",
+                                                    "||",
+                                                    ",",
+                                                    ":",
+                                                ],
+                                                formatPlan: {
+                                                    enabled: true,
+                                                    numberToDigitsCutoff: 2025,
+                                                },
+                                            },
+                                        },
+                                    ],
+                                },
+                            },
+                            transcriber: {
+                                provider: "assembly-ai",
+                                confidenceThreshold: 0.4,
+                                formatTurns: true,
+                                endOfTurnConfidenceThreshold: 0.7,
+                                minEndOfTurnSilenceWhenConfident: 160,
+                                maxTurnSilence: 400,
+                                vadAssistedEndpointingEnabled: true,
+                                fallbackPlan: {
+                                    transcribers: [
+                                        {
+                                            provider: "assembly-ai",
+                                            confidenceThreshold: 0.4,
+                                            formatTurns: true,
+                                            endOfTurnConfidenceThreshold: 0.7,
+                                            minEndOfTurnSilenceWhenConfident: 160,
+                                            maxTurnSilence: 400,
+                                            vadAssistedEndpointingEnabled: true,
+                                        },
+                                    ],
+                                },
+                            },
                             "tools:append": [
                                 {
                                     type: "apiRequest",
@@ -2038,9 +2015,6 @@ describe("SquadsClient", () => {
                                     credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                     url: "url",
                                     backoffPlan: {
-                                        type: {
-                                            key: "value",
-                                        },
                                         maxRetries: 0,
                                         baseDelaySeconds: 1,
                                         excludedStatusCodes: [
@@ -2068,6 +2042,8 @@ describe("SquadsClient", () => {
                                                 },
                                             },
                                         ],
+                                        message:
+                                            "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                     },
                                 },
                             ],
@@ -2077,9 +2053,8 @@ describe("SquadsClient", () => {
                                     message:
                                         "For quality purposes, this call may be recorded. Please stay on the line if you agree or end the call if you do not consent.",
                                     voice: {
-                                        provider: "azure",
+                                        provider: "assembly-ai",
                                         cachingEnabled: true,
-                                        voiceId: "andrew",
                                         chunkPlan: {
                                             enabled: true,
                                             minCharacters: 30,
@@ -2107,9 +2082,8 @@ describe("SquadsClient", () => {
                                         fallbackPlan: {
                                             voices: [
                                                 {
-                                                    provider: "azure",
+                                                    provider: "assembly-ai",
                                                     cachingEnabled: true,
-                                                    voiceId: "andrew",
                                                     chunkPlan: {
                                                         enabled: true,
                                                         minCharacters: 30,
@@ -2142,6 +2116,9 @@ describe("SquadsClient", () => {
                                 },
                             },
                             backgroundSpeechDenoisingPlan: {
+                                smartDenoisingPlan: {
+                                    intensity: 100,
+                                },
                                 fourierDenoisingPlan: {
                                     mediaDetectionEnabled: true,
                                     staticThreshold: -35,
@@ -2259,9 +2236,6 @@ describe("SquadsClient", () => {
                                 credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                 staticIpAddressesEnabled: false,
                                 backoffPlan: {
-                                    type: {
-                                        key: "value",
-                                    },
                                     maxRetries: 0,
                                     baseDelaySeconds: 1,
                                     excludedStatusCodes: [
@@ -2284,28 +2258,6 @@ describe("SquadsClient", () => {
                     },
                 ],
                 membersOverrides: {
-                    transcriber: {
-                        provider: "assembly-ai",
-                        confidenceThreshold: 0.4,
-                        formatTurns: true,
-                        endOfTurnConfidenceThreshold: 0.7,
-                        minEndOfTurnSilenceWhenConfident: 160,
-                        maxTurnSilence: 400,
-                        vadAssistedEndpointingEnabled: true,
-                        fallbackPlan: {
-                            transcribers: [
-                                {
-                                    provider: "assembly-ai",
-                                    confidenceThreshold: 0.4,
-                                    formatTurns: true,
-                                    endOfTurnConfidenceThreshold: 0.7,
-                                    minEndOfTurnSilenceWhenConfident: 160,
-                                    maxTurnSilence: 400,
-                                    vadAssistedEndpointingEnabled: true,
-                                },
-                            ],
-                        },
-                    },
                     model: {
                         provider: "anthropic",
                         tools: [
@@ -2322,9 +2274,6 @@ describe("SquadsClient", () => {
                                 credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                 url: "url",
                                 backoffPlan: {
-                                    type: {
-                                        key: "value",
-                                    },
                                     maxRetries: 0,
                                     baseDelaySeconds: 1,
                                     excludedStatusCodes: [
@@ -2352,6 +2301,8 @@ describe("SquadsClient", () => {
                                             },
                                         },
                                     ],
+                                    message:
+                                        "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                 },
                             },
                         ],
@@ -2362,9 +2313,6 @@ describe("SquadsClient", () => {
                                 credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                 staticIpAddressesEnabled: false,
                                 backoffPlan: {
-                                    type: {
-                                        key: "value",
-                                    },
                                     maxRetries: 0,
                                     baseDelaySeconds: 1,
                                     excludedStatusCodes: [
@@ -2385,68 +2333,6 @@ describe("SquadsClient", () => {
                             },
                         },
                         model: "claude-3-opus-20240229",
-                    },
-                    voice: {
-                        provider: "azure",
-                        cachingEnabled: true,
-                        voiceId: "andrew",
-                        chunkPlan: {
-                            enabled: true,
-                            minCharacters: 30,
-                            punctuationBoundaries: [
-                                "\u3002",
-                                "\uFF0C",
-                                ".",
-                                "!",
-                                "?",
-                                ";",
-                                "\u060C",
-                                "\u06D4",
-                                "\u0964",
-                                "\u0965",
-                                "|",
-                                "||",
-                                ",",
-                                ":",
-                            ],
-                            formatPlan: {
-                                enabled: true,
-                                numberToDigitsCutoff: 2025,
-                            },
-                        },
-                        fallbackPlan: {
-                            voices: [
-                                {
-                                    provider: "azure",
-                                    cachingEnabled: true,
-                                    voiceId: "andrew",
-                                    chunkPlan: {
-                                        enabled: true,
-                                        minCharacters: 30,
-                                        punctuationBoundaries: [
-                                            "\u3002",
-                                            "\uFF0C",
-                                            ".",
-                                            "!",
-                                            "?",
-                                            ";",
-                                            "\u060C",
-                                            "\u06D4",
-                                            "\u0964",
-                                            "\u0965",
-                                            "|",
-                                            "||",
-                                            ",",
-                                            ":",
-                                        ],
-                                        formatPlan: {
-                                            enabled: true,
-                                            numberToDigitsCutoff: 2025,
-                                        },
-                                    },
-                                },
-                            ],
-                        },
                     },
                     firstMessage: "Hello! How can I help you today?",
                     firstMessageInterruptionsEnabled: true,
@@ -2519,9 +2405,6 @@ describe("SquadsClient", () => {
                                         credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                         url: "url",
                                         backoffPlan: {
-                                            type: {
-                                                key: "value",
-                                            },
                                             maxRetries: 0,
                                             baseDelaySeconds: 1,
                                             excludedStatusCodes: [
@@ -2549,12 +2432,96 @@ describe("SquadsClient", () => {
                                                     },
                                                 },
                                             ],
+                                            message:
+                                                "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                         },
                                     },
                                 },
                             ],
                         },
                     ],
+                    voice: {
+                        provider: "assembly-ai",
+                        cachingEnabled: true,
+                        chunkPlan: {
+                            enabled: true,
+                            minCharacters: 30,
+                            punctuationBoundaries: [
+                                "\u3002",
+                                "\uFF0C",
+                                ".",
+                                "!",
+                                "?",
+                                ";",
+                                "\u060C",
+                                "\u06D4",
+                                "\u0964",
+                                "\u0965",
+                                "|",
+                                "||",
+                                ",",
+                                ":",
+                            ],
+                            formatPlan: {
+                                enabled: true,
+                                numberToDigitsCutoff: 2025,
+                            },
+                        },
+                        fallbackPlan: {
+                            voices: [
+                                {
+                                    provider: "assembly-ai",
+                                    cachingEnabled: true,
+                                    chunkPlan: {
+                                        enabled: true,
+                                        minCharacters: 30,
+                                        punctuationBoundaries: [
+                                            "\u3002",
+                                            "\uFF0C",
+                                            ".",
+                                            "!",
+                                            "?",
+                                            ";",
+                                            "\u060C",
+                                            "\u06D4",
+                                            "\u0964",
+                                            "\u0965",
+                                            "|",
+                                            "||",
+                                            ",",
+                                            ":",
+                                        ],
+                                        formatPlan: {
+                                            enabled: true,
+                                            numberToDigitsCutoff: 2025,
+                                        },
+                                    },
+                                },
+                            ],
+                        },
+                    },
+                    transcriber: {
+                        provider: "assembly-ai",
+                        confidenceThreshold: 0.4,
+                        formatTurns: true,
+                        endOfTurnConfidenceThreshold: 0.7,
+                        minEndOfTurnSilenceWhenConfident: 160,
+                        maxTurnSilence: 400,
+                        vadAssistedEndpointingEnabled: true,
+                        fallbackPlan: {
+                            transcribers: [
+                                {
+                                    provider: "assembly-ai",
+                                    confidenceThreshold: 0.4,
+                                    formatTurns: true,
+                                    endOfTurnConfidenceThreshold: 0.7,
+                                    minEndOfTurnSilenceWhenConfident: 160,
+                                    maxTurnSilence: 400,
+                                    vadAssistedEndpointingEnabled: true,
+                                },
+                            ],
+                        },
+                    },
                     "tools:append": [
                         {
                             type: "apiRequest",
@@ -2569,9 +2536,6 @@ describe("SquadsClient", () => {
                             credentialId: "550e8400-e29b-41d4-a716-446655440000",
                             url: "url",
                             backoffPlan: {
-                                type: {
-                                    key: "value",
-                                },
                                 maxRetries: 0,
                                 baseDelaySeconds: 1,
                                 excludedStatusCodes: [
@@ -2599,6 +2563,8 @@ describe("SquadsClient", () => {
                                         },
                                     },
                                 ],
+                                message:
+                                    "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                             },
                         },
                     ],
@@ -2615,9 +2581,8 @@ describe("SquadsClient", () => {
                             message:
                                 "For quality purposes, this call may be recorded. Please stay on the line if you agree or end the call if you do not consent.",
                             voice: {
-                                provider: "azure",
+                                provider: "assembly-ai",
                                 cachingEnabled: true,
-                                voiceId: "andrew",
                                 chunkPlan: {
                                     enabled: true,
                                     minCharacters: 30,
@@ -2645,9 +2610,8 @@ describe("SquadsClient", () => {
                                 fallbackPlan: {
                                     voices: [
                                         {
-                                            provider: "azure",
+                                            provider: "assembly-ai",
                                             cachingEnabled: true,
-                                            voiceId: "andrew",
                                             chunkPlan: {
                                                 enabled: true,
                                                 minCharacters: 30,
@@ -2683,6 +2647,9 @@ describe("SquadsClient", () => {
                         key: "value",
                     },
                     backgroundSpeechDenoisingPlan: {
+                        smartDenoisingPlan: {
+                            intensity: 100,
+                        },
                         fourierDenoisingPlan: {
                             mediaDetectionEnabled: true,
                             staticThreshold: -35,
@@ -2801,9 +2768,6 @@ describe("SquadsClient", () => {
                         credentialId: "550e8400-e29b-41d4-a716-446655440000",
                         staticIpAddressesEnabled: false,
                         backoffPlan: {
-                            type: {
-                                key: "value",
-                            },
                             maxRetries: 0,
                             baseDelaySeconds: 1,
                             excludedStatusCodes: [
@@ -2888,7 +2852,6 @@ describe("SquadsClient", () => {
                                     credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                     url: "url",
                                     backoffPlan: {
-                                        type: { key: "value" },
                                         maxRetries: 0,
                                         baseDelaySeconds: 1,
                                         excludedStatusCodes: [
@@ -2906,6 +2869,8 @@ describe("SquadsClient", () => {
                                                 target: { position: -1 },
                                             },
                                         ],
+                                        message:
+                                            "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                     },
                                 },
                             ],
@@ -2916,7 +2881,6 @@ describe("SquadsClient", () => {
                                     credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                     staticIpAddressesEnabled: false,
                                     backoffPlan: {
-                                        type: { key: "value" },
                                         maxRetries: 0,
                                         baseDelaySeconds: 1,
                                         excludedStatusCodes: [
@@ -2931,9 +2895,8 @@ describe("SquadsClient", () => {
                             model: "claude-3-opus-20240229",
                         },
                         voice: {
-                            provider: "azure",
+                            provider: "assembly-ai",
                             cachingEnabled: true,
-                            voiceId: "andrew",
                             chunkPlan: {
                                 enabled: true,
                                 minCharacters: 30,
@@ -2958,9 +2921,8 @@ describe("SquadsClient", () => {
                             fallbackPlan: {
                                 voices: [
                                     {
-                                        provider: "azure",
+                                        provider: "assembly-ai",
                                         cachingEnabled: true,
-                                        voiceId: "andrew",
                                         chunkPlan: {
                                             enabled: true,
                                             minCharacters: 30,
@@ -3034,7 +2996,6 @@ describe("SquadsClient", () => {
                                             credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                             url: "url",
                                             backoffPlan: {
-                                                type: { key: "value" },
                                                 maxRetries: 0,
                                                 baseDelaySeconds: 1,
                                                 excludedStatusCodes: [
@@ -3052,6 +3013,8 @@ describe("SquadsClient", () => {
                                                         target: { position: -1 },
                                                     },
                                                 ],
+                                                message:
+                                                    "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                             },
                                         },
                                     },
@@ -3064,9 +3027,8 @@ describe("SquadsClient", () => {
                                 message:
                                     "For quality purposes, this call may be recorded. Please stay on the line if you agree or end the call if you do not consent.",
                                 voice: {
-                                    provider: "azure",
+                                    provider: "assembly-ai",
                                     cachingEnabled: true,
-                                    voiceId: "andrew",
                                     chunkPlan: {
                                         enabled: true,
                                         minCharacters: 30,
@@ -3091,9 +3053,8 @@ describe("SquadsClient", () => {
                                     fallbackPlan: {
                                         voices: [
                                             {
-                                                provider: "azure",
+                                                provider: "assembly-ai",
                                                 cachingEnabled: true,
-                                                voiceId: "andrew",
                                                 chunkPlan: {
                                                     enabled: true,
                                                     minCharacters: 30,
@@ -3123,6 +3084,7 @@ describe("SquadsClient", () => {
                             },
                         },
                         backgroundSpeechDenoisingPlan: {
+                            smartDenoisingPlan: { intensity: 100 },
                             fourierDenoisingPlan: {
                                 mediaDetectionEnabled: true,
                                 staticThreshold: -35,
@@ -3226,7 +3188,6 @@ describe("SquadsClient", () => {
                             credentialId: "550e8400-e29b-41d4-a716-446655440000",
                             staticIpAddressesEnabled: false,
                             backoffPlan: {
-                                type: { key: "value" },
                                 maxRetries: 0,
                                 baseDelaySeconds: 1,
                                 excludedStatusCodes: [
@@ -3239,6 +3200,186 @@ describe("SquadsClient", () => {
                         },
                     },
                     assistantOverrides: {
+                        model: {
+                            provider: "anthropic",
+                            tools: [
+                                {
+                                    type: "apiRequest",
+                                    messages: [{ type: "request-start", blocking: false }],
+                                    method: "POST",
+                                    timeoutSeconds: 20,
+                                    credentialId: "550e8400-e29b-41d4-a716-446655440000",
+                                    url: "url",
+                                    backoffPlan: {
+                                        maxRetries: 0,
+                                        baseDelaySeconds: 1,
+                                        excludedStatusCodes: [
+                                            { key: "value" },
+                                            { key: "value" },
+                                            { key: "value" },
+                                            { key: "value" },
+                                        ],
+                                    },
+                                    rejectionPlan: {
+                                        conditions: [
+                                            {
+                                                type: "regex",
+                                                regex: "\\\\b(cancel|stop|wait)\\\\b - Matches whole words",
+                                                target: { position: -1 },
+                                            },
+                                        ],
+                                        message:
+                                            "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
+                                    },
+                                },
+                            ],
+                            knowledgeBase: {
+                                provider: "custom-knowledge-base",
+                                server: {
+                                    timeoutSeconds: 20,
+                                    credentialId: "550e8400-e29b-41d4-a716-446655440000",
+                                    staticIpAddressesEnabled: false,
+                                    backoffPlan: {
+                                        maxRetries: 0,
+                                        baseDelaySeconds: 1,
+                                        excludedStatusCodes: [
+                                            { key: "value" },
+                                            { key: "value" },
+                                            { key: "value" },
+                                            { key: "value" },
+                                        ],
+                                    },
+                                },
+                            },
+                            model: "claude-3-opus-20240229",
+                        },
+                        firstMessage: "Hello! How can I help you today?",
+                        clientMessages: [
+                            "conversation-update",
+                            "function-call",
+                            "hang",
+                            "model-output",
+                            "speech-update",
+                            "status-update",
+                            "transfer-update",
+                            "transcript",
+                            "tool-calls",
+                            "user-interrupted",
+                            "voice-input",
+                            "workflow.node.started",
+                            "assistant.started",
+                        ],
+                        serverMessages: [
+                            "conversation-update",
+                            "end-of-call-report",
+                            "function-call",
+                            "hang",
+                            "speech-update",
+                            "status-update",
+                            "tool-calls",
+                            "transfer-destination-request",
+                            "handoff-destination-request",
+                            "user-interrupted",
+                            "assistant.started",
+                        ],
+                        maxDurationSeconds: 600,
+                        backgroundSound: "https://example.com/my-sound.mp3",
+                        modelOutputInMessagesEnabled: false,
+                        transportConfigurations: [{ provider: "twilio", timeout: 60, record: false }],
+                        credentials: [{ provider: "11labs", apiKey: "apiKey" }],
+                        hooks: [
+                            {
+                                on: "call.ending",
+                                do: [
+                                    {
+                                        type: "tool",
+                                        tool: {
+                                            type: "apiRequest",
+                                            messages: [{ type: "request-start", blocking: false }],
+                                            method: "POST",
+                                            timeoutSeconds: 20,
+                                            credentialId: "550e8400-e29b-41d4-a716-446655440000",
+                                            url: "url",
+                                            backoffPlan: {
+                                                maxRetries: 0,
+                                                baseDelaySeconds: 1,
+                                                excludedStatusCodes: [
+                                                    { key: "value" },
+                                                    { key: "value" },
+                                                    { key: "value" },
+                                                    { key: "value" },
+                                                ],
+                                            },
+                                            rejectionPlan: {
+                                                conditions: [
+                                                    {
+                                                        type: "regex",
+                                                        regex: "\\\\b(cancel|stop|wait)\\\\b - Matches whole words",
+                                                        target: { position: -1 },
+                                                    },
+                                                ],
+                                                message:
+                                                    "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
+                                            },
+                                        },
+                                    },
+                                ],
+                            },
+                        ],
+                        voice: {
+                            provider: "assembly-ai",
+                            cachingEnabled: true,
+                            chunkPlan: {
+                                enabled: true,
+                                minCharacters: 30,
+                                punctuationBoundaries: [
+                                    "。",
+                                    "，",
+                                    ".",
+                                    "!",
+                                    "?",
+                                    ";",
+                                    "،",
+                                    "۔",
+                                    "।",
+                                    "॥",
+                                    "|",
+                                    "||",
+                                    ",",
+                                    ":",
+                                ],
+                                formatPlan: { enabled: true, numberToDigitsCutoff: 2025 },
+                            },
+                            fallbackPlan: {
+                                voices: [
+                                    {
+                                        provider: "assembly-ai",
+                                        cachingEnabled: true,
+                                        chunkPlan: {
+                                            enabled: true,
+                                            minCharacters: 30,
+                                            punctuationBoundaries: [
+                                                "。",
+                                                "，",
+                                                ".",
+                                                "!",
+                                                "?",
+                                                ";",
+                                                "،",
+                                                "۔",
+                                                "।",
+                                                "॥",
+                                                "|",
+                                                "||",
+                                                ",",
+                                                ":",
+                                            ],
+                                            formatPlan: { enabled: true, numberToDigitsCutoff: 2025 },
+                                        },
+                                    },
+                                ],
+                            },
+                        },
                         transcriber: {
                             provider: "assembly-ai",
                             confidenceThreshold: 0.4,
@@ -3261,187 +3402,6 @@ describe("SquadsClient", () => {
                                 ],
                             },
                         },
-                        model: {
-                            provider: "anthropic",
-                            tools: [
-                                {
-                                    type: "apiRequest",
-                                    messages: [{ type: "request-start", blocking: false }],
-                                    method: "POST",
-                                    timeoutSeconds: 20,
-                                    credentialId: "550e8400-e29b-41d4-a716-446655440000",
-                                    url: "url",
-                                    backoffPlan: {
-                                        type: { key: "value" },
-                                        maxRetries: 0,
-                                        baseDelaySeconds: 1,
-                                        excludedStatusCodes: [
-                                            { key: "value" },
-                                            { key: "value" },
-                                            { key: "value" },
-                                            { key: "value" },
-                                        ],
-                                    },
-                                    rejectionPlan: {
-                                        conditions: [
-                                            {
-                                                type: "regex",
-                                                regex: "\\\\b(cancel|stop|wait)\\\\b - Matches whole words",
-                                                target: { position: -1 },
-                                            },
-                                        ],
-                                    },
-                                },
-                            ],
-                            knowledgeBase: {
-                                provider: "custom-knowledge-base",
-                                server: {
-                                    timeoutSeconds: 20,
-                                    credentialId: "550e8400-e29b-41d4-a716-446655440000",
-                                    staticIpAddressesEnabled: false,
-                                    backoffPlan: {
-                                        type: { key: "value" },
-                                        maxRetries: 0,
-                                        baseDelaySeconds: 1,
-                                        excludedStatusCodes: [
-                                            { key: "value" },
-                                            { key: "value" },
-                                            { key: "value" },
-                                            { key: "value" },
-                                        ],
-                                    },
-                                },
-                            },
-                            model: "claude-3-opus-20240229",
-                        },
-                        voice: {
-                            provider: "azure",
-                            cachingEnabled: true,
-                            voiceId: "andrew",
-                            chunkPlan: {
-                                enabled: true,
-                                minCharacters: 30,
-                                punctuationBoundaries: [
-                                    "。",
-                                    "，",
-                                    ".",
-                                    "!",
-                                    "?",
-                                    ";",
-                                    "،",
-                                    "۔",
-                                    "।",
-                                    "॥",
-                                    "|",
-                                    "||",
-                                    ",",
-                                    ":",
-                                ],
-                                formatPlan: { enabled: true, numberToDigitsCutoff: 2025 },
-                            },
-                            fallbackPlan: {
-                                voices: [
-                                    {
-                                        provider: "azure",
-                                        cachingEnabled: true,
-                                        voiceId: "andrew",
-                                        chunkPlan: {
-                                            enabled: true,
-                                            minCharacters: 30,
-                                            punctuationBoundaries: [
-                                                "。",
-                                                "，",
-                                                ".",
-                                                "!",
-                                                "?",
-                                                ";",
-                                                "،",
-                                                "۔",
-                                                "।",
-                                                "॥",
-                                                "|",
-                                                "||",
-                                                ",",
-                                                ":",
-                                            ],
-                                            formatPlan: { enabled: true, numberToDigitsCutoff: 2025 },
-                                        },
-                                    },
-                                ],
-                            },
-                        },
-                        firstMessage: "Hello! How can I help you today?",
-                        clientMessages: [
-                            "conversation-update",
-                            "function-call",
-                            "hang",
-                            "model-output",
-                            "speech-update",
-                            "status-update",
-                            "transfer-update",
-                            "transcript",
-                            "tool-calls",
-                            "user-interrupted",
-                            "voice-input",
-                            "workflow.node.started",
-                            "assistant.started",
-                        ],
-                        serverMessages: [
-                            "conversation-update",
-                            "end-of-call-report",
-                            "function-call",
-                            "hang",
-                            "speech-update",
-                            "status-update",
-                            "tool-calls",
-                            "transfer-destination-request",
-                            "handoff-destination-request",
-                            "user-interrupted",
-                            "assistant.started",
-                        ],
-                        maxDurationSeconds: 600,
-                        backgroundSound: "https://example.com/my-sound.mp3",
-                        modelOutputInMessagesEnabled: false,
-                        transportConfigurations: [{ provider: "twilio", timeout: 60, record: false }],
-                        credentials: [{ provider: "11labs", apiKey: "apiKey" }],
-                        hooks: [
-                            {
-                                on: "call.ending",
-                                do: [
-                                    {
-                                        type: "tool",
-                                        tool: {
-                                            type: "apiRequest",
-                                            messages: [{ type: "request-start", blocking: false }],
-                                            method: "POST",
-                                            timeoutSeconds: 20,
-                                            credentialId: "550e8400-e29b-41d4-a716-446655440000",
-                                            url: "url",
-                                            backoffPlan: {
-                                                type: { key: "value" },
-                                                maxRetries: 0,
-                                                baseDelaySeconds: 1,
-                                                excludedStatusCodes: [
-                                                    { key: "value" },
-                                                    { key: "value" },
-                                                    { key: "value" },
-                                                    { key: "value" },
-                                                ],
-                                            },
-                                            rejectionPlan: {
-                                                conditions: [
-                                                    {
-                                                        type: "regex",
-                                                        regex: "\\\\b(cancel|stop|wait)\\\\b - Matches whole words",
-                                                        target: { position: -1 },
-                                                    },
-                                                ],
-                                            },
-                                        },
-                                    },
-                                ],
-                            },
-                        ],
                         "tools:append": [
                             {
                                 type: "apiRequest",
@@ -3451,7 +3411,6 @@ describe("SquadsClient", () => {
                                 credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                 url: "url",
                                 backoffPlan: {
-                                    type: { key: "value" },
                                     maxRetries: 0,
                                     baseDelaySeconds: 1,
                                     excludedStatusCodes: [
@@ -3469,6 +3428,8 @@ describe("SquadsClient", () => {
                                             target: { position: -1 },
                                         },
                                     ],
+                                    message:
+                                        "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                 },
                             },
                         ],
@@ -3478,9 +3439,8 @@ describe("SquadsClient", () => {
                                 message:
                                     "For quality purposes, this call may be recorded. Please stay on the line if you agree or end the call if you do not consent.",
                                 voice: {
-                                    provider: "azure",
+                                    provider: "assembly-ai",
                                     cachingEnabled: true,
-                                    voiceId: "andrew",
                                     chunkPlan: {
                                         enabled: true,
                                         minCharacters: 30,
@@ -3505,9 +3465,8 @@ describe("SquadsClient", () => {
                                     fallbackPlan: {
                                         voices: [
                                             {
-                                                provider: "azure",
+                                                provider: "assembly-ai",
                                                 cachingEnabled: true,
-                                                voiceId: "andrew",
                                                 chunkPlan: {
                                                     enabled: true,
                                                     minCharacters: 30,
@@ -3537,6 +3496,7 @@ describe("SquadsClient", () => {
                             },
                         },
                         backgroundSpeechDenoisingPlan: {
+                            smartDenoisingPlan: { intensity: 100 },
                             fourierDenoisingPlan: {
                                 mediaDetectionEnabled: true,
                                 staticThreshold: -35,
@@ -3640,7 +3600,6 @@ describe("SquadsClient", () => {
                             credentialId: "550e8400-e29b-41d4-a716-446655440000",
                             staticIpAddressesEnabled: false,
                             backoffPlan: {
-                                type: { key: "value" },
                                 maxRetries: 0,
                                 baseDelaySeconds: 1,
                                 excludedStatusCodes: [
@@ -3655,40 +3614,6 @@ describe("SquadsClient", () => {
                 },
             ],
             membersOverrides: {
-                transcriber: {
-                    provider: "assembly-ai",
-                    language: "multi",
-                    confidenceThreshold: 0.4,
-                    formatTurns: true,
-                    endOfTurnConfidenceThreshold: 0.7,
-                    minEndOfTurnSilenceWhenConfident: 160,
-                    maxTurnSilence: 400,
-                    vadAssistedEndpointingEnabled: true,
-                    mode: "max_accuracy",
-                    prompt: "prompt",
-                    agentContext: "agentContext",
-                    agentContextAutoUpdateEnabled: true,
-                    languageCodes: ["en"],
-                    speechModel: "universal-streaming-english",
-                    realtimeUrl: "realtimeUrl",
-                    wordBoost: ["wordBoost"],
-                    keytermsPrompt: ["keytermsPrompt"],
-                    endUtteranceSilenceThreshold: 1.1,
-                    disablePartialTranscripts: true,
-                    fallbackPlan: {
-                        transcribers: [
-                            {
-                                provider: "assembly-ai",
-                                confidenceThreshold: 0.4,
-                                formatTurns: true,
-                                endOfTurnConfidenceThreshold: 0.7,
-                                minEndOfTurnSilenceWhenConfident: 160,
-                                maxTurnSilence: 400,
-                                vadAssistedEndpointingEnabled: true,
-                            },
-                        ],
-                    },
-                },
                 model: {
                     provider: "anthropic",
                     messages: [{ content: null, role: "assistant" }],
@@ -3701,7 +3626,6 @@ describe("SquadsClient", () => {
                             credentialId: "550e8400-e29b-41d4-a716-446655440000",
                             url: "url",
                             backoffPlan: {
-                                type: { key: "value" },
                                 maxRetries: 0,
                                 baseDelaySeconds: 1,
                                 excludedStatusCodes: [
@@ -3719,11 +3643,15 @@ describe("SquadsClient", () => {
                                         target: { position: -1 },
                                     },
                                 ],
+                                message:
+                                    "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                             },
                         },
                     ],
                     toolIds: ["toolIds"],
                     toolRefs: [{ toolId: "toolId", version: "version" }],
+                    skillIds: ["skillIds"],
+                    skillRefs: [{ skillId: "skillId", version: "version" }],
                     knowledgeBase: {
                         provider: "custom-knowledge-base",
                         server: {
@@ -3731,7 +3659,6 @@ describe("SquadsClient", () => {
                             credentialId: "550e8400-e29b-41d4-a716-446655440000",
                             staticIpAddressesEnabled: false,
                             backoffPlan: {
-                                type: { key: "value" },
                                 maxRetries: 0,
                                 baseDelaySeconds: 1,
                                 excludedStatusCodes: [
@@ -3744,68 +3671,12 @@ describe("SquadsClient", () => {
                         },
                     },
                     model: "claude-3-opus-20240229",
+                    reasoningEffort: "none",
                     thinking: { type: "enabled", budgetTokens: 1.1 },
                     temperature: 1.1,
                     maxTokens: 1.1,
                     emotionRecognitionEnabled: true,
                     numFastTurns: 1.1,
-                },
-                voice: {
-                    provider: "azure",
-                    cachingEnabled: true,
-                    voiceId: "andrew",
-                    chunkPlan: {
-                        enabled: true,
-                        minCharacters: 30,
-                        punctuationBoundaries: [
-                            "。",
-                            "，",
-                            ".",
-                            "!",
-                            "?",
-                            ";",
-                            "،",
-                            "۔",
-                            "।",
-                            "॥",
-                            "|",
-                            "||",
-                            ",",
-                            ":",
-                        ],
-                        formatPlan: { enabled: true, numberToDigitsCutoff: 2025 },
-                    },
-                    speed: 1.1,
-                    fallbackPlan: {
-                        voices: [
-                            {
-                                provider: "azure",
-                                cachingEnabled: true,
-                                voiceId: "andrew",
-                                chunkPlan: {
-                                    enabled: true,
-                                    minCharacters: 30,
-                                    punctuationBoundaries: [
-                                        "。",
-                                        "，",
-                                        ".",
-                                        "!",
-                                        "?",
-                                        ";",
-                                        "،",
-                                        "۔",
-                                        "।",
-                                        "॥",
-                                        "|",
-                                        "||",
-                                        ",",
-                                        ":",
-                                    ],
-                                    formatPlan: { enabled: true, numberToDigitsCutoff: 2025 },
-                                },
-                            },
-                        ],
-                    },
                 },
                 firstMessage: "Hello! How can I help you today?",
                 firstMessageInterruptionsEnabled: true,
@@ -3848,6 +3719,7 @@ describe("SquadsClient", () => {
                     promptName: "promptName",
                     promptVersion: 1.1,
                     traceName: "traceName",
+                    environment: "environment",
                     tags: ["tags"],
                     metadata: { key: "value" },
                 },
@@ -3866,7 +3738,6 @@ describe("SquadsClient", () => {
                                     credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                     url: "url",
                                     backoffPlan: {
-                                        type: { key: "value" },
                                         maxRetries: 0,
                                         baseDelaySeconds: 1,
                                         excludedStatusCodes: [
@@ -3884,12 +3755,102 @@ describe("SquadsClient", () => {
                                                 target: { position: -1 },
                                             },
                                         ],
+                                        message:
+                                            "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                     },
                                 },
                             },
                         ],
                     },
                 ],
+                voice: {
+                    provider: "assembly-ai",
+                    cachingEnabled: true,
+                    voiceId: "voiceId",
+                    model: "assemblyai-tts-1-1",
+                    language: "en",
+                    chunkPlan: {
+                        enabled: true,
+                        minCharacters: 30,
+                        punctuationBoundaries: [
+                            "。",
+                            "，",
+                            ".",
+                            "!",
+                            "?",
+                            ";",
+                            "،",
+                            "۔",
+                            "।",
+                            "॥",
+                            "|",
+                            "||",
+                            ",",
+                            ":",
+                        ],
+                        formatPlan: { enabled: true, numberToDigitsCutoff: 2025 },
+                    },
+                    fallbackPlan: {
+                        voices: [
+                            {
+                                provider: "assembly-ai",
+                                cachingEnabled: true,
+                                chunkPlan: {
+                                    enabled: true,
+                                    minCharacters: 30,
+                                    punctuationBoundaries: [
+                                        "。",
+                                        "，",
+                                        ".",
+                                        "!",
+                                        "?",
+                                        ";",
+                                        "،",
+                                        "۔",
+                                        "।",
+                                        "॥",
+                                        "|",
+                                        "||",
+                                        ",",
+                                        ":",
+                                    ],
+                                    formatPlan: { enabled: true, numberToDigitsCutoff: 2025 },
+                                },
+                            },
+                        ],
+                    },
+                },
+                transcriber: {
+                    provider: "assembly-ai",
+                    language: "multi",
+                    confidenceThreshold: 0.4,
+                    formatTurns: true,
+                    endOfTurnConfidenceThreshold: 0.7,
+                    minEndOfTurnSilenceWhenConfident: 160,
+                    maxTurnSilence: 400,
+                    vadAssistedEndpointingEnabled: true,
+                    mode: "max_accuracy",
+                    prompt: "prompt",
+                    agentContext: "agentContext",
+                    agentContextAutoUpdateEnabled: true,
+                    languageCodes: ["en"],
+                    speechModel: "universal-streaming-english",
+                    keytermsPrompt: ["keytermsPrompt"],
+                    disablePartialTranscripts: true,
+                    fallbackPlan: {
+                        transcribers: [
+                            {
+                                provider: "assembly-ai",
+                                confidenceThreshold: 0.4,
+                                formatTurns: true,
+                                endOfTurnConfidenceThreshold: 0.7,
+                                minEndOfTurnSilenceWhenConfident: 160,
+                                maxTurnSilence: 400,
+                                vadAssistedEndpointingEnabled: true,
+                            },
+                        ],
+                    },
+                },
                 "tools:append": [
                     {
                         type: "apiRequest",
@@ -3899,7 +3860,6 @@ describe("SquadsClient", () => {
                         credentialId: "550e8400-e29b-41d4-a716-446655440000",
                         url: "url",
                         backoffPlan: {
-                            type: { key: "value" },
                             maxRetries: 0,
                             baseDelaySeconds: 1,
                             excludedStatusCodes: [
@@ -3917,6 +3877,8 @@ describe("SquadsClient", () => {
                                     target: { position: -1 },
                                 },
                             ],
+                            message:
+                                "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                         },
                     },
                 ],
@@ -3933,9 +3895,8 @@ describe("SquadsClient", () => {
                         message:
                             "For quality purposes, this call may be recorded. Please stay on the line if you agree or end the call if you do not consent.",
                         voice: {
-                            provider: "azure",
+                            provider: "assembly-ai",
                             cachingEnabled: true,
-                            voiceId: "andrew",
                             chunkPlan: {
                                 enabled: true,
                                 minCharacters: 30,
@@ -3960,9 +3921,8 @@ describe("SquadsClient", () => {
                             fallbackPlan: {
                                 voices: [
                                     {
-                                        provider: "azure",
+                                        provider: "assembly-ai",
                                         cachingEnabled: true,
-                                        voiceId: "andrew",
                                         chunkPlan: {
                                             enabled: true,
                                             minCharacters: 30,
@@ -3993,6 +3953,7 @@ describe("SquadsClient", () => {
                 },
                 metadata: { key: "value" },
                 backgroundSpeechDenoisingPlan: {
+                    smartDenoisingPlan: { intensity: 100 },
                     fourierDenoisingPlan: {
                         mediaDetectionEnabled: true,
                         staticThreshold: -35,
@@ -4006,6 +3967,7 @@ describe("SquadsClient", () => {
                     recordingFormat: "wav;l16",
                     recordingUseCustomStorageEnabled: true,
                     videoRecordingEnabled: false,
+                    videoRecordingResolution: "720p",
                     fullMessageHistoryEnabled: false,
                     pcapEnabled: true,
                     pcapS3PathPrefix: "/pcaps",
@@ -4038,6 +4000,7 @@ describe("SquadsClient", () => {
                         },
                     ],
                     loggingPath: "loggingPath",
+                    callReportPath: "callReportPath",
                 },
                 startSpeakingPlan: {
                     waitSeconds: 0.4,
@@ -4116,13 +4079,18 @@ describe("SquadsClient", () => {
                     url: "url",
                     headers: { key: "value" },
                     backoffPlan: {
-                        type: { key: "value" },
                         maxRetries: 0,
                         baseDelaySeconds: 1,
                         excludedStatusCodes: [{ key: "value" }, { key: "value" }, { key: "value" }, { key: "value" }],
                     },
                 },
-                keypadInputPlan: { enabled: true, timeoutSeconds: 1.1, delimiters: "#" },
+                keypadInputPlan: {
+                    variableName: "variableName",
+                    enabled: true,
+                    timeoutSeconds: 1.1,
+                    delimiters: "#",
+                    triggerResponseEnabled: true,
+                },
             },
             id: "id",
             orgId: "orgId",
@@ -4205,9 +4173,6 @@ describe("SquadsClient", () => {
                                     credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                     url: "url",
                                     backoffPlan: {
-                                        type: {
-                                            key: "value",
-                                        },
                                         maxRetries: 0,
                                         baseDelaySeconds: 1,
                                         excludedStatusCodes: [
@@ -4235,6 +4200,8 @@ describe("SquadsClient", () => {
                                                 },
                                             },
                                         ],
+                                        message:
+                                            "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                     },
                                 },
                             ],
@@ -4245,9 +4212,6 @@ describe("SquadsClient", () => {
                                     credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                     staticIpAddressesEnabled: false,
                                     backoffPlan: {
-                                        type: {
-                                            key: "value",
-                                        },
                                         maxRetries: 0,
                                         baseDelaySeconds: 1,
                                         excludedStatusCodes: [
@@ -4270,9 +4234,8 @@ describe("SquadsClient", () => {
                             model: "claude-3-opus-20240229",
                         },
                         voice: {
-                            provider: "azure",
+                            provider: "assembly-ai",
                             cachingEnabled: true,
-                            voiceId: "andrew",
                             chunkPlan: {
                                 enabled: true,
                                 minCharacters: 30,
@@ -4300,9 +4263,8 @@ describe("SquadsClient", () => {
                             fallbackPlan: {
                                 voices: [
                                     {
-                                        provider: "azure",
+                                        provider: "assembly-ai",
                                         cachingEnabled: true,
-                                        voiceId: "andrew",
                                         chunkPlan: {
                                             enabled: true,
                                             minCharacters: 30,
@@ -4395,9 +4357,6 @@ describe("SquadsClient", () => {
                                             credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                             url: "url",
                                             backoffPlan: {
-                                                type: {
-                                                    key: "value",
-                                                },
                                                 maxRetries: 0,
                                                 baseDelaySeconds: 1,
                                                 excludedStatusCodes: [
@@ -4425,6 +4384,8 @@ describe("SquadsClient", () => {
                                                         },
                                                     },
                                                 ],
+                                                message:
+                                                    "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                             },
                                         },
                                     },
@@ -4437,9 +4398,8 @@ describe("SquadsClient", () => {
                                 message:
                                     "For quality purposes, this call may be recorded. Please stay on the line if you agree or end the call if you do not consent.",
                                 voice: {
-                                    provider: "azure",
+                                    provider: "assembly-ai",
                                     cachingEnabled: true,
-                                    voiceId: "andrew",
                                     chunkPlan: {
                                         enabled: true,
                                         minCharacters: 30,
@@ -4467,9 +4427,8 @@ describe("SquadsClient", () => {
                                     fallbackPlan: {
                                         voices: [
                                             {
-                                                provider: "azure",
+                                                provider: "assembly-ai",
                                                 cachingEnabled: true,
-                                                voiceId: "andrew",
                                                 chunkPlan: {
                                                     enabled: true,
                                                     minCharacters: 30,
@@ -4502,6 +4461,9 @@ describe("SquadsClient", () => {
                             },
                         },
                         backgroundSpeechDenoisingPlan: {
+                            smartDenoisingPlan: {
+                                intensity: 100,
+                            },
                             fourierDenoisingPlan: {
                                 mediaDetectionEnabled: true,
                                 staticThreshold: -35,
@@ -4619,9 +4581,6 @@ describe("SquadsClient", () => {
                             credentialId: "550e8400-e29b-41d4-a716-446655440000",
                             staticIpAddressesEnabled: false,
                             backoffPlan: {
-                                type: {
-                                    key: "value",
-                                },
                                 maxRetries: 0,
                                 baseDelaySeconds: 1,
                                 excludedStatusCodes: [
@@ -4642,28 +4601,6 @@ describe("SquadsClient", () => {
                         },
                     },
                     assistantOverrides: {
-                        transcriber: {
-                            provider: "assembly-ai",
-                            confidenceThreshold: 0.4,
-                            formatTurns: true,
-                            endOfTurnConfidenceThreshold: 0.7,
-                            minEndOfTurnSilenceWhenConfident: 160,
-                            maxTurnSilence: 400,
-                            vadAssistedEndpointingEnabled: true,
-                            fallbackPlan: {
-                                transcribers: [
-                                    {
-                                        provider: "assembly-ai",
-                                        confidenceThreshold: 0.4,
-                                        formatTurns: true,
-                                        endOfTurnConfidenceThreshold: 0.7,
-                                        minEndOfTurnSilenceWhenConfident: 160,
-                                        maxTurnSilence: 400,
-                                        vadAssistedEndpointingEnabled: true,
-                                    },
-                                ],
-                            },
-                        },
                         model: {
                             provider: "anthropic",
                             tools: [
@@ -4680,9 +4617,6 @@ describe("SquadsClient", () => {
                                     credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                     url: "url",
                                     backoffPlan: {
-                                        type: {
-                                            key: "value",
-                                        },
                                         maxRetries: 0,
                                         baseDelaySeconds: 1,
                                         excludedStatusCodes: [
@@ -4710,6 +4644,8 @@ describe("SquadsClient", () => {
                                                 },
                                             },
                                         ],
+                                        message:
+                                            "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                     },
                                 },
                             ],
@@ -4720,9 +4656,6 @@ describe("SquadsClient", () => {
                                     credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                     staticIpAddressesEnabled: false,
                                     backoffPlan: {
-                                        type: {
-                                            key: "value",
-                                        },
                                         maxRetries: 0,
                                         baseDelaySeconds: 1,
                                         excludedStatusCodes: [
@@ -4743,68 +4676,6 @@ describe("SquadsClient", () => {
                                 },
                             },
                             model: "claude-3-opus-20240229",
-                        },
-                        voice: {
-                            provider: "azure",
-                            cachingEnabled: true,
-                            voiceId: "andrew",
-                            chunkPlan: {
-                                enabled: true,
-                                minCharacters: 30,
-                                punctuationBoundaries: [
-                                    "\u3002",
-                                    "\uFF0C",
-                                    ".",
-                                    "!",
-                                    "?",
-                                    ";",
-                                    "\u060C",
-                                    "\u06D4",
-                                    "\u0964",
-                                    "\u0965",
-                                    "|",
-                                    "||",
-                                    ",",
-                                    ":",
-                                ],
-                                formatPlan: {
-                                    enabled: true,
-                                    numberToDigitsCutoff: 2025,
-                                },
-                            },
-                            fallbackPlan: {
-                                voices: [
-                                    {
-                                        provider: "azure",
-                                        cachingEnabled: true,
-                                        voiceId: "andrew",
-                                        chunkPlan: {
-                                            enabled: true,
-                                            minCharacters: 30,
-                                            punctuationBoundaries: [
-                                                "\u3002",
-                                                "\uFF0C",
-                                                ".",
-                                                "!",
-                                                "?",
-                                                ";",
-                                                "\u060C",
-                                                "\u06D4",
-                                                "\u0964",
-                                                "\u0965",
-                                                "|",
-                                                "||",
-                                                ",",
-                                                ":",
-                                            ],
-                                            formatPlan: {
-                                                enabled: true,
-                                                numberToDigitsCutoff: 2025,
-                                            },
-                                        },
-                                    },
-                                ],
-                            },
                         },
                         firstMessage: "Hello! How can I help you today?",
                         clientMessages: [
@@ -4870,9 +4741,6 @@ describe("SquadsClient", () => {
                                             credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                             url: "url",
                                             backoffPlan: {
-                                                type: {
-                                                    key: "value",
-                                                },
                                                 maxRetries: 0,
                                                 baseDelaySeconds: 1,
                                                 excludedStatusCodes: [
@@ -4900,12 +4768,96 @@ describe("SquadsClient", () => {
                                                         },
                                                     },
                                                 ],
+                                                message:
+                                                    "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                             },
                                         },
                                     },
                                 ],
                             },
                         ],
+                        voice: {
+                            provider: "assembly-ai",
+                            cachingEnabled: true,
+                            chunkPlan: {
+                                enabled: true,
+                                minCharacters: 30,
+                                punctuationBoundaries: [
+                                    "\u3002",
+                                    "\uFF0C",
+                                    ".",
+                                    "!",
+                                    "?",
+                                    ";",
+                                    "\u060C",
+                                    "\u06D4",
+                                    "\u0964",
+                                    "\u0965",
+                                    "|",
+                                    "||",
+                                    ",",
+                                    ":",
+                                ],
+                                formatPlan: {
+                                    enabled: true,
+                                    numberToDigitsCutoff: 2025,
+                                },
+                            },
+                            fallbackPlan: {
+                                voices: [
+                                    {
+                                        provider: "assembly-ai",
+                                        cachingEnabled: true,
+                                        chunkPlan: {
+                                            enabled: true,
+                                            minCharacters: 30,
+                                            punctuationBoundaries: [
+                                                "\u3002",
+                                                "\uFF0C",
+                                                ".",
+                                                "!",
+                                                "?",
+                                                ";",
+                                                "\u060C",
+                                                "\u06D4",
+                                                "\u0964",
+                                                "\u0965",
+                                                "|",
+                                                "||",
+                                                ",",
+                                                ":",
+                                            ],
+                                            formatPlan: {
+                                                enabled: true,
+                                                numberToDigitsCutoff: 2025,
+                                            },
+                                        },
+                                    },
+                                ],
+                            },
+                        },
+                        transcriber: {
+                            provider: "assembly-ai",
+                            confidenceThreshold: 0.4,
+                            formatTurns: true,
+                            endOfTurnConfidenceThreshold: 0.7,
+                            minEndOfTurnSilenceWhenConfident: 160,
+                            maxTurnSilence: 400,
+                            vadAssistedEndpointingEnabled: true,
+                            fallbackPlan: {
+                                transcribers: [
+                                    {
+                                        provider: "assembly-ai",
+                                        confidenceThreshold: 0.4,
+                                        formatTurns: true,
+                                        endOfTurnConfidenceThreshold: 0.7,
+                                        minEndOfTurnSilenceWhenConfident: 160,
+                                        maxTurnSilence: 400,
+                                        vadAssistedEndpointingEnabled: true,
+                                    },
+                                ],
+                            },
+                        },
                         "tools:append": [
                             {
                                 type: "apiRequest",
@@ -4920,9 +4872,6 @@ describe("SquadsClient", () => {
                                 credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                 url: "url",
                                 backoffPlan: {
-                                    type: {
-                                        key: "value",
-                                    },
                                     maxRetries: 0,
                                     baseDelaySeconds: 1,
                                     excludedStatusCodes: [
@@ -4950,6 +4899,8 @@ describe("SquadsClient", () => {
                                             },
                                         },
                                     ],
+                                    message:
+                                        "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                 },
                             },
                         ],
@@ -4959,9 +4910,8 @@ describe("SquadsClient", () => {
                                 message:
                                     "For quality purposes, this call may be recorded. Please stay on the line if you agree or end the call if you do not consent.",
                                 voice: {
-                                    provider: "azure",
+                                    provider: "assembly-ai",
                                     cachingEnabled: true,
-                                    voiceId: "andrew",
                                     chunkPlan: {
                                         enabled: true,
                                         minCharacters: 30,
@@ -4989,9 +4939,8 @@ describe("SquadsClient", () => {
                                     fallbackPlan: {
                                         voices: [
                                             {
-                                                provider: "azure",
+                                                provider: "assembly-ai",
                                                 cachingEnabled: true,
-                                                voiceId: "andrew",
                                                 chunkPlan: {
                                                     enabled: true,
                                                     minCharacters: 30,
@@ -5024,6 +4973,9 @@ describe("SquadsClient", () => {
                             },
                         },
                         backgroundSpeechDenoisingPlan: {
+                            smartDenoisingPlan: {
+                                intensity: 100,
+                            },
                             fourierDenoisingPlan: {
                                 mediaDetectionEnabled: true,
                                 staticThreshold: -35,
@@ -5141,9 +5093,6 @@ describe("SquadsClient", () => {
                             credentialId: "550e8400-e29b-41d4-a716-446655440000",
                             staticIpAddressesEnabled: false,
                             backoffPlan: {
-                                type: {
-                                    key: "value",
-                                },
                                 maxRetries: 0,
                                 baseDelaySeconds: 1,
                                 excludedStatusCodes: [
@@ -5166,40 +5115,6 @@ describe("SquadsClient", () => {
                 },
             ],
             membersOverrides: {
-                transcriber: {
-                    provider: "assembly-ai",
-                    language: "multi",
-                    confidenceThreshold: 0.4,
-                    formatTurns: true,
-                    endOfTurnConfidenceThreshold: 0.7,
-                    minEndOfTurnSilenceWhenConfident: 160,
-                    maxTurnSilence: 400,
-                    vadAssistedEndpointingEnabled: true,
-                    mode: "max_accuracy",
-                    prompt: "prompt",
-                    agentContext: "agentContext",
-                    agentContextAutoUpdateEnabled: true,
-                    languageCodes: ["en"],
-                    speechModel: "universal-streaming-english",
-                    realtimeUrl: "realtimeUrl",
-                    wordBoost: ["wordBoost"],
-                    keytermsPrompt: ["keytermsPrompt"],
-                    endUtteranceSilenceThreshold: 1.1,
-                    disablePartialTranscripts: true,
-                    fallbackPlan: {
-                        transcribers: [
-                            {
-                                provider: "assembly-ai",
-                                confidenceThreshold: 0.4,
-                                formatTurns: true,
-                                endOfTurnConfidenceThreshold: 0.7,
-                                minEndOfTurnSilenceWhenConfident: 160,
-                                maxTurnSilence: 400,
-                                vadAssistedEndpointingEnabled: true,
-                            },
-                        ],
-                    },
-                },
                 model: {
                     provider: "anthropic",
                     messages: [
@@ -5222,9 +5137,6 @@ describe("SquadsClient", () => {
                             credentialId: "550e8400-e29b-41d4-a716-446655440000",
                             url: "url",
                             backoffPlan: {
-                                type: {
-                                    key: "value",
-                                },
                                 maxRetries: 0,
                                 baseDelaySeconds: 1,
                                 excludedStatusCodes: [
@@ -5252,6 +5164,8 @@ describe("SquadsClient", () => {
                                         },
                                     },
                                 ],
+                                message:
+                                    "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                             },
                         },
                     ],
@@ -5262,6 +5176,13 @@ describe("SquadsClient", () => {
                             version: "version",
                         },
                     ],
+                    skillIds: ["skillIds"],
+                    skillRefs: [
+                        {
+                            skillId: "skillId",
+                            version: "version",
+                        },
+                    ],
                     knowledgeBase: {
                         provider: "custom-knowledge-base",
                         server: {
@@ -5269,9 +5190,6 @@ describe("SquadsClient", () => {
                             credentialId: "550e8400-e29b-41d4-a716-446655440000",
                             staticIpAddressesEnabled: false,
                             backoffPlan: {
-                                type: {
-                                    key: "value",
-                                },
                                 maxRetries: 0,
                                 baseDelaySeconds: 1,
                                 excludedStatusCodes: [
@@ -5292,6 +5210,7 @@ describe("SquadsClient", () => {
                         },
                     },
                     model: "claude-3-opus-20240229",
+                    reasoningEffort: "none",
                     thinking: {
                         type: "enabled",
                         budgetTokens: 1.1,
@@ -5300,69 +5219,6 @@ describe("SquadsClient", () => {
                     maxTokens: 1.1,
                     emotionRecognitionEnabled: true,
                     numFastTurns: 1.1,
-                },
-                voice: {
-                    provider: "azure",
-                    cachingEnabled: true,
-                    voiceId: "andrew",
-                    chunkPlan: {
-                        enabled: true,
-                        minCharacters: 30,
-                        punctuationBoundaries: [
-                            "\u3002",
-                            "\uFF0C",
-                            ".",
-                            "!",
-                            "?",
-                            ";",
-                            "\u060C",
-                            "\u06D4",
-                            "\u0964",
-                            "\u0965",
-                            "|",
-                            "||",
-                            ",",
-                            ":",
-                        ],
-                        formatPlan: {
-                            enabled: true,
-                            numberToDigitsCutoff: 2025,
-                        },
-                    },
-                    speed: 1.1,
-                    fallbackPlan: {
-                        voices: [
-                            {
-                                provider: "azure",
-                                cachingEnabled: true,
-                                voiceId: "andrew",
-                                chunkPlan: {
-                                    enabled: true,
-                                    minCharacters: 30,
-                                    punctuationBoundaries: [
-                                        "\u3002",
-                                        "\uFF0C",
-                                        ".",
-                                        "!",
-                                        "?",
-                                        ";",
-                                        "\u060C",
-                                        "\u06D4",
-                                        "\u0964",
-                                        "\u0965",
-                                        "|",
-                                        "||",
-                                        ",",
-                                        ":",
-                                    ],
-                                    formatPlan: {
-                                        enabled: true,
-                                        numberToDigitsCutoff: 2025,
-                                    },
-                                },
-                            },
-                        ],
-                    },
                 },
                 firstMessage: "Hello! How can I help you today?",
                 firstMessageInterruptionsEnabled: true,
@@ -5411,6 +5267,7 @@ describe("SquadsClient", () => {
                     promptName: "promptName",
                     promptVersion: 1.1,
                     traceName: "traceName",
+                    environment: "environment",
                     tags: ["tags"],
                     metadata: {
                         key: "value",
@@ -5441,9 +5298,6 @@ describe("SquadsClient", () => {
                                     credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                     url: "url",
                                     backoffPlan: {
-                                        type: {
-                                            key: "value",
-                                        },
                                         maxRetries: 0,
                                         baseDelaySeconds: 1,
                                         excludedStatusCodes: [
@@ -5471,12 +5325,108 @@ describe("SquadsClient", () => {
                                                 },
                                             },
                                         ],
+                                        message:
+                                            "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                     },
                                 },
                             },
                         ],
                     },
                 ],
+                voice: {
+                    provider: "assembly-ai",
+                    cachingEnabled: true,
+                    voiceId: "voiceId",
+                    model: "assemblyai-tts-1-1",
+                    language: "en",
+                    chunkPlan: {
+                        enabled: true,
+                        minCharacters: 30,
+                        punctuationBoundaries: [
+                            "\u3002",
+                            "\uFF0C",
+                            ".",
+                            "!",
+                            "?",
+                            ";",
+                            "\u060C",
+                            "\u06D4",
+                            "\u0964",
+                            "\u0965",
+                            "|",
+                            "||",
+                            ",",
+                            ":",
+                        ],
+                        formatPlan: {
+                            enabled: true,
+                            numberToDigitsCutoff: 2025,
+                        },
+                    },
+                    fallbackPlan: {
+                        voices: [
+                            {
+                                provider: "assembly-ai",
+                                cachingEnabled: true,
+                                chunkPlan: {
+                                    enabled: true,
+                                    minCharacters: 30,
+                                    punctuationBoundaries: [
+                                        "\u3002",
+                                        "\uFF0C",
+                                        ".",
+                                        "!",
+                                        "?",
+                                        ";",
+                                        "\u060C",
+                                        "\u06D4",
+                                        "\u0964",
+                                        "\u0965",
+                                        "|",
+                                        "||",
+                                        ",",
+                                        ":",
+                                    ],
+                                    formatPlan: {
+                                        enabled: true,
+                                        numberToDigitsCutoff: 2025,
+                                    },
+                                },
+                            },
+                        ],
+                    },
+                },
+                transcriber: {
+                    provider: "assembly-ai",
+                    language: "multi",
+                    confidenceThreshold: 0.4,
+                    formatTurns: true,
+                    endOfTurnConfidenceThreshold: 0.7,
+                    minEndOfTurnSilenceWhenConfident: 160,
+                    maxTurnSilence: 400,
+                    vadAssistedEndpointingEnabled: true,
+                    mode: "max_accuracy",
+                    prompt: "prompt",
+                    agentContext: "agentContext",
+                    agentContextAutoUpdateEnabled: true,
+                    languageCodes: ["en"],
+                    speechModel: "universal-streaming-english",
+                    keytermsPrompt: ["keytermsPrompt"],
+                    disablePartialTranscripts: true,
+                    fallbackPlan: {
+                        transcribers: [
+                            {
+                                provider: "assembly-ai",
+                                confidenceThreshold: 0.4,
+                                formatTurns: true,
+                                endOfTurnConfidenceThreshold: 0.7,
+                                minEndOfTurnSilenceWhenConfident: 160,
+                                maxTurnSilence: 400,
+                                vadAssistedEndpointingEnabled: true,
+                            },
+                        ],
+                    },
+                },
                 "tools:append": [
                     {
                         type: "apiRequest",
@@ -5491,9 +5441,6 @@ describe("SquadsClient", () => {
                         credentialId: "550e8400-e29b-41d4-a716-446655440000",
                         url: "url",
                         backoffPlan: {
-                            type: {
-                                key: "value",
-                            },
                             maxRetries: 0,
                             baseDelaySeconds: 1,
                             excludedStatusCodes: [
@@ -5521,6 +5468,8 @@ describe("SquadsClient", () => {
                                     },
                                 },
                             ],
+                            message:
+                                "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                         },
                     },
                 ],
@@ -5539,9 +5488,8 @@ describe("SquadsClient", () => {
                         message:
                             "For quality purposes, this call may be recorded. Please stay on the line if you agree or end the call if you do not consent.",
                         voice: {
-                            provider: "azure",
+                            provider: "assembly-ai",
                             cachingEnabled: true,
-                            voiceId: "andrew",
                             chunkPlan: {
                                 enabled: true,
                                 minCharacters: 30,
@@ -5569,9 +5517,8 @@ describe("SquadsClient", () => {
                             fallbackPlan: {
                                 voices: [
                                     {
-                                        provider: "azure",
+                                        provider: "assembly-ai",
                                         cachingEnabled: true,
-                                        voiceId: "andrew",
                                         chunkPlan: {
                                             enabled: true,
                                             minCharacters: 30,
@@ -5607,6 +5554,9 @@ describe("SquadsClient", () => {
                     key: "value",
                 },
                 backgroundSpeechDenoisingPlan: {
+                    smartDenoisingPlan: {
+                        intensity: 100,
+                    },
                     fourierDenoisingPlan: {
                         mediaDetectionEnabled: true,
                         staticThreshold: -35,
@@ -5620,6 +5570,7 @@ describe("SquadsClient", () => {
                     recordingFormat: "wav;l16",
                     recordingUseCustomStorageEnabled: true,
                     videoRecordingEnabled: false,
+                    videoRecordingResolution: "720p",
                     fullMessageHistoryEnabled: false,
                     pcapEnabled: true,
                     pcapS3PathPrefix: "/pcaps",
@@ -5671,6 +5622,7 @@ describe("SquadsClient", () => {
                         },
                     ],
                     loggingPath: "loggingPath",
+                    callReportPath: "callReportPath",
                 },
                 startSpeakingPlan: {
                     waitSeconds: 0.4,
@@ -5759,9 +5711,6 @@ describe("SquadsClient", () => {
                         key: "value",
                     },
                     backoffPlan: {
-                        type: {
-                            key: "value",
-                        },
                         maxRetries: 0,
                         baseDelaySeconds: 1,
                         excludedStatusCodes: [
@@ -5781,9 +5730,11 @@ describe("SquadsClient", () => {
                     },
                 },
                 keypadInputPlan: {
+                    variableName: "variableName",
                     enabled: true,
                     timeoutSeconds: 1.1,
                     delimiters: "#",
+                    triggerResponseEnabled: true,
                 },
             },
             id: "id",
@@ -5850,7 +5801,6 @@ describe("SquadsClient", () => {
                                     credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                     url: "url",
                                     backoffPlan: {
-                                        type: { key: "value" },
                                         maxRetries: 0,
                                         baseDelaySeconds: 1,
                                         excludedStatusCodes: [
@@ -5868,6 +5818,8 @@ describe("SquadsClient", () => {
                                                 target: { position: -1 },
                                             },
                                         ],
+                                        message:
+                                            "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                     },
                                 },
                             ],
@@ -5878,7 +5830,6 @@ describe("SquadsClient", () => {
                                     credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                     staticIpAddressesEnabled: false,
                                     backoffPlan: {
-                                        type: { key: "value" },
                                         maxRetries: 0,
                                         baseDelaySeconds: 1,
                                         excludedStatusCodes: [
@@ -5893,9 +5844,8 @@ describe("SquadsClient", () => {
                             model: "claude-3-opus-20240229",
                         },
                         voice: {
-                            provider: "azure",
+                            provider: "assembly-ai",
                             cachingEnabled: true,
-                            voiceId: "andrew",
                             chunkPlan: {
                                 enabled: true,
                                 minCharacters: 30,
@@ -5920,9 +5870,8 @@ describe("SquadsClient", () => {
                             fallbackPlan: {
                                 voices: [
                                     {
-                                        provider: "azure",
+                                        provider: "assembly-ai",
                                         cachingEnabled: true,
-                                        voiceId: "andrew",
                                         chunkPlan: {
                                             enabled: true,
                                             minCharacters: 30,
@@ -5996,7 +5945,6 @@ describe("SquadsClient", () => {
                                             credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                             url: "url",
                                             backoffPlan: {
-                                                type: { key: "value" },
                                                 maxRetries: 0,
                                                 baseDelaySeconds: 1,
                                                 excludedStatusCodes: [
@@ -6014,6 +5962,8 @@ describe("SquadsClient", () => {
                                                         target: { position: -1 },
                                                     },
                                                 ],
+                                                message:
+                                                    "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                             },
                                         },
                                     },
@@ -6026,9 +5976,8 @@ describe("SquadsClient", () => {
                                 message:
                                     "For quality purposes, this call may be recorded. Please stay on the line if you agree or end the call if you do not consent.",
                                 voice: {
-                                    provider: "azure",
+                                    provider: "assembly-ai",
                                     cachingEnabled: true,
-                                    voiceId: "andrew",
                                     chunkPlan: {
                                         enabled: true,
                                         minCharacters: 30,
@@ -6053,9 +6002,8 @@ describe("SquadsClient", () => {
                                     fallbackPlan: {
                                         voices: [
                                             {
-                                                provider: "azure",
+                                                provider: "assembly-ai",
                                                 cachingEnabled: true,
-                                                voiceId: "andrew",
                                                 chunkPlan: {
                                                     enabled: true,
                                                     minCharacters: 30,
@@ -6085,6 +6033,7 @@ describe("SquadsClient", () => {
                             },
                         },
                         backgroundSpeechDenoisingPlan: {
+                            smartDenoisingPlan: { intensity: 100 },
                             fourierDenoisingPlan: {
                                 mediaDetectionEnabled: true,
                                 staticThreshold: -35,
@@ -6188,7 +6137,6 @@ describe("SquadsClient", () => {
                             credentialId: "550e8400-e29b-41d4-a716-446655440000",
                             staticIpAddressesEnabled: false,
                             backoffPlan: {
-                                type: { key: "value" },
                                 maxRetries: 0,
                                 baseDelaySeconds: 1,
                                 excludedStatusCodes: [
@@ -6201,6 +6149,186 @@ describe("SquadsClient", () => {
                         },
                     },
                     assistantOverrides: {
+                        model: {
+                            provider: "anthropic",
+                            tools: [
+                                {
+                                    type: "apiRequest",
+                                    messages: [{ type: "request-start", blocking: false }],
+                                    method: "POST",
+                                    timeoutSeconds: 20,
+                                    credentialId: "550e8400-e29b-41d4-a716-446655440000",
+                                    url: "url",
+                                    backoffPlan: {
+                                        maxRetries: 0,
+                                        baseDelaySeconds: 1,
+                                        excludedStatusCodes: [
+                                            { key: "value" },
+                                            { key: "value" },
+                                            { key: "value" },
+                                            { key: "value" },
+                                        ],
+                                    },
+                                    rejectionPlan: {
+                                        conditions: [
+                                            {
+                                                type: "regex",
+                                                regex: "\\\\b(cancel|stop|wait)\\\\b - Matches whole words",
+                                                target: { position: -1 },
+                                            },
+                                        ],
+                                        message:
+                                            "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
+                                    },
+                                },
+                            ],
+                            knowledgeBase: {
+                                provider: "custom-knowledge-base",
+                                server: {
+                                    timeoutSeconds: 20,
+                                    credentialId: "550e8400-e29b-41d4-a716-446655440000",
+                                    staticIpAddressesEnabled: false,
+                                    backoffPlan: {
+                                        maxRetries: 0,
+                                        baseDelaySeconds: 1,
+                                        excludedStatusCodes: [
+                                            { key: "value" },
+                                            { key: "value" },
+                                            { key: "value" },
+                                            { key: "value" },
+                                        ],
+                                    },
+                                },
+                            },
+                            model: "claude-3-opus-20240229",
+                        },
+                        firstMessage: "Hello! How can I help you today?",
+                        clientMessages: [
+                            "conversation-update",
+                            "function-call",
+                            "hang",
+                            "model-output",
+                            "speech-update",
+                            "status-update",
+                            "transfer-update",
+                            "transcript",
+                            "tool-calls",
+                            "user-interrupted",
+                            "voice-input",
+                            "workflow.node.started",
+                            "assistant.started",
+                        ],
+                        serverMessages: [
+                            "conversation-update",
+                            "end-of-call-report",
+                            "function-call",
+                            "hang",
+                            "speech-update",
+                            "status-update",
+                            "tool-calls",
+                            "transfer-destination-request",
+                            "handoff-destination-request",
+                            "user-interrupted",
+                            "assistant.started",
+                        ],
+                        maxDurationSeconds: 600,
+                        backgroundSound: "https://example.com/my-sound.mp3",
+                        modelOutputInMessagesEnabled: false,
+                        transportConfigurations: [{ provider: "twilio", timeout: 60, record: false }],
+                        credentials: [{ provider: "11labs", apiKey: "apiKey" }],
+                        hooks: [
+                            {
+                                on: "call.ending",
+                                do: [
+                                    {
+                                        type: "tool",
+                                        tool: {
+                                            type: "apiRequest",
+                                            messages: [{ type: "request-start", blocking: false }],
+                                            method: "POST",
+                                            timeoutSeconds: 20,
+                                            credentialId: "550e8400-e29b-41d4-a716-446655440000",
+                                            url: "url",
+                                            backoffPlan: {
+                                                maxRetries: 0,
+                                                baseDelaySeconds: 1,
+                                                excludedStatusCodes: [
+                                                    { key: "value" },
+                                                    { key: "value" },
+                                                    { key: "value" },
+                                                    { key: "value" },
+                                                ],
+                                            },
+                                            rejectionPlan: {
+                                                conditions: [
+                                                    {
+                                                        type: "regex",
+                                                        regex: "\\\\b(cancel|stop|wait)\\\\b - Matches whole words",
+                                                        target: { position: -1 },
+                                                    },
+                                                ],
+                                                message:
+                                                    "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
+                                            },
+                                        },
+                                    },
+                                ],
+                            },
+                        ],
+                        voice: {
+                            provider: "assembly-ai",
+                            cachingEnabled: true,
+                            chunkPlan: {
+                                enabled: true,
+                                minCharacters: 30,
+                                punctuationBoundaries: [
+                                    "。",
+                                    "，",
+                                    ".",
+                                    "!",
+                                    "?",
+                                    ";",
+                                    "،",
+                                    "۔",
+                                    "।",
+                                    "॥",
+                                    "|",
+                                    "||",
+                                    ",",
+                                    ":",
+                                ],
+                                formatPlan: { enabled: true, numberToDigitsCutoff: 2025 },
+                            },
+                            fallbackPlan: {
+                                voices: [
+                                    {
+                                        provider: "assembly-ai",
+                                        cachingEnabled: true,
+                                        chunkPlan: {
+                                            enabled: true,
+                                            minCharacters: 30,
+                                            punctuationBoundaries: [
+                                                "。",
+                                                "，",
+                                                ".",
+                                                "!",
+                                                "?",
+                                                ";",
+                                                "،",
+                                                "۔",
+                                                "।",
+                                                "॥",
+                                                "|",
+                                                "||",
+                                                ",",
+                                                ":",
+                                            ],
+                                            formatPlan: { enabled: true, numberToDigitsCutoff: 2025 },
+                                        },
+                                    },
+                                ],
+                            },
+                        },
                         transcriber: {
                             provider: "assembly-ai",
                             confidenceThreshold: 0.4,
@@ -6223,187 +6351,6 @@ describe("SquadsClient", () => {
                                 ],
                             },
                         },
-                        model: {
-                            provider: "anthropic",
-                            tools: [
-                                {
-                                    type: "apiRequest",
-                                    messages: [{ type: "request-start", blocking: false }],
-                                    method: "POST",
-                                    timeoutSeconds: 20,
-                                    credentialId: "550e8400-e29b-41d4-a716-446655440000",
-                                    url: "url",
-                                    backoffPlan: {
-                                        type: { key: "value" },
-                                        maxRetries: 0,
-                                        baseDelaySeconds: 1,
-                                        excludedStatusCodes: [
-                                            { key: "value" },
-                                            { key: "value" },
-                                            { key: "value" },
-                                            { key: "value" },
-                                        ],
-                                    },
-                                    rejectionPlan: {
-                                        conditions: [
-                                            {
-                                                type: "regex",
-                                                regex: "\\\\b(cancel|stop|wait)\\\\b - Matches whole words",
-                                                target: { position: -1 },
-                                            },
-                                        ],
-                                    },
-                                },
-                            ],
-                            knowledgeBase: {
-                                provider: "custom-knowledge-base",
-                                server: {
-                                    timeoutSeconds: 20,
-                                    credentialId: "550e8400-e29b-41d4-a716-446655440000",
-                                    staticIpAddressesEnabled: false,
-                                    backoffPlan: {
-                                        type: { key: "value" },
-                                        maxRetries: 0,
-                                        baseDelaySeconds: 1,
-                                        excludedStatusCodes: [
-                                            { key: "value" },
-                                            { key: "value" },
-                                            { key: "value" },
-                                            { key: "value" },
-                                        ],
-                                    },
-                                },
-                            },
-                            model: "claude-3-opus-20240229",
-                        },
-                        voice: {
-                            provider: "azure",
-                            cachingEnabled: true,
-                            voiceId: "andrew",
-                            chunkPlan: {
-                                enabled: true,
-                                minCharacters: 30,
-                                punctuationBoundaries: [
-                                    "。",
-                                    "，",
-                                    ".",
-                                    "!",
-                                    "?",
-                                    ";",
-                                    "،",
-                                    "۔",
-                                    "।",
-                                    "॥",
-                                    "|",
-                                    "||",
-                                    ",",
-                                    ":",
-                                ],
-                                formatPlan: { enabled: true, numberToDigitsCutoff: 2025 },
-                            },
-                            fallbackPlan: {
-                                voices: [
-                                    {
-                                        provider: "azure",
-                                        cachingEnabled: true,
-                                        voiceId: "andrew",
-                                        chunkPlan: {
-                                            enabled: true,
-                                            minCharacters: 30,
-                                            punctuationBoundaries: [
-                                                "。",
-                                                "，",
-                                                ".",
-                                                "!",
-                                                "?",
-                                                ";",
-                                                "،",
-                                                "۔",
-                                                "।",
-                                                "॥",
-                                                "|",
-                                                "||",
-                                                ",",
-                                                ":",
-                                            ],
-                                            formatPlan: { enabled: true, numberToDigitsCutoff: 2025 },
-                                        },
-                                    },
-                                ],
-                            },
-                        },
-                        firstMessage: "Hello! How can I help you today?",
-                        clientMessages: [
-                            "conversation-update",
-                            "function-call",
-                            "hang",
-                            "model-output",
-                            "speech-update",
-                            "status-update",
-                            "transfer-update",
-                            "transcript",
-                            "tool-calls",
-                            "user-interrupted",
-                            "voice-input",
-                            "workflow.node.started",
-                            "assistant.started",
-                        ],
-                        serverMessages: [
-                            "conversation-update",
-                            "end-of-call-report",
-                            "function-call",
-                            "hang",
-                            "speech-update",
-                            "status-update",
-                            "tool-calls",
-                            "transfer-destination-request",
-                            "handoff-destination-request",
-                            "user-interrupted",
-                            "assistant.started",
-                        ],
-                        maxDurationSeconds: 600,
-                        backgroundSound: "https://example.com/my-sound.mp3",
-                        modelOutputInMessagesEnabled: false,
-                        transportConfigurations: [{ provider: "twilio", timeout: 60, record: false }],
-                        credentials: [{ provider: "11labs", apiKey: "apiKey" }],
-                        hooks: [
-                            {
-                                on: "call.ending",
-                                do: [
-                                    {
-                                        type: "tool",
-                                        tool: {
-                                            type: "apiRequest",
-                                            messages: [{ type: "request-start", blocking: false }],
-                                            method: "POST",
-                                            timeoutSeconds: 20,
-                                            credentialId: "550e8400-e29b-41d4-a716-446655440000",
-                                            url: "url",
-                                            backoffPlan: {
-                                                type: { key: "value" },
-                                                maxRetries: 0,
-                                                baseDelaySeconds: 1,
-                                                excludedStatusCodes: [
-                                                    { key: "value" },
-                                                    { key: "value" },
-                                                    { key: "value" },
-                                                    { key: "value" },
-                                                ],
-                                            },
-                                            rejectionPlan: {
-                                                conditions: [
-                                                    {
-                                                        type: "regex",
-                                                        regex: "\\\\b(cancel|stop|wait)\\\\b - Matches whole words",
-                                                        target: { position: -1 },
-                                                    },
-                                                ],
-                                            },
-                                        },
-                                    },
-                                ],
-                            },
-                        ],
                         "tools:append": [
                             {
                                 type: "apiRequest",
@@ -6413,7 +6360,6 @@ describe("SquadsClient", () => {
                                 credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                 url: "url",
                                 backoffPlan: {
-                                    type: { key: "value" },
                                     maxRetries: 0,
                                     baseDelaySeconds: 1,
                                     excludedStatusCodes: [
@@ -6431,6 +6377,8 @@ describe("SquadsClient", () => {
                                             target: { position: -1 },
                                         },
                                     ],
+                                    message:
+                                        "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                 },
                             },
                         ],
@@ -6440,9 +6388,8 @@ describe("SquadsClient", () => {
                                 message:
                                     "For quality purposes, this call may be recorded. Please stay on the line if you agree or end the call if you do not consent.",
                                 voice: {
-                                    provider: "azure",
+                                    provider: "assembly-ai",
                                     cachingEnabled: true,
-                                    voiceId: "andrew",
                                     chunkPlan: {
                                         enabled: true,
                                         minCharacters: 30,
@@ -6467,9 +6414,8 @@ describe("SquadsClient", () => {
                                     fallbackPlan: {
                                         voices: [
                                             {
-                                                provider: "azure",
+                                                provider: "assembly-ai",
                                                 cachingEnabled: true,
-                                                voiceId: "andrew",
                                                 chunkPlan: {
                                                     enabled: true,
                                                     minCharacters: 30,
@@ -6499,6 +6445,7 @@ describe("SquadsClient", () => {
                             },
                         },
                         backgroundSpeechDenoisingPlan: {
+                            smartDenoisingPlan: { intensity: 100 },
                             fourierDenoisingPlan: {
                                 mediaDetectionEnabled: true,
                                 staticThreshold: -35,
@@ -6602,7 +6549,6 @@ describe("SquadsClient", () => {
                             credentialId: "550e8400-e29b-41d4-a716-446655440000",
                             staticIpAddressesEnabled: false,
                             backoffPlan: {
-                                type: { key: "value" },
                                 maxRetries: 0,
                                 baseDelaySeconds: 1,
                                 excludedStatusCodes: [
@@ -6617,40 +6563,6 @@ describe("SquadsClient", () => {
                 },
             ],
             membersOverrides: {
-                transcriber: {
-                    provider: "assembly-ai",
-                    language: "multi",
-                    confidenceThreshold: 0.4,
-                    formatTurns: true,
-                    endOfTurnConfidenceThreshold: 0.7,
-                    minEndOfTurnSilenceWhenConfident: 160,
-                    maxTurnSilence: 400,
-                    vadAssistedEndpointingEnabled: true,
-                    mode: "max_accuracy",
-                    prompt: "prompt",
-                    agentContext: "agentContext",
-                    agentContextAutoUpdateEnabled: true,
-                    languageCodes: ["en"],
-                    speechModel: "universal-streaming-english",
-                    realtimeUrl: "realtimeUrl",
-                    wordBoost: ["wordBoost"],
-                    keytermsPrompt: ["keytermsPrompt"],
-                    endUtteranceSilenceThreshold: 1.1,
-                    disablePartialTranscripts: true,
-                    fallbackPlan: {
-                        transcribers: [
-                            {
-                                provider: "assembly-ai",
-                                confidenceThreshold: 0.4,
-                                formatTurns: true,
-                                endOfTurnConfidenceThreshold: 0.7,
-                                minEndOfTurnSilenceWhenConfident: 160,
-                                maxTurnSilence: 400,
-                                vadAssistedEndpointingEnabled: true,
-                            },
-                        ],
-                    },
-                },
                 model: {
                     provider: "anthropic",
                     messages: [{ content: null, role: "assistant" }],
@@ -6663,7 +6575,6 @@ describe("SquadsClient", () => {
                             credentialId: "550e8400-e29b-41d4-a716-446655440000",
                             url: "url",
                             backoffPlan: {
-                                type: { key: "value" },
                                 maxRetries: 0,
                                 baseDelaySeconds: 1,
                                 excludedStatusCodes: [
@@ -6681,11 +6592,15 @@ describe("SquadsClient", () => {
                                         target: { position: -1 },
                                     },
                                 ],
+                                message:
+                                    "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                             },
                         },
                     ],
                     toolIds: ["toolIds"],
                     toolRefs: [{ toolId: "toolId", version: "version" }],
+                    skillIds: ["skillIds"],
+                    skillRefs: [{ skillId: "skillId", version: "version" }],
                     knowledgeBase: {
                         provider: "custom-knowledge-base",
                         server: {
@@ -6693,7 +6608,6 @@ describe("SquadsClient", () => {
                             credentialId: "550e8400-e29b-41d4-a716-446655440000",
                             staticIpAddressesEnabled: false,
                             backoffPlan: {
-                                type: { key: "value" },
                                 maxRetries: 0,
                                 baseDelaySeconds: 1,
                                 excludedStatusCodes: [
@@ -6706,68 +6620,12 @@ describe("SquadsClient", () => {
                         },
                     },
                     model: "claude-3-opus-20240229",
+                    reasoningEffort: "none",
                     thinking: { type: "enabled", budgetTokens: 1.1 },
                     temperature: 1.1,
                     maxTokens: 1.1,
                     emotionRecognitionEnabled: true,
                     numFastTurns: 1.1,
-                },
-                voice: {
-                    provider: "azure",
-                    cachingEnabled: true,
-                    voiceId: "andrew",
-                    chunkPlan: {
-                        enabled: true,
-                        minCharacters: 30,
-                        punctuationBoundaries: [
-                            "。",
-                            "，",
-                            ".",
-                            "!",
-                            "?",
-                            ";",
-                            "،",
-                            "۔",
-                            "।",
-                            "॥",
-                            "|",
-                            "||",
-                            ",",
-                            ":",
-                        ],
-                        formatPlan: { enabled: true, numberToDigitsCutoff: 2025 },
-                    },
-                    speed: 1.1,
-                    fallbackPlan: {
-                        voices: [
-                            {
-                                provider: "azure",
-                                cachingEnabled: true,
-                                voiceId: "andrew",
-                                chunkPlan: {
-                                    enabled: true,
-                                    minCharacters: 30,
-                                    punctuationBoundaries: [
-                                        "。",
-                                        "，",
-                                        ".",
-                                        "!",
-                                        "?",
-                                        ";",
-                                        "،",
-                                        "۔",
-                                        "।",
-                                        "॥",
-                                        "|",
-                                        "||",
-                                        ",",
-                                        ":",
-                                    ],
-                                    formatPlan: { enabled: true, numberToDigitsCutoff: 2025 },
-                                },
-                            },
-                        ],
-                    },
                 },
                 firstMessage: "Hello! How can I help you today?",
                 firstMessageInterruptionsEnabled: true,
@@ -6810,6 +6668,7 @@ describe("SquadsClient", () => {
                     promptName: "promptName",
                     promptVersion: 1.1,
                     traceName: "traceName",
+                    environment: "environment",
                     tags: ["tags"],
                     metadata: { key: "value" },
                 },
@@ -6828,7 +6687,6 @@ describe("SquadsClient", () => {
                                     credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                     url: "url",
                                     backoffPlan: {
-                                        type: { key: "value" },
                                         maxRetries: 0,
                                         baseDelaySeconds: 1,
                                         excludedStatusCodes: [
@@ -6846,12 +6704,102 @@ describe("SquadsClient", () => {
                                                 target: { position: -1 },
                                             },
                                         ],
+                                        message:
+                                            "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                     },
                                 },
                             },
                         ],
                     },
                 ],
+                voice: {
+                    provider: "assembly-ai",
+                    cachingEnabled: true,
+                    voiceId: "voiceId",
+                    model: "assemblyai-tts-1-1",
+                    language: "en",
+                    chunkPlan: {
+                        enabled: true,
+                        minCharacters: 30,
+                        punctuationBoundaries: [
+                            "。",
+                            "，",
+                            ".",
+                            "!",
+                            "?",
+                            ";",
+                            "،",
+                            "۔",
+                            "।",
+                            "॥",
+                            "|",
+                            "||",
+                            ",",
+                            ":",
+                        ],
+                        formatPlan: { enabled: true, numberToDigitsCutoff: 2025 },
+                    },
+                    fallbackPlan: {
+                        voices: [
+                            {
+                                provider: "assembly-ai",
+                                cachingEnabled: true,
+                                chunkPlan: {
+                                    enabled: true,
+                                    minCharacters: 30,
+                                    punctuationBoundaries: [
+                                        "。",
+                                        "，",
+                                        ".",
+                                        "!",
+                                        "?",
+                                        ";",
+                                        "،",
+                                        "۔",
+                                        "।",
+                                        "॥",
+                                        "|",
+                                        "||",
+                                        ",",
+                                        ":",
+                                    ],
+                                    formatPlan: { enabled: true, numberToDigitsCutoff: 2025 },
+                                },
+                            },
+                        ],
+                    },
+                },
+                transcriber: {
+                    provider: "assembly-ai",
+                    language: "multi",
+                    confidenceThreshold: 0.4,
+                    formatTurns: true,
+                    endOfTurnConfidenceThreshold: 0.7,
+                    minEndOfTurnSilenceWhenConfident: 160,
+                    maxTurnSilence: 400,
+                    vadAssistedEndpointingEnabled: true,
+                    mode: "max_accuracy",
+                    prompt: "prompt",
+                    agentContext: "agentContext",
+                    agentContextAutoUpdateEnabled: true,
+                    languageCodes: ["en"],
+                    speechModel: "universal-streaming-english",
+                    keytermsPrompt: ["keytermsPrompt"],
+                    disablePartialTranscripts: true,
+                    fallbackPlan: {
+                        transcribers: [
+                            {
+                                provider: "assembly-ai",
+                                confidenceThreshold: 0.4,
+                                formatTurns: true,
+                                endOfTurnConfidenceThreshold: 0.7,
+                                minEndOfTurnSilenceWhenConfident: 160,
+                                maxTurnSilence: 400,
+                                vadAssistedEndpointingEnabled: true,
+                            },
+                        ],
+                    },
+                },
                 "tools:append": [
                     {
                         type: "apiRequest",
@@ -6861,7 +6809,6 @@ describe("SquadsClient", () => {
                         credentialId: "550e8400-e29b-41d4-a716-446655440000",
                         url: "url",
                         backoffPlan: {
-                            type: { key: "value" },
                             maxRetries: 0,
                             baseDelaySeconds: 1,
                             excludedStatusCodes: [
@@ -6879,6 +6826,8 @@ describe("SquadsClient", () => {
                                     target: { position: -1 },
                                 },
                             ],
+                            message:
+                                "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                         },
                     },
                 ],
@@ -6895,9 +6844,8 @@ describe("SquadsClient", () => {
                         message:
                             "For quality purposes, this call may be recorded. Please stay on the line if you agree or end the call if you do not consent.",
                         voice: {
-                            provider: "azure",
+                            provider: "assembly-ai",
                             cachingEnabled: true,
-                            voiceId: "andrew",
                             chunkPlan: {
                                 enabled: true,
                                 minCharacters: 30,
@@ -6922,9 +6870,8 @@ describe("SquadsClient", () => {
                             fallbackPlan: {
                                 voices: [
                                     {
-                                        provider: "azure",
+                                        provider: "assembly-ai",
                                         cachingEnabled: true,
-                                        voiceId: "andrew",
                                         chunkPlan: {
                                             enabled: true,
                                             minCharacters: 30,
@@ -6955,6 +6902,7 @@ describe("SquadsClient", () => {
                 },
                 metadata: { key: "value" },
                 backgroundSpeechDenoisingPlan: {
+                    smartDenoisingPlan: { intensity: 100 },
                     fourierDenoisingPlan: {
                         mediaDetectionEnabled: true,
                         staticThreshold: -35,
@@ -6968,6 +6916,7 @@ describe("SquadsClient", () => {
                     recordingFormat: "wav;l16",
                     recordingUseCustomStorageEnabled: true,
                     videoRecordingEnabled: false,
+                    videoRecordingResolution: "720p",
                     fullMessageHistoryEnabled: false,
                     pcapEnabled: true,
                     pcapS3PathPrefix: "/pcaps",
@@ -7000,6 +6949,7 @@ describe("SquadsClient", () => {
                         },
                     ],
                     loggingPath: "loggingPath",
+                    callReportPath: "callReportPath",
                 },
                 startSpeakingPlan: {
                     waitSeconds: 0.4,
@@ -7078,13 +7028,18 @@ describe("SquadsClient", () => {
                     url: "url",
                     headers: { key: "value" },
                     backoffPlan: {
-                        type: { key: "value" },
                         maxRetries: 0,
                         baseDelaySeconds: 1,
                         excludedStatusCodes: [{ key: "value" }, { key: "value" }, { key: "value" }, { key: "value" }],
                     },
                 },
-                keypadInputPlan: { enabled: true, timeoutSeconds: 1.1, delimiters: "#" },
+                keypadInputPlan: {
+                    variableName: "variableName",
+                    enabled: true,
+                    timeoutSeconds: 1.1,
+                    delimiters: "#",
+                    triggerResponseEnabled: true,
+                },
             },
             id: "id",
             orgId: "orgId",
@@ -7160,9 +7115,6 @@ describe("SquadsClient", () => {
                                     credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                     url: "url",
                                     backoffPlan: {
-                                        type: {
-                                            key: "value",
-                                        },
                                         maxRetries: 0,
                                         baseDelaySeconds: 1,
                                         excludedStatusCodes: [
@@ -7190,6 +7142,8 @@ describe("SquadsClient", () => {
                                                 },
                                             },
                                         ],
+                                        message:
+                                            "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                     },
                                 },
                             ],
@@ -7200,9 +7154,6 @@ describe("SquadsClient", () => {
                                     credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                     staticIpAddressesEnabled: false,
                                     backoffPlan: {
-                                        type: {
-                                            key: "value",
-                                        },
                                         maxRetries: 0,
                                         baseDelaySeconds: 1,
                                         excludedStatusCodes: [
@@ -7225,9 +7176,8 @@ describe("SquadsClient", () => {
                             model: "claude-3-opus-20240229",
                         },
                         voice: {
-                            provider: "azure",
+                            provider: "assembly-ai",
                             cachingEnabled: true,
-                            voiceId: "andrew",
                             chunkPlan: {
                                 enabled: true,
                                 minCharacters: 30,
@@ -7255,9 +7205,8 @@ describe("SquadsClient", () => {
                             fallbackPlan: {
                                 voices: [
                                     {
-                                        provider: "azure",
+                                        provider: "assembly-ai",
                                         cachingEnabled: true,
-                                        voiceId: "andrew",
                                         chunkPlan: {
                                             enabled: true,
                                             minCharacters: 30,
@@ -7350,9 +7299,6 @@ describe("SquadsClient", () => {
                                             credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                             url: "url",
                                             backoffPlan: {
-                                                type: {
-                                                    key: "value",
-                                                },
                                                 maxRetries: 0,
                                                 baseDelaySeconds: 1,
                                                 excludedStatusCodes: [
@@ -7380,6 +7326,8 @@ describe("SquadsClient", () => {
                                                         },
                                                     },
                                                 ],
+                                                message:
+                                                    "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                             },
                                         },
                                     },
@@ -7392,9 +7340,8 @@ describe("SquadsClient", () => {
                                 message:
                                     "For quality purposes, this call may be recorded. Please stay on the line if you agree or end the call if you do not consent.",
                                 voice: {
-                                    provider: "azure",
+                                    provider: "assembly-ai",
                                     cachingEnabled: true,
-                                    voiceId: "andrew",
                                     chunkPlan: {
                                         enabled: true,
                                         minCharacters: 30,
@@ -7422,9 +7369,8 @@ describe("SquadsClient", () => {
                                     fallbackPlan: {
                                         voices: [
                                             {
-                                                provider: "azure",
+                                                provider: "assembly-ai",
                                                 cachingEnabled: true,
-                                                voiceId: "andrew",
                                                 chunkPlan: {
                                                     enabled: true,
                                                     minCharacters: 30,
@@ -7457,6 +7403,9 @@ describe("SquadsClient", () => {
                             },
                         },
                         backgroundSpeechDenoisingPlan: {
+                            smartDenoisingPlan: {
+                                intensity: 100,
+                            },
                             fourierDenoisingPlan: {
                                 mediaDetectionEnabled: true,
                                 staticThreshold: -35,
@@ -7574,9 +7523,6 @@ describe("SquadsClient", () => {
                             credentialId: "550e8400-e29b-41d4-a716-446655440000",
                             staticIpAddressesEnabled: false,
                             backoffPlan: {
-                                type: {
-                                    key: "value",
-                                },
                                 maxRetries: 0,
                                 baseDelaySeconds: 1,
                                 excludedStatusCodes: [
@@ -7597,28 +7543,6 @@ describe("SquadsClient", () => {
                         },
                     },
                     assistantOverrides: {
-                        transcriber: {
-                            provider: "assembly-ai",
-                            confidenceThreshold: 0.4,
-                            formatTurns: true,
-                            endOfTurnConfidenceThreshold: 0.7,
-                            minEndOfTurnSilenceWhenConfident: 160,
-                            maxTurnSilence: 400,
-                            vadAssistedEndpointingEnabled: true,
-                            fallbackPlan: {
-                                transcribers: [
-                                    {
-                                        provider: "assembly-ai",
-                                        confidenceThreshold: 0.4,
-                                        formatTurns: true,
-                                        endOfTurnConfidenceThreshold: 0.7,
-                                        minEndOfTurnSilenceWhenConfident: 160,
-                                        maxTurnSilence: 400,
-                                        vadAssistedEndpointingEnabled: true,
-                                    },
-                                ],
-                            },
-                        },
                         model: {
                             provider: "anthropic",
                             tools: [
@@ -7635,9 +7559,6 @@ describe("SquadsClient", () => {
                                     credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                     url: "url",
                                     backoffPlan: {
-                                        type: {
-                                            key: "value",
-                                        },
                                         maxRetries: 0,
                                         baseDelaySeconds: 1,
                                         excludedStatusCodes: [
@@ -7665,6 +7586,8 @@ describe("SquadsClient", () => {
                                                 },
                                             },
                                         ],
+                                        message:
+                                            "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                     },
                                 },
                             ],
@@ -7675,9 +7598,6 @@ describe("SquadsClient", () => {
                                     credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                     staticIpAddressesEnabled: false,
                                     backoffPlan: {
-                                        type: {
-                                            key: "value",
-                                        },
                                         maxRetries: 0,
                                         baseDelaySeconds: 1,
                                         excludedStatusCodes: [
@@ -7698,68 +7618,6 @@ describe("SquadsClient", () => {
                                 },
                             },
                             model: "claude-3-opus-20240229",
-                        },
-                        voice: {
-                            provider: "azure",
-                            cachingEnabled: true,
-                            voiceId: "andrew",
-                            chunkPlan: {
-                                enabled: true,
-                                minCharacters: 30,
-                                punctuationBoundaries: [
-                                    "\u3002",
-                                    "\uFF0C",
-                                    ".",
-                                    "!",
-                                    "?",
-                                    ";",
-                                    "\u060C",
-                                    "\u06D4",
-                                    "\u0964",
-                                    "\u0965",
-                                    "|",
-                                    "||",
-                                    ",",
-                                    ":",
-                                ],
-                                formatPlan: {
-                                    enabled: true,
-                                    numberToDigitsCutoff: 2025,
-                                },
-                            },
-                            fallbackPlan: {
-                                voices: [
-                                    {
-                                        provider: "azure",
-                                        cachingEnabled: true,
-                                        voiceId: "andrew",
-                                        chunkPlan: {
-                                            enabled: true,
-                                            minCharacters: 30,
-                                            punctuationBoundaries: [
-                                                "\u3002",
-                                                "\uFF0C",
-                                                ".",
-                                                "!",
-                                                "?",
-                                                ";",
-                                                "\u060C",
-                                                "\u06D4",
-                                                "\u0964",
-                                                "\u0965",
-                                                "|",
-                                                "||",
-                                                ",",
-                                                ":",
-                                            ],
-                                            formatPlan: {
-                                                enabled: true,
-                                                numberToDigitsCutoff: 2025,
-                                            },
-                                        },
-                                    },
-                                ],
-                            },
                         },
                         firstMessage: "Hello! How can I help you today?",
                         clientMessages: [
@@ -7825,9 +7683,6 @@ describe("SquadsClient", () => {
                                             credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                             url: "url",
                                             backoffPlan: {
-                                                type: {
-                                                    key: "value",
-                                                },
                                                 maxRetries: 0,
                                                 baseDelaySeconds: 1,
                                                 excludedStatusCodes: [
@@ -7855,12 +7710,96 @@ describe("SquadsClient", () => {
                                                         },
                                                     },
                                                 ],
+                                                message:
+                                                    "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                             },
                                         },
                                     },
                                 ],
                             },
                         ],
+                        voice: {
+                            provider: "assembly-ai",
+                            cachingEnabled: true,
+                            chunkPlan: {
+                                enabled: true,
+                                minCharacters: 30,
+                                punctuationBoundaries: [
+                                    "\u3002",
+                                    "\uFF0C",
+                                    ".",
+                                    "!",
+                                    "?",
+                                    ";",
+                                    "\u060C",
+                                    "\u06D4",
+                                    "\u0964",
+                                    "\u0965",
+                                    "|",
+                                    "||",
+                                    ",",
+                                    ":",
+                                ],
+                                formatPlan: {
+                                    enabled: true,
+                                    numberToDigitsCutoff: 2025,
+                                },
+                            },
+                            fallbackPlan: {
+                                voices: [
+                                    {
+                                        provider: "assembly-ai",
+                                        cachingEnabled: true,
+                                        chunkPlan: {
+                                            enabled: true,
+                                            minCharacters: 30,
+                                            punctuationBoundaries: [
+                                                "\u3002",
+                                                "\uFF0C",
+                                                ".",
+                                                "!",
+                                                "?",
+                                                ";",
+                                                "\u060C",
+                                                "\u06D4",
+                                                "\u0964",
+                                                "\u0965",
+                                                "|",
+                                                "||",
+                                                ",",
+                                                ":",
+                                            ],
+                                            formatPlan: {
+                                                enabled: true,
+                                                numberToDigitsCutoff: 2025,
+                                            },
+                                        },
+                                    },
+                                ],
+                            },
+                        },
+                        transcriber: {
+                            provider: "assembly-ai",
+                            confidenceThreshold: 0.4,
+                            formatTurns: true,
+                            endOfTurnConfidenceThreshold: 0.7,
+                            minEndOfTurnSilenceWhenConfident: 160,
+                            maxTurnSilence: 400,
+                            vadAssistedEndpointingEnabled: true,
+                            fallbackPlan: {
+                                transcribers: [
+                                    {
+                                        provider: "assembly-ai",
+                                        confidenceThreshold: 0.4,
+                                        formatTurns: true,
+                                        endOfTurnConfidenceThreshold: 0.7,
+                                        minEndOfTurnSilenceWhenConfident: 160,
+                                        maxTurnSilence: 400,
+                                        vadAssistedEndpointingEnabled: true,
+                                    },
+                                ],
+                            },
+                        },
                         "tools:append": [
                             {
                                 type: "apiRequest",
@@ -7875,9 +7814,6 @@ describe("SquadsClient", () => {
                                 credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                 url: "url",
                                 backoffPlan: {
-                                    type: {
-                                        key: "value",
-                                    },
                                     maxRetries: 0,
                                     baseDelaySeconds: 1,
                                     excludedStatusCodes: [
@@ -7905,6 +7841,8 @@ describe("SquadsClient", () => {
                                             },
                                         },
                                     ],
+                                    message:
+                                        "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                 },
                             },
                         ],
@@ -7914,9 +7852,8 @@ describe("SquadsClient", () => {
                                 message:
                                     "For quality purposes, this call may be recorded. Please stay on the line if you agree or end the call if you do not consent.",
                                 voice: {
-                                    provider: "azure",
+                                    provider: "assembly-ai",
                                     cachingEnabled: true,
-                                    voiceId: "andrew",
                                     chunkPlan: {
                                         enabled: true,
                                         minCharacters: 30,
@@ -7944,9 +7881,8 @@ describe("SquadsClient", () => {
                                     fallbackPlan: {
                                         voices: [
                                             {
-                                                provider: "azure",
+                                                provider: "assembly-ai",
                                                 cachingEnabled: true,
-                                                voiceId: "andrew",
                                                 chunkPlan: {
                                                     enabled: true,
                                                     minCharacters: 30,
@@ -7979,6 +7915,9 @@ describe("SquadsClient", () => {
                             },
                         },
                         backgroundSpeechDenoisingPlan: {
+                            smartDenoisingPlan: {
+                                intensity: 100,
+                            },
                             fourierDenoisingPlan: {
                                 mediaDetectionEnabled: true,
                                 staticThreshold: -35,
@@ -8096,9 +8035,6 @@ describe("SquadsClient", () => {
                             credentialId: "550e8400-e29b-41d4-a716-446655440000",
                             staticIpAddressesEnabled: false,
                             backoffPlan: {
-                                type: {
-                                    key: "value",
-                                },
                                 maxRetries: 0,
                                 baseDelaySeconds: 1,
                                 excludedStatusCodes: [
@@ -8121,40 +8057,6 @@ describe("SquadsClient", () => {
                 },
             ],
             membersOverrides: {
-                transcriber: {
-                    provider: "assembly-ai",
-                    language: "multi",
-                    confidenceThreshold: 0.4,
-                    formatTurns: true,
-                    endOfTurnConfidenceThreshold: 0.7,
-                    minEndOfTurnSilenceWhenConfident: 160,
-                    maxTurnSilence: 400,
-                    vadAssistedEndpointingEnabled: true,
-                    mode: "max_accuracy",
-                    prompt: "prompt",
-                    agentContext: "agentContext",
-                    agentContextAutoUpdateEnabled: true,
-                    languageCodes: ["en"],
-                    speechModel: "universal-streaming-english",
-                    realtimeUrl: "realtimeUrl",
-                    wordBoost: ["wordBoost"],
-                    keytermsPrompt: ["keytermsPrompt"],
-                    endUtteranceSilenceThreshold: 1.1,
-                    disablePartialTranscripts: true,
-                    fallbackPlan: {
-                        transcribers: [
-                            {
-                                provider: "assembly-ai",
-                                confidenceThreshold: 0.4,
-                                formatTurns: true,
-                                endOfTurnConfidenceThreshold: 0.7,
-                                minEndOfTurnSilenceWhenConfident: 160,
-                                maxTurnSilence: 400,
-                                vadAssistedEndpointingEnabled: true,
-                            },
-                        ],
-                    },
-                },
                 model: {
                     provider: "anthropic",
                     messages: [
@@ -8177,9 +8079,6 @@ describe("SquadsClient", () => {
                             credentialId: "550e8400-e29b-41d4-a716-446655440000",
                             url: "url",
                             backoffPlan: {
-                                type: {
-                                    key: "value",
-                                },
                                 maxRetries: 0,
                                 baseDelaySeconds: 1,
                                 excludedStatusCodes: [
@@ -8207,6 +8106,8 @@ describe("SquadsClient", () => {
                                         },
                                     },
                                 ],
+                                message:
+                                    "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                             },
                         },
                     ],
@@ -8217,6 +8118,13 @@ describe("SquadsClient", () => {
                             version: "version",
                         },
                     ],
+                    skillIds: ["skillIds"],
+                    skillRefs: [
+                        {
+                            skillId: "skillId",
+                            version: "version",
+                        },
+                    ],
                     knowledgeBase: {
                         provider: "custom-knowledge-base",
                         server: {
@@ -8224,9 +8132,6 @@ describe("SquadsClient", () => {
                             credentialId: "550e8400-e29b-41d4-a716-446655440000",
                             staticIpAddressesEnabled: false,
                             backoffPlan: {
-                                type: {
-                                    key: "value",
-                                },
                                 maxRetries: 0,
                                 baseDelaySeconds: 1,
                                 excludedStatusCodes: [
@@ -8247,6 +8152,7 @@ describe("SquadsClient", () => {
                         },
                     },
                     model: "claude-3-opus-20240229",
+                    reasoningEffort: "none",
                     thinking: {
                         type: "enabled",
                         budgetTokens: 1.1,
@@ -8255,69 +8161,6 @@ describe("SquadsClient", () => {
                     maxTokens: 1.1,
                     emotionRecognitionEnabled: true,
                     numFastTurns: 1.1,
-                },
-                voice: {
-                    provider: "azure",
-                    cachingEnabled: true,
-                    voiceId: "andrew",
-                    chunkPlan: {
-                        enabled: true,
-                        minCharacters: 30,
-                        punctuationBoundaries: [
-                            "\u3002",
-                            "\uFF0C",
-                            ".",
-                            "!",
-                            "?",
-                            ";",
-                            "\u060C",
-                            "\u06D4",
-                            "\u0964",
-                            "\u0965",
-                            "|",
-                            "||",
-                            ",",
-                            ":",
-                        ],
-                        formatPlan: {
-                            enabled: true,
-                            numberToDigitsCutoff: 2025,
-                        },
-                    },
-                    speed: 1.1,
-                    fallbackPlan: {
-                        voices: [
-                            {
-                                provider: "azure",
-                                cachingEnabled: true,
-                                voiceId: "andrew",
-                                chunkPlan: {
-                                    enabled: true,
-                                    minCharacters: 30,
-                                    punctuationBoundaries: [
-                                        "\u3002",
-                                        "\uFF0C",
-                                        ".",
-                                        "!",
-                                        "?",
-                                        ";",
-                                        "\u060C",
-                                        "\u06D4",
-                                        "\u0964",
-                                        "\u0965",
-                                        "|",
-                                        "||",
-                                        ",",
-                                        ":",
-                                    ],
-                                    formatPlan: {
-                                        enabled: true,
-                                        numberToDigitsCutoff: 2025,
-                                    },
-                                },
-                            },
-                        ],
-                    },
                 },
                 firstMessage: "Hello! How can I help you today?",
                 firstMessageInterruptionsEnabled: true,
@@ -8366,6 +8209,7 @@ describe("SquadsClient", () => {
                     promptName: "promptName",
                     promptVersion: 1.1,
                     traceName: "traceName",
+                    environment: "environment",
                     tags: ["tags"],
                     metadata: {
                         key: "value",
@@ -8396,9 +8240,6 @@ describe("SquadsClient", () => {
                                     credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                     url: "url",
                                     backoffPlan: {
-                                        type: {
-                                            key: "value",
-                                        },
                                         maxRetries: 0,
                                         baseDelaySeconds: 1,
                                         excludedStatusCodes: [
@@ -8426,12 +8267,108 @@ describe("SquadsClient", () => {
                                                 },
                                             },
                                         ],
+                                        message:
+                                            "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                     },
                                 },
                             },
                         ],
                     },
                 ],
+                voice: {
+                    provider: "assembly-ai",
+                    cachingEnabled: true,
+                    voiceId: "voiceId",
+                    model: "assemblyai-tts-1-1",
+                    language: "en",
+                    chunkPlan: {
+                        enabled: true,
+                        minCharacters: 30,
+                        punctuationBoundaries: [
+                            "\u3002",
+                            "\uFF0C",
+                            ".",
+                            "!",
+                            "?",
+                            ";",
+                            "\u060C",
+                            "\u06D4",
+                            "\u0964",
+                            "\u0965",
+                            "|",
+                            "||",
+                            ",",
+                            ":",
+                        ],
+                        formatPlan: {
+                            enabled: true,
+                            numberToDigitsCutoff: 2025,
+                        },
+                    },
+                    fallbackPlan: {
+                        voices: [
+                            {
+                                provider: "assembly-ai",
+                                cachingEnabled: true,
+                                chunkPlan: {
+                                    enabled: true,
+                                    minCharacters: 30,
+                                    punctuationBoundaries: [
+                                        "\u3002",
+                                        "\uFF0C",
+                                        ".",
+                                        "!",
+                                        "?",
+                                        ";",
+                                        "\u060C",
+                                        "\u06D4",
+                                        "\u0964",
+                                        "\u0965",
+                                        "|",
+                                        "||",
+                                        ",",
+                                        ":",
+                                    ],
+                                    formatPlan: {
+                                        enabled: true,
+                                        numberToDigitsCutoff: 2025,
+                                    },
+                                },
+                            },
+                        ],
+                    },
+                },
+                transcriber: {
+                    provider: "assembly-ai",
+                    language: "multi",
+                    confidenceThreshold: 0.4,
+                    formatTurns: true,
+                    endOfTurnConfidenceThreshold: 0.7,
+                    minEndOfTurnSilenceWhenConfident: 160,
+                    maxTurnSilence: 400,
+                    vadAssistedEndpointingEnabled: true,
+                    mode: "max_accuracy",
+                    prompt: "prompt",
+                    agentContext: "agentContext",
+                    agentContextAutoUpdateEnabled: true,
+                    languageCodes: ["en"],
+                    speechModel: "universal-streaming-english",
+                    keytermsPrompt: ["keytermsPrompt"],
+                    disablePartialTranscripts: true,
+                    fallbackPlan: {
+                        transcribers: [
+                            {
+                                provider: "assembly-ai",
+                                confidenceThreshold: 0.4,
+                                formatTurns: true,
+                                endOfTurnConfidenceThreshold: 0.7,
+                                minEndOfTurnSilenceWhenConfident: 160,
+                                maxTurnSilence: 400,
+                                vadAssistedEndpointingEnabled: true,
+                            },
+                        ],
+                    },
+                },
                 "tools:append": [
                     {
                         type: "apiRequest",
@@ -8446,9 +8383,6 @@ describe("SquadsClient", () => {
                         credentialId: "550e8400-e29b-41d4-a716-446655440000",
                         url: "url",
                         backoffPlan: {
-                            type: {
-                                key: "value",
-                            },
                             maxRetries: 0,
                             baseDelaySeconds: 1,
                             excludedStatusCodes: [
@@ -8476,6 +8410,8 @@ describe("SquadsClient", () => {
                                     },
                                 },
                             ],
+                            message:
+                                "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                         },
                     },
                 ],
@@ -8494,9 +8430,8 @@ describe("SquadsClient", () => {
                         message:
                             "For quality purposes, this call may be recorded. Please stay on the line if you agree or end the call if you do not consent.",
                         voice: {
-                            provider: "azure",
+                            provider: "assembly-ai",
                             cachingEnabled: true,
-                            voiceId: "andrew",
                             chunkPlan: {
                                 enabled: true,
                                 minCharacters: 30,
@@ -8524,9 +8459,8 @@ describe("SquadsClient", () => {
                             fallbackPlan: {
                                 voices: [
                                     {
-                                        provider: "azure",
+                                        provider: "assembly-ai",
                                         cachingEnabled: true,
-                                        voiceId: "andrew",
                                         chunkPlan: {
                                             enabled: true,
                                             minCharacters: 30,
@@ -8562,6 +8496,9 @@ describe("SquadsClient", () => {
                     key: "value",
                 },
                 backgroundSpeechDenoisingPlan: {
+                    smartDenoisingPlan: {
+                        intensity: 100,
+                    },
                     fourierDenoisingPlan: {
                         mediaDetectionEnabled: true,
                         staticThreshold: -35,
@@ -8575,6 +8512,7 @@ describe("SquadsClient", () => {
                     recordingFormat: "wav;l16",
                     recordingUseCustomStorageEnabled: true,
                     videoRecordingEnabled: false,
+                    videoRecordingResolution: "720p",
                     fullMessageHistoryEnabled: false,
                     pcapEnabled: true,
                     pcapS3PathPrefix: "/pcaps",
@@ -8626,6 +8564,7 @@ describe("SquadsClient", () => {
                         },
                     ],
                     loggingPath: "loggingPath",
+                    callReportPath: "callReportPath",
                 },
                 startSpeakingPlan: {
                     waitSeconds: 0.4,
@@ -8714,9 +8653,6 @@ describe("SquadsClient", () => {
                         key: "value",
                     },
                     backoffPlan: {
-                        type: {
-                            key: "value",
-                        },
                         maxRetries: 0,
                         baseDelaySeconds: 1,
                         excludedStatusCodes: [
@@ -8736,9 +8672,11 @@ describe("SquadsClient", () => {
                     },
                 },
                 keypadInputPlan: {
+                    variableName: "variableName",
                     enabled: true,
                     timeoutSeconds: 1.1,
                     delimiters: "#",
+                    triggerResponseEnabled: true,
                 },
             },
             id: "id",
@@ -8805,7 +8743,6 @@ describe("SquadsClient", () => {
                                     credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                     url: "url",
                                     backoffPlan: {
-                                        type: { key: "value" },
                                         maxRetries: 0,
                                         baseDelaySeconds: 1,
                                         excludedStatusCodes: [
@@ -8823,6 +8760,8 @@ describe("SquadsClient", () => {
                                                 target: { position: -1 },
                                             },
                                         ],
+                                        message:
+                                            "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                     },
                                 },
                             ],
@@ -8833,7 +8772,6 @@ describe("SquadsClient", () => {
                                     credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                     staticIpAddressesEnabled: false,
                                     backoffPlan: {
-                                        type: { key: "value" },
                                         maxRetries: 0,
                                         baseDelaySeconds: 1,
                                         excludedStatusCodes: [
@@ -8848,9 +8786,8 @@ describe("SquadsClient", () => {
                             model: "claude-3-opus-20240229",
                         },
                         voice: {
-                            provider: "azure",
+                            provider: "assembly-ai",
                             cachingEnabled: true,
-                            voiceId: "andrew",
                             chunkPlan: {
                                 enabled: true,
                                 minCharacters: 30,
@@ -8875,9 +8812,8 @@ describe("SquadsClient", () => {
                             fallbackPlan: {
                                 voices: [
                                     {
-                                        provider: "azure",
+                                        provider: "assembly-ai",
                                         cachingEnabled: true,
-                                        voiceId: "andrew",
                                         chunkPlan: {
                                             enabled: true,
                                             minCharacters: 30,
@@ -8951,7 +8887,6 @@ describe("SquadsClient", () => {
                                             credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                             url: "url",
                                             backoffPlan: {
-                                                type: { key: "value" },
                                                 maxRetries: 0,
                                                 baseDelaySeconds: 1,
                                                 excludedStatusCodes: [
@@ -8969,6 +8904,8 @@ describe("SquadsClient", () => {
                                                         target: { position: -1 },
                                                     },
                                                 ],
+                                                message:
+                                                    "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                             },
                                         },
                                     },
@@ -8981,9 +8918,8 @@ describe("SquadsClient", () => {
                                 message:
                                     "For quality purposes, this call may be recorded. Please stay on the line if you agree or end the call if you do not consent.",
                                 voice: {
-                                    provider: "azure",
+                                    provider: "assembly-ai",
                                     cachingEnabled: true,
-                                    voiceId: "andrew",
                                     chunkPlan: {
                                         enabled: true,
                                         minCharacters: 30,
@@ -9008,9 +8944,8 @@ describe("SquadsClient", () => {
                                     fallbackPlan: {
                                         voices: [
                                             {
-                                                provider: "azure",
+                                                provider: "assembly-ai",
                                                 cachingEnabled: true,
-                                                voiceId: "andrew",
                                                 chunkPlan: {
                                                     enabled: true,
                                                     minCharacters: 30,
@@ -9040,6 +8975,7 @@ describe("SquadsClient", () => {
                             },
                         },
                         backgroundSpeechDenoisingPlan: {
+                            smartDenoisingPlan: { intensity: 100 },
                             fourierDenoisingPlan: {
                                 mediaDetectionEnabled: true,
                                 staticThreshold: -35,
@@ -9143,7 +9079,6 @@ describe("SquadsClient", () => {
                             credentialId: "550e8400-e29b-41d4-a716-446655440000",
                             staticIpAddressesEnabled: false,
                             backoffPlan: {
-                                type: { key: "value" },
                                 maxRetries: 0,
                                 baseDelaySeconds: 1,
                                 excludedStatusCodes: [
@@ -9156,6 +9091,186 @@ describe("SquadsClient", () => {
                         },
                     },
                     assistantOverrides: {
+                        model: {
+                            provider: "anthropic",
+                            tools: [
+                                {
+                                    type: "apiRequest",
+                                    messages: [{ type: "request-start", blocking: false }],
+                                    method: "POST",
+                                    timeoutSeconds: 20,
+                                    credentialId: "550e8400-e29b-41d4-a716-446655440000",
+                                    url: "url",
+                                    backoffPlan: {
+                                        maxRetries: 0,
+                                        baseDelaySeconds: 1,
+                                        excludedStatusCodes: [
+                                            { key: "value" },
+                                            { key: "value" },
+                                            { key: "value" },
+                                            { key: "value" },
+                                        ],
+                                    },
+                                    rejectionPlan: {
+                                        conditions: [
+                                            {
+                                                type: "regex",
+                                                regex: "\\\\b(cancel|stop|wait)\\\\b - Matches whole words",
+                                                target: { position: -1 },
+                                            },
+                                        ],
+                                        message:
+                                            "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
+                                    },
+                                },
+                            ],
+                            knowledgeBase: {
+                                provider: "custom-knowledge-base",
+                                server: {
+                                    timeoutSeconds: 20,
+                                    credentialId: "550e8400-e29b-41d4-a716-446655440000",
+                                    staticIpAddressesEnabled: false,
+                                    backoffPlan: {
+                                        maxRetries: 0,
+                                        baseDelaySeconds: 1,
+                                        excludedStatusCodes: [
+                                            { key: "value" },
+                                            { key: "value" },
+                                            { key: "value" },
+                                            { key: "value" },
+                                        ],
+                                    },
+                                },
+                            },
+                            model: "claude-3-opus-20240229",
+                        },
+                        firstMessage: "Hello! How can I help you today?",
+                        clientMessages: [
+                            "conversation-update",
+                            "function-call",
+                            "hang",
+                            "model-output",
+                            "speech-update",
+                            "status-update",
+                            "transfer-update",
+                            "transcript",
+                            "tool-calls",
+                            "user-interrupted",
+                            "voice-input",
+                            "workflow.node.started",
+                            "assistant.started",
+                        ],
+                        serverMessages: [
+                            "conversation-update",
+                            "end-of-call-report",
+                            "function-call",
+                            "hang",
+                            "speech-update",
+                            "status-update",
+                            "tool-calls",
+                            "transfer-destination-request",
+                            "handoff-destination-request",
+                            "user-interrupted",
+                            "assistant.started",
+                        ],
+                        maxDurationSeconds: 600,
+                        backgroundSound: "https://example.com/my-sound.mp3",
+                        modelOutputInMessagesEnabled: false,
+                        transportConfigurations: [{ provider: "twilio", timeout: 60, record: false }],
+                        credentials: [{ provider: "11labs", apiKey: "apiKey" }],
+                        hooks: [
+                            {
+                                on: "call.ending",
+                                do: [
+                                    {
+                                        type: "tool",
+                                        tool: {
+                                            type: "apiRequest",
+                                            messages: [{ type: "request-start", blocking: false }],
+                                            method: "POST",
+                                            timeoutSeconds: 20,
+                                            credentialId: "550e8400-e29b-41d4-a716-446655440000",
+                                            url: "url",
+                                            backoffPlan: {
+                                                maxRetries: 0,
+                                                baseDelaySeconds: 1,
+                                                excludedStatusCodes: [
+                                                    { key: "value" },
+                                                    { key: "value" },
+                                                    { key: "value" },
+                                                    { key: "value" },
+                                                ],
+                                            },
+                                            rejectionPlan: {
+                                                conditions: [
+                                                    {
+                                                        type: "regex",
+                                                        regex: "\\\\b(cancel|stop|wait)\\\\b - Matches whole words",
+                                                        target: { position: -1 },
+                                                    },
+                                                ],
+                                                message:
+                                                    "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
+                                            },
+                                        },
+                                    },
+                                ],
+                            },
+                        ],
+                        voice: {
+                            provider: "assembly-ai",
+                            cachingEnabled: true,
+                            chunkPlan: {
+                                enabled: true,
+                                minCharacters: 30,
+                                punctuationBoundaries: [
+                                    "。",
+                                    "，",
+                                    ".",
+                                    "!",
+                                    "?",
+                                    ";",
+                                    "،",
+                                    "۔",
+                                    "।",
+                                    "॥",
+                                    "|",
+                                    "||",
+                                    ",",
+                                    ":",
+                                ],
+                                formatPlan: { enabled: true, numberToDigitsCutoff: 2025 },
+                            },
+                            fallbackPlan: {
+                                voices: [
+                                    {
+                                        provider: "assembly-ai",
+                                        cachingEnabled: true,
+                                        chunkPlan: {
+                                            enabled: true,
+                                            minCharacters: 30,
+                                            punctuationBoundaries: [
+                                                "。",
+                                                "，",
+                                                ".",
+                                                "!",
+                                                "?",
+                                                ";",
+                                                "،",
+                                                "۔",
+                                                "।",
+                                                "॥",
+                                                "|",
+                                                "||",
+                                                ",",
+                                                ":",
+                                            ],
+                                            formatPlan: { enabled: true, numberToDigitsCutoff: 2025 },
+                                        },
+                                    },
+                                ],
+                            },
+                        },
                         transcriber: {
                             provider: "assembly-ai",
                             confidenceThreshold: 0.4,
@@ -9178,187 +9293,6 @@ describe("SquadsClient", () => {
                                 ],
                             },
                         },
-                        model: {
-                            provider: "anthropic",
-                            tools: [
-                                {
-                                    type: "apiRequest",
-                                    messages: [{ type: "request-start", blocking: false }],
-                                    method: "POST",
-                                    timeoutSeconds: 20,
-                                    credentialId: "550e8400-e29b-41d4-a716-446655440000",
-                                    url: "url",
-                                    backoffPlan: {
-                                        type: { key: "value" },
-                                        maxRetries: 0,
-                                        baseDelaySeconds: 1,
-                                        excludedStatusCodes: [
-                                            { key: "value" },
-                                            { key: "value" },
-                                            { key: "value" },
-                                            { key: "value" },
-                                        ],
-                                    },
-                                    rejectionPlan: {
-                                        conditions: [
-                                            {
-                                                type: "regex",
-                                                regex: "\\\\b(cancel|stop|wait)\\\\b - Matches whole words",
-                                                target: { position: -1 },
-                                            },
-                                        ],
-                                    },
-                                },
-                            ],
-                            knowledgeBase: {
-                                provider: "custom-knowledge-base",
-                                server: {
-                                    timeoutSeconds: 20,
-                                    credentialId: "550e8400-e29b-41d4-a716-446655440000",
-                                    staticIpAddressesEnabled: false,
-                                    backoffPlan: {
-                                        type: { key: "value" },
-                                        maxRetries: 0,
-                                        baseDelaySeconds: 1,
-                                        excludedStatusCodes: [
-                                            { key: "value" },
-                                            { key: "value" },
-                                            { key: "value" },
-                                            { key: "value" },
-                                        ],
-                                    },
-                                },
-                            },
-                            model: "claude-3-opus-20240229",
-                        },
-                        voice: {
-                            provider: "azure",
-                            cachingEnabled: true,
-                            voiceId: "andrew",
-                            chunkPlan: {
-                                enabled: true,
-                                minCharacters: 30,
-                                punctuationBoundaries: [
-                                    "。",
-                                    "，",
-                                    ".",
-                                    "!",
-                                    "?",
-                                    ";",
-                                    "،",
-                                    "۔",
-                                    "।",
-                                    "॥",
-                                    "|",
-                                    "||",
-                                    ",",
-                                    ":",
-                                ],
-                                formatPlan: { enabled: true, numberToDigitsCutoff: 2025 },
-                            },
-                            fallbackPlan: {
-                                voices: [
-                                    {
-                                        provider: "azure",
-                                        cachingEnabled: true,
-                                        voiceId: "andrew",
-                                        chunkPlan: {
-                                            enabled: true,
-                                            minCharacters: 30,
-                                            punctuationBoundaries: [
-                                                "。",
-                                                "，",
-                                                ".",
-                                                "!",
-                                                "?",
-                                                ";",
-                                                "،",
-                                                "۔",
-                                                "।",
-                                                "॥",
-                                                "|",
-                                                "||",
-                                                ",",
-                                                ":",
-                                            ],
-                                            formatPlan: { enabled: true, numberToDigitsCutoff: 2025 },
-                                        },
-                                    },
-                                ],
-                            },
-                        },
-                        firstMessage: "Hello! How can I help you today?",
-                        clientMessages: [
-                            "conversation-update",
-                            "function-call",
-                            "hang",
-                            "model-output",
-                            "speech-update",
-                            "status-update",
-                            "transfer-update",
-                            "transcript",
-                            "tool-calls",
-                            "user-interrupted",
-                            "voice-input",
-                            "workflow.node.started",
-                            "assistant.started",
-                        ],
-                        serverMessages: [
-                            "conversation-update",
-                            "end-of-call-report",
-                            "function-call",
-                            "hang",
-                            "speech-update",
-                            "status-update",
-                            "tool-calls",
-                            "transfer-destination-request",
-                            "handoff-destination-request",
-                            "user-interrupted",
-                            "assistant.started",
-                        ],
-                        maxDurationSeconds: 600,
-                        backgroundSound: "https://example.com/my-sound.mp3",
-                        modelOutputInMessagesEnabled: false,
-                        transportConfigurations: [{ provider: "twilio", timeout: 60, record: false }],
-                        credentials: [{ provider: "11labs", apiKey: "apiKey" }],
-                        hooks: [
-                            {
-                                on: "call.ending",
-                                do: [
-                                    {
-                                        type: "tool",
-                                        tool: {
-                                            type: "apiRequest",
-                                            messages: [{ type: "request-start", blocking: false }],
-                                            method: "POST",
-                                            timeoutSeconds: 20,
-                                            credentialId: "550e8400-e29b-41d4-a716-446655440000",
-                                            url: "url",
-                                            backoffPlan: {
-                                                type: { key: "value" },
-                                                maxRetries: 0,
-                                                baseDelaySeconds: 1,
-                                                excludedStatusCodes: [
-                                                    { key: "value" },
-                                                    { key: "value" },
-                                                    { key: "value" },
-                                                    { key: "value" },
-                                                ],
-                                            },
-                                            rejectionPlan: {
-                                                conditions: [
-                                                    {
-                                                        type: "regex",
-                                                        regex: "\\\\b(cancel|stop|wait)\\\\b - Matches whole words",
-                                                        target: { position: -1 },
-                                                    },
-                                                ],
-                                            },
-                                        },
-                                    },
-                                ],
-                            },
-                        ],
                         "tools:append": [
                             {
                                 type: "apiRequest",
@@ -9368,7 +9302,6 @@ describe("SquadsClient", () => {
                                 credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                 url: "url",
                                 backoffPlan: {
-                                    type: { key: "value" },
                                     maxRetries: 0,
                                     baseDelaySeconds: 1,
                                     excludedStatusCodes: [
@@ -9386,6 +9319,8 @@ describe("SquadsClient", () => {
                                             target: { position: -1 },
                                         },
                                     ],
+                                    message:
+                                        "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                 },
                             },
                         ],
@@ -9395,9 +9330,8 @@ describe("SquadsClient", () => {
                                 message:
                                     "For quality purposes, this call may be recorded. Please stay on the line if you agree or end the call if you do not consent.",
                                 voice: {
-                                    provider: "azure",
+                                    provider: "assembly-ai",
                                     cachingEnabled: true,
-                                    voiceId: "andrew",
                                     chunkPlan: {
                                         enabled: true,
                                         minCharacters: 30,
@@ -9422,9 +9356,8 @@ describe("SquadsClient", () => {
                                     fallbackPlan: {
                                         voices: [
                                             {
-                                                provider: "azure",
+                                                provider: "assembly-ai",
                                                 cachingEnabled: true,
-                                                voiceId: "andrew",
                                                 chunkPlan: {
                                                     enabled: true,
                                                     minCharacters: 30,
@@ -9454,6 +9387,7 @@ describe("SquadsClient", () => {
                             },
                         },
                         backgroundSpeechDenoisingPlan: {
+                            smartDenoisingPlan: { intensity: 100 },
                             fourierDenoisingPlan: {
                                 mediaDetectionEnabled: true,
                                 staticThreshold: -35,
@@ -9557,7 +9491,6 @@ describe("SquadsClient", () => {
                             credentialId: "550e8400-e29b-41d4-a716-446655440000",
                             staticIpAddressesEnabled: false,
                             backoffPlan: {
-                                type: { key: "value" },
                                 maxRetries: 0,
                                 baseDelaySeconds: 1,
                                 excludedStatusCodes: [
@@ -9572,40 +9505,6 @@ describe("SquadsClient", () => {
                 },
             ],
             membersOverrides: {
-                transcriber: {
-                    provider: "assembly-ai",
-                    language: "multi",
-                    confidenceThreshold: 0.4,
-                    formatTurns: true,
-                    endOfTurnConfidenceThreshold: 0.7,
-                    minEndOfTurnSilenceWhenConfident: 160,
-                    maxTurnSilence: 400,
-                    vadAssistedEndpointingEnabled: true,
-                    mode: "max_accuracy",
-                    prompt: "prompt",
-                    agentContext: "agentContext",
-                    agentContextAutoUpdateEnabled: true,
-                    languageCodes: ["en"],
-                    speechModel: "universal-streaming-english",
-                    realtimeUrl: "realtimeUrl",
-                    wordBoost: ["wordBoost"],
-                    keytermsPrompt: ["keytermsPrompt"],
-                    endUtteranceSilenceThreshold: 1.1,
-                    disablePartialTranscripts: true,
-                    fallbackPlan: {
-                        transcribers: [
-                            {
-                                provider: "assembly-ai",
-                                confidenceThreshold: 0.4,
-                                formatTurns: true,
-                                endOfTurnConfidenceThreshold: 0.7,
-                                minEndOfTurnSilenceWhenConfident: 160,
-                                maxTurnSilence: 400,
-                                vadAssistedEndpointingEnabled: true,
-                            },
-                        ],
-                    },
-                },
                 model: {
                     provider: "anthropic",
                     messages: [{ content: null, role: "assistant" }],
@@ -9618,7 +9517,6 @@ describe("SquadsClient", () => {
                             credentialId: "550e8400-e29b-41d4-a716-446655440000",
                             url: "url",
                             backoffPlan: {
-                                type: { key: "value" },
                                 maxRetries: 0,
                                 baseDelaySeconds: 1,
                                 excludedStatusCodes: [
@@ -9636,11 +9534,15 @@ describe("SquadsClient", () => {
                                         target: { position: -1 },
                                     },
                                 ],
+                                message:
+                                    "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                             },
                         },
                     ],
                     toolIds: ["toolIds"],
                     toolRefs: [{ toolId: "toolId", version: "version" }],
+                    skillIds: ["skillIds"],
+                    skillRefs: [{ skillId: "skillId", version: "version" }],
                     knowledgeBase: {
                         provider: "custom-knowledge-base",
                         server: {
@@ -9648,7 +9550,6 @@ describe("SquadsClient", () => {
                             credentialId: "550e8400-e29b-41d4-a716-446655440000",
                             staticIpAddressesEnabled: false,
                             backoffPlan: {
-                                type: { key: "value" },
                                 maxRetries: 0,
                                 baseDelaySeconds: 1,
                                 excludedStatusCodes: [
@@ -9661,68 +9562,12 @@ describe("SquadsClient", () => {
                         },
                     },
                     model: "claude-3-opus-20240229",
+                    reasoningEffort: "none",
                     thinking: { type: "enabled", budgetTokens: 1.1 },
                     temperature: 1.1,
                     maxTokens: 1.1,
                     emotionRecognitionEnabled: true,
                     numFastTurns: 1.1,
-                },
-                voice: {
-                    provider: "azure",
-                    cachingEnabled: true,
-                    voiceId: "andrew",
-                    chunkPlan: {
-                        enabled: true,
-                        minCharacters: 30,
-                        punctuationBoundaries: [
-                            "。",
-                            "，",
-                            ".",
-                            "!",
-                            "?",
-                            ";",
-                            "،",
-                            "۔",
-                            "।",
-                            "॥",
-                            "|",
-                            "||",
-                            ",",
-                            ":",
-                        ],
-                        formatPlan: { enabled: true, numberToDigitsCutoff: 2025 },
-                    },
-                    speed: 1.1,
-                    fallbackPlan: {
-                        voices: [
-                            {
-                                provider: "azure",
-                                cachingEnabled: true,
-                                voiceId: "andrew",
-                                chunkPlan: {
-                                    enabled: true,
-                                    minCharacters: 30,
-                                    punctuationBoundaries: [
-                                        "。",
-                                        "，",
-                                        ".",
-                                        "!",
-                                        "?",
-                                        ";",
-                                        "،",
-                                        "۔",
-                                        "।",
-                                        "॥",
-                                        "|",
-                                        "||",
-                                        ",",
-                                        ":",
-                                    ],
-                                    formatPlan: { enabled: true, numberToDigitsCutoff: 2025 },
-                                },
-                            },
-                        ],
-                    },
                 },
                 firstMessage: "Hello! How can I help you today?",
                 firstMessageInterruptionsEnabled: true,
@@ -9765,6 +9610,7 @@ describe("SquadsClient", () => {
                     promptName: "promptName",
                     promptVersion: 1.1,
                     traceName: "traceName",
+                    environment: "environment",
                     tags: ["tags"],
                     metadata: { key: "value" },
                 },
@@ -9783,7 +9629,6 @@ describe("SquadsClient", () => {
                                     credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                     url: "url",
                                     backoffPlan: {
-                                        type: { key: "value" },
                                         maxRetries: 0,
                                         baseDelaySeconds: 1,
                                         excludedStatusCodes: [
@@ -9801,12 +9646,102 @@ describe("SquadsClient", () => {
                                                 target: { position: -1 },
                                             },
                                         ],
+                                        message:
+                                            "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                     },
                                 },
                             },
                         ],
                     },
                 ],
+                voice: {
+                    provider: "assembly-ai",
+                    cachingEnabled: true,
+                    voiceId: "voiceId",
+                    model: "assemblyai-tts-1-1",
+                    language: "en",
+                    chunkPlan: {
+                        enabled: true,
+                        minCharacters: 30,
+                        punctuationBoundaries: [
+                            "。",
+                            "，",
+                            ".",
+                            "!",
+                            "?",
+                            ";",
+                            "،",
+                            "۔",
+                            "।",
+                            "॥",
+                            "|",
+                            "||",
+                            ",",
+                            ":",
+                        ],
+                        formatPlan: { enabled: true, numberToDigitsCutoff: 2025 },
+                    },
+                    fallbackPlan: {
+                        voices: [
+                            {
+                                provider: "assembly-ai",
+                                cachingEnabled: true,
+                                chunkPlan: {
+                                    enabled: true,
+                                    minCharacters: 30,
+                                    punctuationBoundaries: [
+                                        "。",
+                                        "，",
+                                        ".",
+                                        "!",
+                                        "?",
+                                        ";",
+                                        "،",
+                                        "۔",
+                                        "।",
+                                        "॥",
+                                        "|",
+                                        "||",
+                                        ",",
+                                        ":",
+                                    ],
+                                    formatPlan: { enabled: true, numberToDigitsCutoff: 2025 },
+                                },
+                            },
+                        ],
+                    },
+                },
+                transcriber: {
+                    provider: "assembly-ai",
+                    language: "multi",
+                    confidenceThreshold: 0.4,
+                    formatTurns: true,
+                    endOfTurnConfidenceThreshold: 0.7,
+                    minEndOfTurnSilenceWhenConfident: 160,
+                    maxTurnSilence: 400,
+                    vadAssistedEndpointingEnabled: true,
+                    mode: "max_accuracy",
+                    prompt: "prompt",
+                    agentContext: "agentContext",
+                    agentContextAutoUpdateEnabled: true,
+                    languageCodes: ["en"],
+                    speechModel: "universal-streaming-english",
+                    keytermsPrompt: ["keytermsPrompt"],
+                    disablePartialTranscripts: true,
+                    fallbackPlan: {
+                        transcribers: [
+                            {
+                                provider: "assembly-ai",
+                                confidenceThreshold: 0.4,
+                                formatTurns: true,
+                                endOfTurnConfidenceThreshold: 0.7,
+                                minEndOfTurnSilenceWhenConfident: 160,
+                                maxTurnSilence: 400,
+                                vadAssistedEndpointingEnabled: true,
+                            },
+                        ],
+                    },
+                },
                 "tools:append": [
                     {
                         type: "apiRequest",
@@ -9816,7 +9751,6 @@ describe("SquadsClient", () => {
                         credentialId: "550e8400-e29b-41d4-a716-446655440000",
                         url: "url",
                         backoffPlan: {
-                            type: { key: "value" },
                             maxRetries: 0,
                             baseDelaySeconds: 1,
                             excludedStatusCodes: [
@@ -9834,6 +9768,8 @@ describe("SquadsClient", () => {
                                     target: { position: -1 },
                                 },
                             ],
+                            message:
+                                "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                         },
                     },
                 ],
@@ -9850,9 +9786,8 @@ describe("SquadsClient", () => {
                         message:
                             "For quality purposes, this call may be recorded. Please stay on the line if you agree or end the call if you do not consent.",
                         voice: {
-                            provider: "azure",
+                            provider: "assembly-ai",
                             cachingEnabled: true,
-                            voiceId: "andrew",
                             chunkPlan: {
                                 enabled: true,
                                 minCharacters: 30,
@@ -9877,9 +9812,8 @@ describe("SquadsClient", () => {
                             fallbackPlan: {
                                 voices: [
                                     {
-                                        provider: "azure",
+                                        provider: "assembly-ai",
                                         cachingEnabled: true,
-                                        voiceId: "andrew",
                                         chunkPlan: {
                                             enabled: true,
                                             minCharacters: 30,
@@ -9910,6 +9844,7 @@ describe("SquadsClient", () => {
                 },
                 metadata: { key: "value" },
                 backgroundSpeechDenoisingPlan: {
+                    smartDenoisingPlan: { intensity: 100 },
                     fourierDenoisingPlan: {
                         mediaDetectionEnabled: true,
                         staticThreshold: -35,
@@ -9923,6 +9858,7 @@ describe("SquadsClient", () => {
                     recordingFormat: "wav;l16",
                     recordingUseCustomStorageEnabled: true,
                     videoRecordingEnabled: false,
+                    videoRecordingResolution: "720p",
                     fullMessageHistoryEnabled: false,
                     pcapEnabled: true,
                     pcapS3PathPrefix: "/pcaps",
@@ -9955,6 +9891,7 @@ describe("SquadsClient", () => {
                         },
                     ],
                     loggingPath: "loggingPath",
+                    callReportPath: "callReportPath",
                 },
                 startSpeakingPlan: {
                     waitSeconds: 0.4,
@@ -10033,13 +9970,18 @@ describe("SquadsClient", () => {
                     url: "url",
                     headers: { key: "value" },
                     backoffPlan: {
-                        type: { key: "value" },
                         maxRetries: 0,
                         baseDelaySeconds: 1,
                         excludedStatusCodes: [{ key: "value" }, { key: "value" }, { key: "value" }, { key: "value" }],
                     },
                 },
-                keypadInputPlan: { enabled: true, timeoutSeconds: 1.1, delimiters: "#" },
+                keypadInputPlan: {
+                    variableName: "variableName",
+                    enabled: true,
+                    timeoutSeconds: 1.1,
+                    delimiters: "#",
+                    triggerResponseEnabled: true,
+                },
             },
             id: "id",
             orgId: "orgId",
@@ -10115,9 +10057,6 @@ describe("SquadsClient", () => {
                                     credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                     url: "url",
                                     backoffPlan: {
-                                        type: {
-                                            key: "value",
-                                        },
                                         maxRetries: 0,
                                         baseDelaySeconds: 1,
                                         excludedStatusCodes: [
@@ -10145,6 +10084,8 @@ describe("SquadsClient", () => {
                                                 },
                                             },
                                         ],
+                                        message:
+                                            "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                     },
                                 },
                             ],
@@ -10155,9 +10096,6 @@ describe("SquadsClient", () => {
                                     credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                     staticIpAddressesEnabled: false,
                                     backoffPlan: {
-                                        type: {
-                                            key: "value",
-                                        },
                                         maxRetries: 0,
                                         baseDelaySeconds: 1,
                                         excludedStatusCodes: [
@@ -10180,9 +10118,8 @@ describe("SquadsClient", () => {
                             model: "claude-3-opus-20240229",
                         },
                         voice: {
-                            provider: "azure",
+                            provider: "assembly-ai",
                             cachingEnabled: true,
-                            voiceId: "andrew",
                             chunkPlan: {
                                 enabled: true,
                                 minCharacters: 30,
@@ -10210,9 +10147,8 @@ describe("SquadsClient", () => {
                             fallbackPlan: {
                                 voices: [
                                     {
-                                        provider: "azure",
+                                        provider: "assembly-ai",
                                         cachingEnabled: true,
-                                        voiceId: "andrew",
                                         chunkPlan: {
                                             enabled: true,
                                             minCharacters: 30,
@@ -10305,9 +10241,6 @@ describe("SquadsClient", () => {
                                             credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                             url: "url",
                                             backoffPlan: {
-                                                type: {
-                                                    key: "value",
-                                                },
                                                 maxRetries: 0,
                                                 baseDelaySeconds: 1,
                                                 excludedStatusCodes: [
@@ -10335,6 +10268,8 @@ describe("SquadsClient", () => {
                                                         },
                                                     },
                                                 ],
+                                                message:
+                                                    "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                             },
                                         },
                                     },
@@ -10347,9 +10282,8 @@ describe("SquadsClient", () => {
                                 message:
                                     "For quality purposes, this call may be recorded. Please stay on the line if you agree or end the call if you do not consent.",
                                 voice: {
-                                    provider: "azure",
+                                    provider: "assembly-ai",
                                     cachingEnabled: true,
-                                    voiceId: "andrew",
                                     chunkPlan: {
                                         enabled: true,
                                         minCharacters: 30,
@@ -10377,9 +10311,8 @@ describe("SquadsClient", () => {
                                     fallbackPlan: {
                                         voices: [
                                             {
-                                                provider: "azure",
+                                                provider: "assembly-ai",
                                                 cachingEnabled: true,
-                                                voiceId: "andrew",
                                                 chunkPlan: {
                                                     enabled: true,
                                                     minCharacters: 30,
@@ -10412,6 +10345,9 @@ describe("SquadsClient", () => {
                             },
                         },
                         backgroundSpeechDenoisingPlan: {
+                            smartDenoisingPlan: {
+                                intensity: 100,
+                            },
                             fourierDenoisingPlan: {
                                 mediaDetectionEnabled: true,
                                 staticThreshold: -35,
@@ -10529,9 +10465,6 @@ describe("SquadsClient", () => {
                             credentialId: "550e8400-e29b-41d4-a716-446655440000",
                             staticIpAddressesEnabled: false,
                             backoffPlan: {
-                                type: {
-                                    key: "value",
-                                },
                                 maxRetries: 0,
                                 baseDelaySeconds: 1,
                                 excludedStatusCodes: [
@@ -10552,28 +10485,6 @@ describe("SquadsClient", () => {
                         },
                     },
                     assistantOverrides: {
-                        transcriber: {
-                            provider: "assembly-ai",
-                            confidenceThreshold: 0.4,
-                            formatTurns: true,
-                            endOfTurnConfidenceThreshold: 0.7,
-                            minEndOfTurnSilenceWhenConfident: 160,
-                            maxTurnSilence: 400,
-                            vadAssistedEndpointingEnabled: true,
-                            fallbackPlan: {
-                                transcribers: [
-                                    {
-                                        provider: "assembly-ai",
-                                        confidenceThreshold: 0.4,
-                                        formatTurns: true,
-                                        endOfTurnConfidenceThreshold: 0.7,
-                                        minEndOfTurnSilenceWhenConfident: 160,
-                                        maxTurnSilence: 400,
-                                        vadAssistedEndpointingEnabled: true,
-                                    },
-                                ],
-                            },
-                        },
                         model: {
                             provider: "anthropic",
                             tools: [
@@ -10590,9 +10501,6 @@ describe("SquadsClient", () => {
                                     credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                     url: "url",
                                     backoffPlan: {
-                                        type: {
-                                            key: "value",
-                                        },
                                         maxRetries: 0,
                                         baseDelaySeconds: 1,
                                         excludedStatusCodes: [
@@ -10620,6 +10528,8 @@ describe("SquadsClient", () => {
                                                 },
                                             },
                                         ],
+                                        message:
+                                            "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                     },
                                 },
                             ],
@@ -10630,9 +10540,6 @@ describe("SquadsClient", () => {
                                     credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                     staticIpAddressesEnabled: false,
                                     backoffPlan: {
-                                        type: {
-                                            key: "value",
-                                        },
                                         maxRetries: 0,
                                         baseDelaySeconds: 1,
                                         excludedStatusCodes: [
@@ -10653,68 +10560,6 @@ describe("SquadsClient", () => {
                                 },
                             },
                             model: "claude-3-opus-20240229",
-                        },
-                        voice: {
-                            provider: "azure",
-                            cachingEnabled: true,
-                            voiceId: "andrew",
-                            chunkPlan: {
-                                enabled: true,
-                                minCharacters: 30,
-                                punctuationBoundaries: [
-                                    "\u3002",
-                                    "\uFF0C",
-                                    ".",
-                                    "!",
-                                    "?",
-                                    ";",
-                                    "\u060C",
-                                    "\u06D4",
-                                    "\u0964",
-                                    "\u0965",
-                                    "|",
-                                    "||",
-                                    ",",
-                                    ":",
-                                ],
-                                formatPlan: {
-                                    enabled: true,
-                                    numberToDigitsCutoff: 2025,
-                                },
-                            },
-                            fallbackPlan: {
-                                voices: [
-                                    {
-                                        provider: "azure",
-                                        cachingEnabled: true,
-                                        voiceId: "andrew",
-                                        chunkPlan: {
-                                            enabled: true,
-                                            minCharacters: 30,
-                                            punctuationBoundaries: [
-                                                "\u3002",
-                                                "\uFF0C",
-                                                ".",
-                                                "!",
-                                                "?",
-                                                ";",
-                                                "\u060C",
-                                                "\u06D4",
-                                                "\u0964",
-                                                "\u0965",
-                                                "|",
-                                                "||",
-                                                ",",
-                                                ":",
-                                            ],
-                                            formatPlan: {
-                                                enabled: true,
-                                                numberToDigitsCutoff: 2025,
-                                            },
-                                        },
-                                    },
-                                ],
-                            },
                         },
                         firstMessage: "Hello! How can I help you today?",
                         clientMessages: [
@@ -10780,9 +10625,6 @@ describe("SquadsClient", () => {
                                             credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                             url: "url",
                                             backoffPlan: {
-                                                type: {
-                                                    key: "value",
-                                                },
                                                 maxRetries: 0,
                                                 baseDelaySeconds: 1,
                                                 excludedStatusCodes: [
@@ -10810,12 +10652,96 @@ describe("SquadsClient", () => {
                                                         },
                                                     },
                                                 ],
+                                                message:
+                                                    "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                             },
                                         },
                                     },
                                 ],
                             },
                         ],
+                        voice: {
+                            provider: "assembly-ai",
+                            cachingEnabled: true,
+                            chunkPlan: {
+                                enabled: true,
+                                minCharacters: 30,
+                                punctuationBoundaries: [
+                                    "\u3002",
+                                    "\uFF0C",
+                                    ".",
+                                    "!",
+                                    "?",
+                                    ";",
+                                    "\u060C",
+                                    "\u06D4",
+                                    "\u0964",
+                                    "\u0965",
+                                    "|",
+                                    "||",
+                                    ",",
+                                    ":",
+                                ],
+                                formatPlan: {
+                                    enabled: true,
+                                    numberToDigitsCutoff: 2025,
+                                },
+                            },
+                            fallbackPlan: {
+                                voices: [
+                                    {
+                                        provider: "assembly-ai",
+                                        cachingEnabled: true,
+                                        chunkPlan: {
+                                            enabled: true,
+                                            minCharacters: 30,
+                                            punctuationBoundaries: [
+                                                "\u3002",
+                                                "\uFF0C",
+                                                ".",
+                                                "!",
+                                                "?",
+                                                ";",
+                                                "\u060C",
+                                                "\u06D4",
+                                                "\u0964",
+                                                "\u0965",
+                                                "|",
+                                                "||",
+                                                ",",
+                                                ":",
+                                            ],
+                                            formatPlan: {
+                                                enabled: true,
+                                                numberToDigitsCutoff: 2025,
+                                            },
+                                        },
+                                    },
+                                ],
+                            },
+                        },
+                        transcriber: {
+                            provider: "assembly-ai",
+                            confidenceThreshold: 0.4,
+                            formatTurns: true,
+                            endOfTurnConfidenceThreshold: 0.7,
+                            minEndOfTurnSilenceWhenConfident: 160,
+                            maxTurnSilence: 400,
+                            vadAssistedEndpointingEnabled: true,
+                            fallbackPlan: {
+                                transcribers: [
+                                    {
+                                        provider: "assembly-ai",
+                                        confidenceThreshold: 0.4,
+                                        formatTurns: true,
+                                        endOfTurnConfidenceThreshold: 0.7,
+                                        minEndOfTurnSilenceWhenConfident: 160,
+                                        maxTurnSilence: 400,
+                                        vadAssistedEndpointingEnabled: true,
+                                    },
+                                ],
+                            },
+                        },
                         "tools:append": [
                             {
                                 type: "apiRequest",
@@ -10830,9 +10756,6 @@ describe("SquadsClient", () => {
                                 credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                 url: "url",
                                 backoffPlan: {
-                                    type: {
-                                        key: "value",
-                                    },
                                     maxRetries: 0,
                                     baseDelaySeconds: 1,
                                     excludedStatusCodes: [
@@ -10860,6 +10783,8 @@ describe("SquadsClient", () => {
                                             },
                                         },
                                     ],
+                                    message:
+                                        "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                 },
                             },
                         ],
@@ -10869,9 +10794,8 @@ describe("SquadsClient", () => {
                                 message:
                                     "For quality purposes, this call may be recorded. Please stay on the line if you agree or end the call if you do not consent.",
                                 voice: {
-                                    provider: "azure",
+                                    provider: "assembly-ai",
                                     cachingEnabled: true,
-                                    voiceId: "andrew",
                                     chunkPlan: {
                                         enabled: true,
                                         minCharacters: 30,
@@ -10899,9 +10823,8 @@ describe("SquadsClient", () => {
                                     fallbackPlan: {
                                         voices: [
                                             {
-                                                provider: "azure",
+                                                provider: "assembly-ai",
                                                 cachingEnabled: true,
-                                                voiceId: "andrew",
                                                 chunkPlan: {
                                                     enabled: true,
                                                     minCharacters: 30,
@@ -10934,6 +10857,9 @@ describe("SquadsClient", () => {
                             },
                         },
                         backgroundSpeechDenoisingPlan: {
+                            smartDenoisingPlan: {
+                                intensity: 100,
+                            },
                             fourierDenoisingPlan: {
                                 mediaDetectionEnabled: true,
                                 staticThreshold: -35,
@@ -11051,9 +10977,6 @@ describe("SquadsClient", () => {
                             credentialId: "550e8400-e29b-41d4-a716-446655440000",
                             staticIpAddressesEnabled: false,
                             backoffPlan: {
-                                type: {
-                                    key: "value",
-                                },
                                 maxRetries: 0,
                                 baseDelaySeconds: 1,
                                 excludedStatusCodes: [
@@ -11076,40 +10999,6 @@ describe("SquadsClient", () => {
                 },
             ],
             membersOverrides: {
-                transcriber: {
-                    provider: "assembly-ai",
-                    language: "multi",
-                    confidenceThreshold: 0.4,
-                    formatTurns: true,
-                    endOfTurnConfidenceThreshold: 0.7,
-                    minEndOfTurnSilenceWhenConfident: 160,
-                    maxTurnSilence: 400,
-                    vadAssistedEndpointingEnabled: true,
-                    mode: "max_accuracy",
-                    prompt: "prompt",
-                    agentContext: "agentContext",
-                    agentContextAutoUpdateEnabled: true,
-                    languageCodes: ["en"],
-                    speechModel: "universal-streaming-english",
-                    realtimeUrl: "realtimeUrl",
-                    wordBoost: ["wordBoost"],
-                    keytermsPrompt: ["keytermsPrompt"],
-                    endUtteranceSilenceThreshold: 1.1,
-                    disablePartialTranscripts: true,
-                    fallbackPlan: {
-                        transcribers: [
-                            {
-                                provider: "assembly-ai",
-                                confidenceThreshold: 0.4,
-                                formatTurns: true,
-                                endOfTurnConfidenceThreshold: 0.7,
-                                minEndOfTurnSilenceWhenConfident: 160,
-                                maxTurnSilence: 400,
-                                vadAssistedEndpointingEnabled: true,
-                            },
-                        ],
-                    },
-                },
                 model: {
                     provider: "anthropic",
                     messages: [
@@ -11132,9 +11021,6 @@ describe("SquadsClient", () => {
                             credentialId: "550e8400-e29b-41d4-a716-446655440000",
                             url: "url",
                             backoffPlan: {
-                                type: {
-                                    key: "value",
-                                },
                                 maxRetries: 0,
                                 baseDelaySeconds: 1,
                                 excludedStatusCodes: [
@@ -11162,6 +11048,8 @@ describe("SquadsClient", () => {
                                         },
                                     },
                                 ],
+                                message:
+                                    "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                             },
                         },
                     ],
@@ -11172,6 +11060,13 @@ describe("SquadsClient", () => {
                             version: "version",
                         },
                     ],
+                    skillIds: ["skillIds"],
+                    skillRefs: [
+                        {
+                            skillId: "skillId",
+                            version: "version",
+                        },
+                    ],
                     knowledgeBase: {
                         provider: "custom-knowledge-base",
                         server: {
@@ -11179,9 +11074,6 @@ describe("SquadsClient", () => {
                             credentialId: "550e8400-e29b-41d4-a716-446655440000",
                             staticIpAddressesEnabled: false,
                             backoffPlan: {
-                                type: {
-                                    key: "value",
-                                },
                                 maxRetries: 0,
                                 baseDelaySeconds: 1,
                                 excludedStatusCodes: [
@@ -11202,6 +11094,7 @@ describe("SquadsClient", () => {
                         },
                     },
                     model: "claude-3-opus-20240229",
+                    reasoningEffort: "none",
                     thinking: {
                         type: "enabled",
                         budgetTokens: 1.1,
@@ -11210,69 +11103,6 @@ describe("SquadsClient", () => {
                     maxTokens: 1.1,
                     emotionRecognitionEnabled: true,
                     numFastTurns: 1.1,
-                },
-                voice: {
-                    provider: "azure",
-                    cachingEnabled: true,
-                    voiceId: "andrew",
-                    chunkPlan: {
-                        enabled: true,
-                        minCharacters: 30,
-                        punctuationBoundaries: [
-                            "\u3002",
-                            "\uFF0C",
-                            ".",
-                            "!",
-                            "?",
-                            ";",
-                            "\u060C",
-                            "\u06D4",
-                            "\u0964",
-                            "\u0965",
-                            "|",
-                            "||",
-                            ",",
-                            ":",
-                        ],
-                        formatPlan: {
-                            enabled: true,
-                            numberToDigitsCutoff: 2025,
-                        },
-                    },
-                    speed: 1.1,
-                    fallbackPlan: {
-                        voices: [
-                            {
-                                provider: "azure",
-                                cachingEnabled: true,
-                                voiceId: "andrew",
-                                chunkPlan: {
-                                    enabled: true,
-                                    minCharacters: 30,
-                                    punctuationBoundaries: [
-                                        "\u3002",
-                                        "\uFF0C",
-                                        ".",
-                                        "!",
-                                        "?",
-                                        ";",
-                                        "\u060C",
-                                        "\u06D4",
-                                        "\u0964",
-                                        "\u0965",
-                                        "|",
-                                        "||",
-                                        ",",
-                                        ":",
-                                    ],
-                                    formatPlan: {
-                                        enabled: true,
-                                        numberToDigitsCutoff: 2025,
-                                    },
-                                },
-                            },
-                        ],
-                    },
                 },
                 firstMessage: "Hello! How can I help you today?",
                 firstMessageInterruptionsEnabled: true,
@@ -11321,6 +11151,7 @@ describe("SquadsClient", () => {
                     promptName: "promptName",
                     promptVersion: 1.1,
                     traceName: "traceName",
+                    environment: "environment",
                     tags: ["tags"],
                     metadata: {
                         key: "value",
@@ -11351,9 +11182,6 @@ describe("SquadsClient", () => {
                                     credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                     url: "url",
                                     backoffPlan: {
-                                        type: {
-                                            key: "value",
-                                        },
                                         maxRetries: 0,
                                         baseDelaySeconds: 1,
                                         excludedStatusCodes: [
@@ -11381,12 +11209,108 @@ describe("SquadsClient", () => {
                                                 },
                                             },
                                         ],
+                                        message:
+                                            "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                     },
                                 },
                             },
                         ],
                     },
                 ],
+                voice: {
+                    provider: "assembly-ai",
+                    cachingEnabled: true,
+                    voiceId: "voiceId",
+                    model: "assemblyai-tts-1-1",
+                    language: "en",
+                    chunkPlan: {
+                        enabled: true,
+                        minCharacters: 30,
+                        punctuationBoundaries: [
+                            "\u3002",
+                            "\uFF0C",
+                            ".",
+                            "!",
+                            "?",
+                            ";",
+                            "\u060C",
+                            "\u06D4",
+                            "\u0964",
+                            "\u0965",
+                            "|",
+                            "||",
+                            ",",
+                            ":",
+                        ],
+                        formatPlan: {
+                            enabled: true,
+                            numberToDigitsCutoff: 2025,
+                        },
+                    },
+                    fallbackPlan: {
+                        voices: [
+                            {
+                                provider: "assembly-ai",
+                                cachingEnabled: true,
+                                chunkPlan: {
+                                    enabled: true,
+                                    minCharacters: 30,
+                                    punctuationBoundaries: [
+                                        "\u3002",
+                                        "\uFF0C",
+                                        ".",
+                                        "!",
+                                        "?",
+                                        ";",
+                                        "\u060C",
+                                        "\u06D4",
+                                        "\u0964",
+                                        "\u0965",
+                                        "|",
+                                        "||",
+                                        ",",
+                                        ":",
+                                    ],
+                                    formatPlan: {
+                                        enabled: true,
+                                        numberToDigitsCutoff: 2025,
+                                    },
+                                },
+                            },
+                        ],
+                    },
+                },
+                transcriber: {
+                    provider: "assembly-ai",
+                    language: "multi",
+                    confidenceThreshold: 0.4,
+                    formatTurns: true,
+                    endOfTurnConfidenceThreshold: 0.7,
+                    minEndOfTurnSilenceWhenConfident: 160,
+                    maxTurnSilence: 400,
+                    vadAssistedEndpointingEnabled: true,
+                    mode: "max_accuracy",
+                    prompt: "prompt",
+                    agentContext: "agentContext",
+                    agentContextAutoUpdateEnabled: true,
+                    languageCodes: ["en"],
+                    speechModel: "universal-streaming-english",
+                    keytermsPrompt: ["keytermsPrompt"],
+                    disablePartialTranscripts: true,
+                    fallbackPlan: {
+                        transcribers: [
+                            {
+                                provider: "assembly-ai",
+                                confidenceThreshold: 0.4,
+                                formatTurns: true,
+                                endOfTurnConfidenceThreshold: 0.7,
+                                minEndOfTurnSilenceWhenConfident: 160,
+                                maxTurnSilence: 400,
+                                vadAssistedEndpointingEnabled: true,
+                            },
+                        ],
+                    },
+                },
                 "tools:append": [
                     {
                         type: "apiRequest",
@@ -11401,9 +11325,6 @@ describe("SquadsClient", () => {
                         credentialId: "550e8400-e29b-41d4-a716-446655440000",
                         url: "url",
                         backoffPlan: {
-                            type: {
-                                key: "value",
-                            },
                             maxRetries: 0,
                             baseDelaySeconds: 1,
                             excludedStatusCodes: [
@@ -11431,6 +11352,8 @@ describe("SquadsClient", () => {
                                     },
                                 },
                             ],
+                            message:
+                                "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                         },
                     },
                 ],
@@ -11449,9 +11372,8 @@ describe("SquadsClient", () => {
                         message:
                             "For quality purposes, this call may be recorded. Please stay on the line if you agree or end the call if you do not consent.",
                         voice: {
-                            provider: "azure",
+                            provider: "assembly-ai",
                             cachingEnabled: true,
-                            voiceId: "andrew",
                             chunkPlan: {
                                 enabled: true,
                                 minCharacters: 30,
@@ -11479,9 +11401,8 @@ describe("SquadsClient", () => {
                             fallbackPlan: {
                                 voices: [
                                     {
-                                        provider: "azure",
+                                        provider: "assembly-ai",
                                         cachingEnabled: true,
-                                        voiceId: "andrew",
                                         chunkPlan: {
                                             enabled: true,
                                             minCharacters: 30,
@@ -11517,6 +11438,9 @@ describe("SquadsClient", () => {
                     key: "value",
                 },
                 backgroundSpeechDenoisingPlan: {
+                    smartDenoisingPlan: {
+                        intensity: 100,
+                    },
                     fourierDenoisingPlan: {
                         mediaDetectionEnabled: true,
                         staticThreshold: -35,
@@ -11530,6 +11454,7 @@ describe("SquadsClient", () => {
                     recordingFormat: "wav;l16",
                     recordingUseCustomStorageEnabled: true,
                     videoRecordingEnabled: false,
+                    videoRecordingResolution: "720p",
                     fullMessageHistoryEnabled: false,
                     pcapEnabled: true,
                     pcapS3PathPrefix: "/pcaps",
@@ -11581,6 +11506,7 @@ describe("SquadsClient", () => {
                         },
                     ],
                     loggingPath: "loggingPath",
+                    callReportPath: "callReportPath",
                 },
                 startSpeakingPlan: {
                     waitSeconds: 0.4,
@@ -11669,9 +11595,6 @@ describe("SquadsClient", () => {
                         key: "value",
                     },
                     backoffPlan: {
-                        type: {
-                            key: "value",
-                        },
                         maxRetries: 0,
                         baseDelaySeconds: 1,
                         excludedStatusCodes: [
@@ -11691,9 +11614,11 @@ describe("SquadsClient", () => {
                     },
                 },
                 keypadInputPlan: {
+                    variableName: "variableName",
                     enabled: true,
                     timeoutSeconds: 1.1,
                     delimiters: "#",
+                    triggerResponseEnabled: true,
                 },
             },
             id: "id",
@@ -11760,7 +11685,6 @@ describe("SquadsClient", () => {
                                     credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                     url: "url",
                                     backoffPlan: {
-                                        type: { key: "value" },
                                         maxRetries: 0,
                                         baseDelaySeconds: 1,
                                         excludedStatusCodes: [
@@ -11778,6 +11702,8 @@ describe("SquadsClient", () => {
                                                 target: { position: -1 },
                                             },
                                         ],
+                                        message:
+                                            "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                     },
                                 },
                             ],
@@ -11788,7 +11714,6 @@ describe("SquadsClient", () => {
                                     credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                     staticIpAddressesEnabled: false,
                                     backoffPlan: {
-                                        type: { key: "value" },
                                         maxRetries: 0,
                                         baseDelaySeconds: 1,
                                         excludedStatusCodes: [
@@ -11803,9 +11728,8 @@ describe("SquadsClient", () => {
                             model: "claude-3-opus-20240229",
                         },
                         voice: {
-                            provider: "azure",
+                            provider: "assembly-ai",
                             cachingEnabled: true,
-                            voiceId: "andrew",
                             chunkPlan: {
                                 enabled: true,
                                 minCharacters: 30,
@@ -11830,9 +11754,8 @@ describe("SquadsClient", () => {
                             fallbackPlan: {
                                 voices: [
                                     {
-                                        provider: "azure",
+                                        provider: "assembly-ai",
                                         cachingEnabled: true,
-                                        voiceId: "andrew",
                                         chunkPlan: {
                                             enabled: true,
                                             minCharacters: 30,
@@ -11906,7 +11829,6 @@ describe("SquadsClient", () => {
                                             credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                             url: "url",
                                             backoffPlan: {
-                                                type: { key: "value" },
                                                 maxRetries: 0,
                                                 baseDelaySeconds: 1,
                                                 excludedStatusCodes: [
@@ -11924,6 +11846,8 @@ describe("SquadsClient", () => {
                                                         target: { position: -1 },
                                                     },
                                                 ],
+                                                message:
+                                                    "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                             },
                                         },
                                     },
@@ -11936,9 +11860,8 @@ describe("SquadsClient", () => {
                                 message:
                                     "For quality purposes, this call may be recorded. Please stay on the line if you agree or end the call if you do not consent.",
                                 voice: {
-                                    provider: "azure",
+                                    provider: "assembly-ai",
                                     cachingEnabled: true,
-                                    voiceId: "andrew",
                                     chunkPlan: {
                                         enabled: true,
                                         minCharacters: 30,
@@ -11963,9 +11886,8 @@ describe("SquadsClient", () => {
                                     fallbackPlan: {
                                         voices: [
                                             {
-                                                provider: "azure",
+                                                provider: "assembly-ai",
                                                 cachingEnabled: true,
-                                                voiceId: "andrew",
                                                 chunkPlan: {
                                                     enabled: true,
                                                     minCharacters: 30,
@@ -11995,6 +11917,7 @@ describe("SquadsClient", () => {
                             },
                         },
                         backgroundSpeechDenoisingPlan: {
+                            smartDenoisingPlan: { intensity: 100 },
                             fourierDenoisingPlan: {
                                 mediaDetectionEnabled: true,
                                 staticThreshold: -35,
@@ -12098,7 +12021,6 @@ describe("SquadsClient", () => {
                             credentialId: "550e8400-e29b-41d4-a716-446655440000",
                             staticIpAddressesEnabled: false,
                             backoffPlan: {
-                                type: { key: "value" },
                                 maxRetries: 0,
                                 baseDelaySeconds: 1,
                                 excludedStatusCodes: [
@@ -12111,6 +12033,186 @@ describe("SquadsClient", () => {
                         },
                     },
                     assistantOverrides: {
+                        model: {
+                            provider: "anthropic",
+                            tools: [
+                                {
+                                    type: "apiRequest",
+                                    messages: [{ type: "request-start", blocking: false }],
+                                    method: "POST",
+                                    timeoutSeconds: 20,
+                                    credentialId: "550e8400-e29b-41d4-a716-446655440000",
+                                    url: "url",
+                                    backoffPlan: {
+                                        maxRetries: 0,
+                                        baseDelaySeconds: 1,
+                                        excludedStatusCodes: [
+                                            { key: "value" },
+                                            { key: "value" },
+                                            { key: "value" },
+                                            { key: "value" },
+                                        ],
+                                    },
+                                    rejectionPlan: {
+                                        conditions: [
+                                            {
+                                                type: "regex",
+                                                regex: "\\\\b(cancel|stop|wait)\\\\b - Matches whole words",
+                                                target: { position: -1 },
+                                            },
+                                        ],
+                                        message:
+                                            "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
+                                    },
+                                },
+                            ],
+                            knowledgeBase: {
+                                provider: "custom-knowledge-base",
+                                server: {
+                                    timeoutSeconds: 20,
+                                    credentialId: "550e8400-e29b-41d4-a716-446655440000",
+                                    staticIpAddressesEnabled: false,
+                                    backoffPlan: {
+                                        maxRetries: 0,
+                                        baseDelaySeconds: 1,
+                                        excludedStatusCodes: [
+                                            { key: "value" },
+                                            { key: "value" },
+                                            { key: "value" },
+                                            { key: "value" },
+                                        ],
+                                    },
+                                },
+                            },
+                            model: "claude-3-opus-20240229",
+                        },
+                        firstMessage: "Hello! How can I help you today?",
+                        clientMessages: [
+                            "conversation-update",
+                            "function-call",
+                            "hang",
+                            "model-output",
+                            "speech-update",
+                            "status-update",
+                            "transfer-update",
+                            "transcript",
+                            "tool-calls",
+                            "user-interrupted",
+                            "voice-input",
+                            "workflow.node.started",
+                            "assistant.started",
+                        ],
+                        serverMessages: [
+                            "conversation-update",
+                            "end-of-call-report",
+                            "function-call",
+                            "hang",
+                            "speech-update",
+                            "status-update",
+                            "tool-calls",
+                            "transfer-destination-request",
+                            "handoff-destination-request",
+                            "user-interrupted",
+                            "assistant.started",
+                        ],
+                        maxDurationSeconds: 600,
+                        backgroundSound: "https://example.com/my-sound.mp3",
+                        modelOutputInMessagesEnabled: false,
+                        transportConfigurations: [{ provider: "twilio", timeout: 60, record: false }],
+                        credentials: [{ provider: "11labs", apiKey: "apiKey" }],
+                        hooks: [
+                            {
+                                on: "call.ending",
+                                do: [
+                                    {
+                                        type: "tool",
+                                        tool: {
+                                            type: "apiRequest",
+                                            messages: [{ type: "request-start", blocking: false }],
+                                            method: "POST",
+                                            timeoutSeconds: 20,
+                                            credentialId: "550e8400-e29b-41d4-a716-446655440000",
+                                            url: "url",
+                                            backoffPlan: {
+                                                maxRetries: 0,
+                                                baseDelaySeconds: 1,
+                                                excludedStatusCodes: [
+                                                    { key: "value" },
+                                                    { key: "value" },
+                                                    { key: "value" },
+                                                    { key: "value" },
+                                                ],
+                                            },
+                                            rejectionPlan: {
+                                                conditions: [
+                                                    {
+                                                        type: "regex",
+                                                        regex: "\\\\b(cancel|stop|wait)\\\\b - Matches whole words",
+                                                        target: { position: -1 },
+                                                    },
+                                                ],
+                                                message:
+                                                    "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
+                                            },
+                                        },
+                                    },
+                                ],
+                            },
+                        ],
+                        voice: {
+                            provider: "assembly-ai",
+                            cachingEnabled: true,
+                            chunkPlan: {
+                                enabled: true,
+                                minCharacters: 30,
+                                punctuationBoundaries: [
+                                    "。",
+                                    "，",
+                                    ".",
+                                    "!",
+                                    "?",
+                                    ";",
+                                    "،",
+                                    "۔",
+                                    "।",
+                                    "॥",
+                                    "|",
+                                    "||",
+                                    ",",
+                                    ":",
+                                ],
+                                formatPlan: { enabled: true, numberToDigitsCutoff: 2025 },
+                            },
+                            fallbackPlan: {
+                                voices: [
+                                    {
+                                        provider: "assembly-ai",
+                                        cachingEnabled: true,
+                                        chunkPlan: {
+                                            enabled: true,
+                                            minCharacters: 30,
+                                            punctuationBoundaries: [
+                                                "。",
+                                                "，",
+                                                ".",
+                                                "!",
+                                                "?",
+                                                ";",
+                                                "،",
+                                                "۔",
+                                                "।",
+                                                "॥",
+                                                "|",
+                                                "||",
+                                                ",",
+                                                ":",
+                                            ],
+                                            formatPlan: { enabled: true, numberToDigitsCutoff: 2025 },
+                                        },
+                                    },
+                                ],
+                            },
+                        },
                         transcriber: {
                             provider: "assembly-ai",
                             confidenceThreshold: 0.4,
@@ -12133,187 +12235,6 @@ describe("SquadsClient", () => {
                                 ],
                             },
                         },
-                        model: {
-                            provider: "anthropic",
-                            tools: [
-                                {
-                                    type: "apiRequest",
-                                    messages: [{ type: "request-start", blocking: false }],
-                                    method: "POST",
-                                    timeoutSeconds: 20,
-                                    credentialId: "550e8400-e29b-41d4-a716-446655440000",
-                                    url: "url",
-                                    backoffPlan: {
-                                        type: { key: "value" },
-                                        maxRetries: 0,
-                                        baseDelaySeconds: 1,
-                                        excludedStatusCodes: [
-                                            { key: "value" },
-                                            { key: "value" },
-                                            { key: "value" },
-                                            { key: "value" },
-                                        ],
-                                    },
-                                    rejectionPlan: {
-                                        conditions: [
-                                            {
-                                                type: "regex",
-                                                regex: "\\\\b(cancel|stop|wait)\\\\b - Matches whole words",
-                                                target: { position: -1 },
-                                            },
-                                        ],
-                                    },
-                                },
-                            ],
-                            knowledgeBase: {
-                                provider: "custom-knowledge-base",
-                                server: {
-                                    timeoutSeconds: 20,
-                                    credentialId: "550e8400-e29b-41d4-a716-446655440000",
-                                    staticIpAddressesEnabled: false,
-                                    backoffPlan: {
-                                        type: { key: "value" },
-                                        maxRetries: 0,
-                                        baseDelaySeconds: 1,
-                                        excludedStatusCodes: [
-                                            { key: "value" },
-                                            { key: "value" },
-                                            { key: "value" },
-                                            { key: "value" },
-                                        ],
-                                    },
-                                },
-                            },
-                            model: "claude-3-opus-20240229",
-                        },
-                        voice: {
-                            provider: "azure",
-                            cachingEnabled: true,
-                            voiceId: "andrew",
-                            chunkPlan: {
-                                enabled: true,
-                                minCharacters: 30,
-                                punctuationBoundaries: [
-                                    "。",
-                                    "，",
-                                    ".",
-                                    "!",
-                                    "?",
-                                    ";",
-                                    "،",
-                                    "۔",
-                                    "।",
-                                    "॥",
-                                    "|",
-                                    "||",
-                                    ",",
-                                    ":",
-                                ],
-                                formatPlan: { enabled: true, numberToDigitsCutoff: 2025 },
-                            },
-                            fallbackPlan: {
-                                voices: [
-                                    {
-                                        provider: "azure",
-                                        cachingEnabled: true,
-                                        voiceId: "andrew",
-                                        chunkPlan: {
-                                            enabled: true,
-                                            minCharacters: 30,
-                                            punctuationBoundaries: [
-                                                "。",
-                                                "，",
-                                                ".",
-                                                "!",
-                                                "?",
-                                                ";",
-                                                "،",
-                                                "۔",
-                                                "।",
-                                                "॥",
-                                                "|",
-                                                "||",
-                                                ",",
-                                                ":",
-                                            ],
-                                            formatPlan: { enabled: true, numberToDigitsCutoff: 2025 },
-                                        },
-                                    },
-                                ],
-                            },
-                        },
-                        firstMessage: "Hello! How can I help you today?",
-                        clientMessages: [
-                            "conversation-update",
-                            "function-call",
-                            "hang",
-                            "model-output",
-                            "speech-update",
-                            "status-update",
-                            "transfer-update",
-                            "transcript",
-                            "tool-calls",
-                            "user-interrupted",
-                            "voice-input",
-                            "workflow.node.started",
-                            "assistant.started",
-                        ],
-                        serverMessages: [
-                            "conversation-update",
-                            "end-of-call-report",
-                            "function-call",
-                            "hang",
-                            "speech-update",
-                            "status-update",
-                            "tool-calls",
-                            "transfer-destination-request",
-                            "handoff-destination-request",
-                            "user-interrupted",
-                            "assistant.started",
-                        ],
-                        maxDurationSeconds: 600,
-                        backgroundSound: "https://example.com/my-sound.mp3",
-                        modelOutputInMessagesEnabled: false,
-                        transportConfigurations: [{ provider: "twilio", timeout: 60, record: false }],
-                        credentials: [{ provider: "11labs", apiKey: "apiKey" }],
-                        hooks: [
-                            {
-                                on: "call.ending",
-                                do: [
-                                    {
-                                        type: "tool",
-                                        tool: {
-                                            type: "apiRequest",
-                                            messages: [{ type: "request-start", blocking: false }],
-                                            method: "POST",
-                                            timeoutSeconds: 20,
-                                            credentialId: "550e8400-e29b-41d4-a716-446655440000",
-                                            url: "url",
-                                            backoffPlan: {
-                                                type: { key: "value" },
-                                                maxRetries: 0,
-                                                baseDelaySeconds: 1,
-                                                excludedStatusCodes: [
-                                                    { key: "value" },
-                                                    { key: "value" },
-                                                    { key: "value" },
-                                                    { key: "value" },
-                                                ],
-                                            },
-                                            rejectionPlan: {
-                                                conditions: [
-                                                    {
-                                                        type: "regex",
-                                                        regex: "\\\\b(cancel|stop|wait)\\\\b - Matches whole words",
-                                                        target: { position: -1 },
-                                                    },
-                                                ],
-                                            },
-                                        },
-                                    },
-                                ],
-                            },
-                        ],
                         "tools:append": [
                             {
                                 type: "apiRequest",
@@ -12323,7 +12244,6 @@ describe("SquadsClient", () => {
                                 credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                 url: "url",
                                 backoffPlan: {
-                                    type: { key: "value" },
                                     maxRetries: 0,
                                     baseDelaySeconds: 1,
                                     excludedStatusCodes: [
@@ -12341,6 +12261,8 @@ describe("SquadsClient", () => {
                                             target: { position: -1 },
                                         },
                                     ],
+                                    message:
+                                        "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                 },
                             },
                         ],
@@ -12350,9 +12272,8 @@ describe("SquadsClient", () => {
                                 message:
                                     "For quality purposes, this call may be recorded. Please stay on the line if you agree or end the call if you do not consent.",
                                 voice: {
-                                    provider: "azure",
+                                    provider: "assembly-ai",
                                     cachingEnabled: true,
-                                    voiceId: "andrew",
                                     chunkPlan: {
                                         enabled: true,
                                         minCharacters: 30,
@@ -12377,9 +12298,8 @@ describe("SquadsClient", () => {
                                     fallbackPlan: {
                                         voices: [
                                             {
-                                                provider: "azure",
+                                                provider: "assembly-ai",
                                                 cachingEnabled: true,
-                                                voiceId: "andrew",
                                                 chunkPlan: {
                                                     enabled: true,
                                                     minCharacters: 30,
@@ -12409,6 +12329,7 @@ describe("SquadsClient", () => {
                             },
                         },
                         backgroundSpeechDenoisingPlan: {
+                            smartDenoisingPlan: { intensity: 100 },
                             fourierDenoisingPlan: {
                                 mediaDetectionEnabled: true,
                                 staticThreshold: -35,
@@ -12512,7 +12433,6 @@ describe("SquadsClient", () => {
                             credentialId: "550e8400-e29b-41d4-a716-446655440000",
                             staticIpAddressesEnabled: false,
                             backoffPlan: {
-                                type: { key: "value" },
                                 maxRetries: 0,
                                 baseDelaySeconds: 1,
                                 excludedStatusCodes: [
@@ -12527,40 +12447,6 @@ describe("SquadsClient", () => {
                 },
             ],
             membersOverrides: {
-                transcriber: {
-                    provider: "assembly-ai",
-                    language: "multi",
-                    confidenceThreshold: 0.4,
-                    formatTurns: true,
-                    endOfTurnConfidenceThreshold: 0.7,
-                    minEndOfTurnSilenceWhenConfident: 160,
-                    maxTurnSilence: 400,
-                    vadAssistedEndpointingEnabled: true,
-                    mode: "max_accuracy",
-                    prompt: "prompt",
-                    agentContext: "agentContext",
-                    agentContextAutoUpdateEnabled: true,
-                    languageCodes: ["en"],
-                    speechModel: "universal-streaming-english",
-                    realtimeUrl: "realtimeUrl",
-                    wordBoost: ["wordBoost"],
-                    keytermsPrompt: ["keytermsPrompt"],
-                    endUtteranceSilenceThreshold: 1.1,
-                    disablePartialTranscripts: true,
-                    fallbackPlan: {
-                        transcribers: [
-                            {
-                                provider: "assembly-ai",
-                                confidenceThreshold: 0.4,
-                                formatTurns: true,
-                                endOfTurnConfidenceThreshold: 0.7,
-                                minEndOfTurnSilenceWhenConfident: 160,
-                                maxTurnSilence: 400,
-                                vadAssistedEndpointingEnabled: true,
-                            },
-                        ],
-                    },
-                },
                 model: {
                     provider: "anthropic",
                     messages: [{ content: null, role: "assistant" }],
@@ -12573,7 +12459,6 @@ describe("SquadsClient", () => {
                             credentialId: "550e8400-e29b-41d4-a716-446655440000",
                             url: "url",
                             backoffPlan: {
-                                type: { key: "value" },
                                 maxRetries: 0,
                                 baseDelaySeconds: 1,
                                 excludedStatusCodes: [
@@ -12591,11 +12476,15 @@ describe("SquadsClient", () => {
                                         target: { position: -1 },
                                     },
                                 ],
+                                message:
+                                    "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                             },
                         },
                     ],
                     toolIds: ["toolIds"],
                     toolRefs: [{ toolId: "toolId", version: "version" }],
+                    skillIds: ["skillIds"],
+                    skillRefs: [{ skillId: "skillId", version: "version" }],
                     knowledgeBase: {
                         provider: "custom-knowledge-base",
                         server: {
@@ -12603,7 +12492,6 @@ describe("SquadsClient", () => {
                             credentialId: "550e8400-e29b-41d4-a716-446655440000",
                             staticIpAddressesEnabled: false,
                             backoffPlan: {
-                                type: { key: "value" },
                                 maxRetries: 0,
                                 baseDelaySeconds: 1,
                                 excludedStatusCodes: [
@@ -12616,68 +12504,12 @@ describe("SquadsClient", () => {
                         },
                     },
                     model: "claude-3-opus-20240229",
+                    reasoningEffort: "none",
                     thinking: { type: "enabled", budgetTokens: 1.1 },
                     temperature: 1.1,
                     maxTokens: 1.1,
                     emotionRecognitionEnabled: true,
                     numFastTurns: 1.1,
-                },
-                voice: {
-                    provider: "azure",
-                    cachingEnabled: true,
-                    voiceId: "andrew",
-                    chunkPlan: {
-                        enabled: true,
-                        minCharacters: 30,
-                        punctuationBoundaries: [
-                            "。",
-                            "，",
-                            ".",
-                            "!",
-                            "?",
-                            ";",
-                            "،",
-                            "۔",
-                            "।",
-                            "॥",
-                            "|",
-                            "||",
-                            ",",
-                            ":",
-                        ],
-                        formatPlan: { enabled: true, numberToDigitsCutoff: 2025 },
-                    },
-                    speed: 1.1,
-                    fallbackPlan: {
-                        voices: [
-                            {
-                                provider: "azure",
-                                cachingEnabled: true,
-                                voiceId: "andrew",
-                                chunkPlan: {
-                                    enabled: true,
-                                    minCharacters: 30,
-                                    punctuationBoundaries: [
-                                        "。",
-                                        "，",
-                                        ".",
-                                        "!",
-                                        "?",
-                                        ";",
-                                        "،",
-                                        "۔",
-                                        "।",
-                                        "॥",
-                                        "|",
-                                        "||",
-                                        ",",
-                                        ":",
-                                    ],
-                                    formatPlan: { enabled: true, numberToDigitsCutoff: 2025 },
-                                },
-                            },
-                        ],
-                    },
                 },
                 firstMessage: "Hello! How can I help you today?",
                 firstMessageInterruptionsEnabled: true,
@@ -12720,6 +12552,7 @@ describe("SquadsClient", () => {
                     promptName: "promptName",
                     promptVersion: 1.1,
                     traceName: "traceName",
+                    environment: "environment",
                     tags: ["tags"],
                     metadata: { key: "value" },
                 },
@@ -12738,7 +12571,6 @@ describe("SquadsClient", () => {
                                     credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                     url: "url",
                                     backoffPlan: {
-                                        type: { key: "value" },
                                         maxRetries: 0,
                                         baseDelaySeconds: 1,
                                         excludedStatusCodes: [
@@ -12756,12 +12588,102 @@ describe("SquadsClient", () => {
                                                 target: { position: -1 },
                                             },
                                         ],
+                                        message:
+                                            "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                     },
                                 },
                             },
                         ],
                     },
                 ],
+                voice: {
+                    provider: "assembly-ai",
+                    cachingEnabled: true,
+                    voiceId: "voiceId",
+                    model: "assemblyai-tts-1-1",
+                    language: "en",
+                    chunkPlan: {
+                        enabled: true,
+                        minCharacters: 30,
+                        punctuationBoundaries: [
+                            "。",
+                            "，",
+                            ".",
+                            "!",
+                            "?",
+                            ";",
+                            "،",
+                            "۔",
+                            "।",
+                            "॥",
+                            "|",
+                            "||",
+                            ",",
+                            ":",
+                        ],
+                        formatPlan: { enabled: true, numberToDigitsCutoff: 2025 },
+                    },
+                    fallbackPlan: {
+                        voices: [
+                            {
+                                provider: "assembly-ai",
+                                cachingEnabled: true,
+                                chunkPlan: {
+                                    enabled: true,
+                                    minCharacters: 30,
+                                    punctuationBoundaries: [
+                                        "。",
+                                        "，",
+                                        ".",
+                                        "!",
+                                        "?",
+                                        ";",
+                                        "،",
+                                        "۔",
+                                        "।",
+                                        "॥",
+                                        "|",
+                                        "||",
+                                        ",",
+                                        ":",
+                                    ],
+                                    formatPlan: { enabled: true, numberToDigitsCutoff: 2025 },
+                                },
+                            },
+                        ],
+                    },
+                },
+                transcriber: {
+                    provider: "assembly-ai",
+                    language: "multi",
+                    confidenceThreshold: 0.4,
+                    formatTurns: true,
+                    endOfTurnConfidenceThreshold: 0.7,
+                    minEndOfTurnSilenceWhenConfident: 160,
+                    maxTurnSilence: 400,
+                    vadAssistedEndpointingEnabled: true,
+                    mode: "max_accuracy",
+                    prompt: "prompt",
+                    agentContext: "agentContext",
+                    agentContextAutoUpdateEnabled: true,
+                    languageCodes: ["en"],
+                    speechModel: "universal-streaming-english",
+                    keytermsPrompt: ["keytermsPrompt"],
+                    disablePartialTranscripts: true,
+                    fallbackPlan: {
+                        transcribers: [
+                            {
+                                provider: "assembly-ai",
+                                confidenceThreshold: 0.4,
+                                formatTurns: true,
+                                endOfTurnConfidenceThreshold: 0.7,
+                                minEndOfTurnSilenceWhenConfident: 160,
+                                maxTurnSilence: 400,
+                                vadAssistedEndpointingEnabled: true,
+                            },
+                        ],
+                    },
+                },
                 "tools:append": [
                     {
                         type: "apiRequest",
@@ -12771,7 +12693,6 @@ describe("SquadsClient", () => {
                         credentialId: "550e8400-e29b-41d4-a716-446655440000",
                         url: "url",
                         backoffPlan: {
-                            type: { key: "value" },
                             maxRetries: 0,
                             baseDelaySeconds: 1,
                             excludedStatusCodes: [
@@ -12789,6 +12710,8 @@ describe("SquadsClient", () => {
                                     target: { position: -1 },
                                 },
                             ],
+                            message:
+                                "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                         },
                     },
                 ],
@@ -12805,9 +12728,8 @@ describe("SquadsClient", () => {
                         message:
                             "For quality purposes, this call may be recorded. Please stay on the line if you agree or end the call if you do not consent.",
                         voice: {
-                            provider: "azure",
+                            provider: "assembly-ai",
                             cachingEnabled: true,
-                            voiceId: "andrew",
                             chunkPlan: {
                                 enabled: true,
                                 minCharacters: 30,
@@ -12832,9 +12754,8 @@ describe("SquadsClient", () => {
                             fallbackPlan: {
                                 voices: [
                                     {
-                                        provider: "azure",
+                                        provider: "assembly-ai",
                                         cachingEnabled: true,
-                                        voiceId: "andrew",
                                         chunkPlan: {
                                             enabled: true,
                                             minCharacters: 30,
@@ -12865,6 +12786,7 @@ describe("SquadsClient", () => {
                 },
                 metadata: { key: "value" },
                 backgroundSpeechDenoisingPlan: {
+                    smartDenoisingPlan: { intensity: 100 },
                     fourierDenoisingPlan: {
                         mediaDetectionEnabled: true,
                         staticThreshold: -35,
@@ -12878,6 +12800,7 @@ describe("SquadsClient", () => {
                     recordingFormat: "wav;l16",
                     recordingUseCustomStorageEnabled: true,
                     videoRecordingEnabled: false,
+                    videoRecordingResolution: "720p",
                     fullMessageHistoryEnabled: false,
                     pcapEnabled: true,
                     pcapS3PathPrefix: "/pcaps",
@@ -12910,6 +12833,7 @@ describe("SquadsClient", () => {
                         },
                     ],
                     loggingPath: "loggingPath",
+                    callReportPath: "callReportPath",
                 },
                 startSpeakingPlan: {
                     waitSeconds: 0.4,
@@ -12988,13 +12912,18 @@ describe("SquadsClient", () => {
                     url: "url",
                     headers: { key: "value" },
                     backoffPlan: {
-                        type: { key: "value" },
                         maxRetries: 0,
                         baseDelaySeconds: 1,
                         excludedStatusCodes: [{ key: "value" }, { key: "value" }, { key: "value" }, { key: "value" }],
                     },
                 },
-                keypadInputPlan: { enabled: true, timeoutSeconds: 1.1, delimiters: "#" },
+                keypadInputPlan: {
+                    variableName: "variableName",
+                    enabled: true,
+                    timeoutSeconds: 1.1,
+                    delimiters: "#",
+                    triggerResponseEnabled: true,
+                },
             },
             id: "id",
             orgId: "orgId",
@@ -13078,9 +13007,6 @@ describe("SquadsClient", () => {
                                     credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                     url: "url",
                                     backoffPlan: {
-                                        type: {
-                                            key: "value",
-                                        },
                                         maxRetries: 0,
                                         baseDelaySeconds: 1,
                                         excludedStatusCodes: [
@@ -13108,6 +13034,8 @@ describe("SquadsClient", () => {
                                                 },
                                             },
                                         ],
+                                        message:
+                                            "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                     },
                                 },
                             ],
@@ -13118,9 +13046,6 @@ describe("SquadsClient", () => {
                                     credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                     staticIpAddressesEnabled: false,
                                     backoffPlan: {
-                                        type: {
-                                            key: "value",
-                                        },
                                         maxRetries: 0,
                                         baseDelaySeconds: 1,
                                         excludedStatusCodes: [
@@ -13143,9 +13068,8 @@ describe("SquadsClient", () => {
                             model: "claude-3-opus-20240229",
                         },
                         voice: {
-                            provider: "azure",
+                            provider: "assembly-ai",
                             cachingEnabled: true,
-                            voiceId: "andrew",
                             chunkPlan: {
                                 enabled: true,
                                 minCharacters: 30,
@@ -13173,9 +13097,8 @@ describe("SquadsClient", () => {
                             fallbackPlan: {
                                 voices: [
                                     {
-                                        provider: "azure",
+                                        provider: "assembly-ai",
                                         cachingEnabled: true,
-                                        voiceId: "andrew",
                                         chunkPlan: {
                                             enabled: true,
                                             minCharacters: 30,
@@ -13268,9 +13191,6 @@ describe("SquadsClient", () => {
                                             credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                             url: "url",
                                             backoffPlan: {
-                                                type: {
-                                                    key: "value",
-                                                },
                                                 maxRetries: 0,
                                                 baseDelaySeconds: 1,
                                                 excludedStatusCodes: [
@@ -13298,6 +13218,8 @@ describe("SquadsClient", () => {
                                                         },
                                                     },
                                                 ],
+                                                message:
+                                                    "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                             },
                                         },
                                     },
@@ -13310,9 +13232,8 @@ describe("SquadsClient", () => {
                                 message:
                                     "For quality purposes, this call may be recorded. Please stay on the line if you agree or end the call if you do not consent.",
                                 voice: {
-                                    provider: "azure",
+                                    provider: "assembly-ai",
                                     cachingEnabled: true,
-                                    voiceId: "andrew",
                                     chunkPlan: {
                                         enabled: true,
                                         minCharacters: 30,
@@ -13340,9 +13261,8 @@ describe("SquadsClient", () => {
                                     fallbackPlan: {
                                         voices: [
                                             {
-                                                provider: "azure",
+                                                provider: "assembly-ai",
                                                 cachingEnabled: true,
-                                                voiceId: "andrew",
                                                 chunkPlan: {
                                                     enabled: true,
                                                     minCharacters: 30,
@@ -13375,6 +13295,9 @@ describe("SquadsClient", () => {
                             },
                         },
                         backgroundSpeechDenoisingPlan: {
+                            smartDenoisingPlan: {
+                                intensity: 100,
+                            },
                             fourierDenoisingPlan: {
                                 mediaDetectionEnabled: true,
                                 staticThreshold: -35,
@@ -13492,9 +13415,6 @@ describe("SquadsClient", () => {
                             credentialId: "550e8400-e29b-41d4-a716-446655440000",
                             staticIpAddressesEnabled: false,
                             backoffPlan: {
-                                type: {
-                                    key: "value",
-                                },
                                 maxRetries: 0,
                                 baseDelaySeconds: 1,
                                 excludedStatusCodes: [
@@ -13515,28 +13435,6 @@ describe("SquadsClient", () => {
                         },
                     },
                     assistantOverrides: {
-                        transcriber: {
-                            provider: "assembly-ai",
-                            confidenceThreshold: 0.4,
-                            formatTurns: true,
-                            endOfTurnConfidenceThreshold: 0.7,
-                            minEndOfTurnSilenceWhenConfident: 160,
-                            maxTurnSilence: 400,
-                            vadAssistedEndpointingEnabled: true,
-                            fallbackPlan: {
-                                transcribers: [
-                                    {
-                                        provider: "assembly-ai",
-                                        confidenceThreshold: 0.4,
-                                        formatTurns: true,
-                                        endOfTurnConfidenceThreshold: 0.7,
-                                        minEndOfTurnSilenceWhenConfident: 160,
-                                        maxTurnSilence: 400,
-                                        vadAssistedEndpointingEnabled: true,
-                                    },
-                                ],
-                            },
-                        },
                         model: {
                             provider: "anthropic",
                             tools: [
@@ -13553,9 +13451,6 @@ describe("SquadsClient", () => {
                                     credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                     url: "url",
                                     backoffPlan: {
-                                        type: {
-                                            key: "value",
-                                        },
                                         maxRetries: 0,
                                         baseDelaySeconds: 1,
                                         excludedStatusCodes: [
@@ -13583,6 +13478,8 @@ describe("SquadsClient", () => {
                                                 },
                                             },
                                         ],
+                                        message:
+                                            "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                     },
                                 },
                             ],
@@ -13593,9 +13490,6 @@ describe("SquadsClient", () => {
                                     credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                     staticIpAddressesEnabled: false,
                                     backoffPlan: {
-                                        type: {
-                                            key: "value",
-                                        },
                                         maxRetries: 0,
                                         baseDelaySeconds: 1,
                                         excludedStatusCodes: [
@@ -13616,68 +13510,6 @@ describe("SquadsClient", () => {
                                 },
                             },
                             model: "claude-3-opus-20240229",
-                        },
-                        voice: {
-                            provider: "azure",
-                            cachingEnabled: true,
-                            voiceId: "andrew",
-                            chunkPlan: {
-                                enabled: true,
-                                minCharacters: 30,
-                                punctuationBoundaries: [
-                                    "\u3002",
-                                    "\uFF0C",
-                                    ".",
-                                    "!",
-                                    "?",
-                                    ";",
-                                    "\u060C",
-                                    "\u06D4",
-                                    "\u0964",
-                                    "\u0965",
-                                    "|",
-                                    "||",
-                                    ",",
-                                    ":",
-                                ],
-                                formatPlan: {
-                                    enabled: true,
-                                    numberToDigitsCutoff: 2025,
-                                },
-                            },
-                            fallbackPlan: {
-                                voices: [
-                                    {
-                                        provider: "azure",
-                                        cachingEnabled: true,
-                                        voiceId: "andrew",
-                                        chunkPlan: {
-                                            enabled: true,
-                                            minCharacters: 30,
-                                            punctuationBoundaries: [
-                                                "\u3002",
-                                                "\uFF0C",
-                                                ".",
-                                                "!",
-                                                "?",
-                                                ";",
-                                                "\u060C",
-                                                "\u06D4",
-                                                "\u0964",
-                                                "\u0965",
-                                                "|",
-                                                "||",
-                                                ",",
-                                                ":",
-                                            ],
-                                            formatPlan: {
-                                                enabled: true,
-                                                numberToDigitsCutoff: 2025,
-                                            },
-                                        },
-                                    },
-                                ],
-                            },
                         },
                         firstMessage: "Hello! How can I help you today?",
                         clientMessages: [
@@ -13743,9 +13575,6 @@ describe("SquadsClient", () => {
                                             credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                             url: "url",
                                             backoffPlan: {
-                                                type: {
-                                                    key: "value",
-                                                },
                                                 maxRetries: 0,
                                                 baseDelaySeconds: 1,
                                                 excludedStatusCodes: [
@@ -13773,12 +13602,96 @@ describe("SquadsClient", () => {
                                                         },
                                                     },
                                                 ],
+                                                message:
+                                                    "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                             },
                                         },
                                     },
                                 ],
                             },
                         ],
+                        voice: {
+                            provider: "assembly-ai",
+                            cachingEnabled: true,
+                            chunkPlan: {
+                                enabled: true,
+                                minCharacters: 30,
+                                punctuationBoundaries: [
+                                    "\u3002",
+                                    "\uFF0C",
+                                    ".",
+                                    "!",
+                                    "?",
+                                    ";",
+                                    "\u060C",
+                                    "\u06D4",
+                                    "\u0964",
+                                    "\u0965",
+                                    "|",
+                                    "||",
+                                    ",",
+                                    ":",
+                                ],
+                                formatPlan: {
+                                    enabled: true,
+                                    numberToDigitsCutoff: 2025,
+                                },
+                            },
+                            fallbackPlan: {
+                                voices: [
+                                    {
+                                        provider: "assembly-ai",
+                                        cachingEnabled: true,
+                                        chunkPlan: {
+                                            enabled: true,
+                                            minCharacters: 30,
+                                            punctuationBoundaries: [
+                                                "\u3002",
+                                                "\uFF0C",
+                                                ".",
+                                                "!",
+                                                "?",
+                                                ";",
+                                                "\u060C",
+                                                "\u06D4",
+                                                "\u0964",
+                                                "\u0965",
+                                                "|",
+                                                "||",
+                                                ",",
+                                                ":",
+                                            ],
+                                            formatPlan: {
+                                                enabled: true,
+                                                numberToDigitsCutoff: 2025,
+                                            },
+                                        },
+                                    },
+                                ],
+                            },
+                        },
+                        transcriber: {
+                            provider: "assembly-ai",
+                            confidenceThreshold: 0.4,
+                            formatTurns: true,
+                            endOfTurnConfidenceThreshold: 0.7,
+                            minEndOfTurnSilenceWhenConfident: 160,
+                            maxTurnSilence: 400,
+                            vadAssistedEndpointingEnabled: true,
+                            fallbackPlan: {
+                                transcribers: [
+                                    {
+                                        provider: "assembly-ai",
+                                        confidenceThreshold: 0.4,
+                                        formatTurns: true,
+                                        endOfTurnConfidenceThreshold: 0.7,
+                                        minEndOfTurnSilenceWhenConfident: 160,
+                                        maxTurnSilence: 400,
+                                        vadAssistedEndpointingEnabled: true,
+                                    },
+                                ],
+                            },
+                        },
                         "tools:append": [
                             {
                                 type: "apiRequest",
@@ -13793,9 +13706,6 @@ describe("SquadsClient", () => {
                                 credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                 url: "url",
                                 backoffPlan: {
-                                    type: {
-                                        key: "value",
-                                    },
                                     maxRetries: 0,
                                     baseDelaySeconds: 1,
                                     excludedStatusCodes: [
@@ -13823,6 +13733,8 @@ describe("SquadsClient", () => {
                                             },
                                         },
                                     ],
+                                    message:
+                                        "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                 },
                             },
                         ],
@@ -13832,9 +13744,8 @@ describe("SquadsClient", () => {
                                 message:
                                     "For quality purposes, this call may be recorded. Please stay on the line if you agree or end the call if you do not consent.",
                                 voice: {
-                                    provider: "azure",
+                                    provider: "assembly-ai",
                                     cachingEnabled: true,
-                                    voiceId: "andrew",
                                     chunkPlan: {
                                         enabled: true,
                                         minCharacters: 30,
@@ -13862,9 +13773,8 @@ describe("SquadsClient", () => {
                                     fallbackPlan: {
                                         voices: [
                                             {
-                                                provider: "azure",
+                                                provider: "assembly-ai",
                                                 cachingEnabled: true,
-                                                voiceId: "andrew",
                                                 chunkPlan: {
                                                     enabled: true,
                                                     minCharacters: 30,
@@ -13897,6 +13807,9 @@ describe("SquadsClient", () => {
                             },
                         },
                         backgroundSpeechDenoisingPlan: {
+                            smartDenoisingPlan: {
+                                intensity: 100,
+                            },
                             fourierDenoisingPlan: {
                                 mediaDetectionEnabled: true,
                                 staticThreshold: -35,
@@ -14014,9 +13927,6 @@ describe("SquadsClient", () => {
                             credentialId: "550e8400-e29b-41d4-a716-446655440000",
                             staticIpAddressesEnabled: false,
                             backoffPlan: {
-                                type: {
-                                    key: "value",
-                                },
                                 maxRetries: 0,
                                 baseDelaySeconds: 1,
                                 excludedStatusCodes: [
@@ -14039,40 +13949,6 @@ describe("SquadsClient", () => {
                 },
             ],
             membersOverrides: {
-                transcriber: {
-                    provider: "assembly-ai",
-                    language: "multi",
-                    confidenceThreshold: 0.4,
-                    formatTurns: true,
-                    endOfTurnConfidenceThreshold: 0.7,
-                    minEndOfTurnSilenceWhenConfident: 160,
-                    maxTurnSilence: 400,
-                    vadAssistedEndpointingEnabled: true,
-                    mode: "max_accuracy",
-                    prompt: "prompt",
-                    agentContext: "agentContext",
-                    agentContextAutoUpdateEnabled: true,
-                    languageCodes: ["en"],
-                    speechModel: "universal-streaming-english",
-                    realtimeUrl: "realtimeUrl",
-                    wordBoost: ["wordBoost"],
-                    keytermsPrompt: ["keytermsPrompt"],
-                    endUtteranceSilenceThreshold: 1.1,
-                    disablePartialTranscripts: true,
-                    fallbackPlan: {
-                        transcribers: [
-                            {
-                                provider: "assembly-ai",
-                                confidenceThreshold: 0.4,
-                                formatTurns: true,
-                                endOfTurnConfidenceThreshold: 0.7,
-                                minEndOfTurnSilenceWhenConfident: 160,
-                                maxTurnSilence: 400,
-                                vadAssistedEndpointingEnabled: true,
-                            },
-                        ],
-                    },
-                },
                 model: {
                     provider: "anthropic",
                     messages: [
@@ -14095,9 +13971,6 @@ describe("SquadsClient", () => {
                             credentialId: "550e8400-e29b-41d4-a716-446655440000",
                             url: "url",
                             backoffPlan: {
-                                type: {
-                                    key: "value",
-                                },
                                 maxRetries: 0,
                                 baseDelaySeconds: 1,
                                 excludedStatusCodes: [
@@ -14125,6 +13998,8 @@ describe("SquadsClient", () => {
                                         },
                                     },
                                 ],
+                                message:
+                                    "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                             },
                         },
                     ],
@@ -14135,6 +14010,13 @@ describe("SquadsClient", () => {
                             version: "version",
                         },
                     ],
+                    skillIds: ["skillIds"],
+                    skillRefs: [
+                        {
+                            skillId: "skillId",
+                            version: "version",
+                        },
+                    ],
                     knowledgeBase: {
                         provider: "custom-knowledge-base",
                         server: {
@@ -14142,9 +14024,6 @@ describe("SquadsClient", () => {
                             credentialId: "550e8400-e29b-41d4-a716-446655440000",
                             staticIpAddressesEnabled: false,
                             backoffPlan: {
-                                type: {
-                                    key: "value",
-                                },
                                 maxRetries: 0,
                                 baseDelaySeconds: 1,
                                 excludedStatusCodes: [
@@ -14165,6 +14044,7 @@ describe("SquadsClient", () => {
                         },
                     },
                     model: "claude-3-opus-20240229",
+                    reasoningEffort: "none",
                     thinking: {
                         type: "enabled",
                         budgetTokens: 1.1,
@@ -14173,69 +14053,6 @@ describe("SquadsClient", () => {
                     maxTokens: 1.1,
                     emotionRecognitionEnabled: true,
                     numFastTurns: 1.1,
-                },
-                voice: {
-                    provider: "azure",
-                    cachingEnabled: true,
-                    voiceId: "andrew",
-                    chunkPlan: {
-                        enabled: true,
-                        minCharacters: 30,
-                        punctuationBoundaries: [
-                            "\u3002",
-                            "\uFF0C",
-                            ".",
-                            "!",
-                            "?",
-                            ";",
-                            "\u060C",
-                            "\u06D4",
-                            "\u0964",
-                            "\u0965",
-                            "|",
-                            "||",
-                            ",",
-                            ":",
-                        ],
-                        formatPlan: {
-                            enabled: true,
-                            numberToDigitsCutoff: 2025,
-                        },
-                    },
-                    speed: 1.1,
-                    fallbackPlan: {
-                        voices: [
-                            {
-                                provider: "azure",
-                                cachingEnabled: true,
-                                voiceId: "andrew",
-                                chunkPlan: {
-                                    enabled: true,
-                                    minCharacters: 30,
-                                    punctuationBoundaries: [
-                                        "\u3002",
-                                        "\uFF0C",
-                                        ".",
-                                        "!",
-                                        "?",
-                                        ";",
-                                        "\u060C",
-                                        "\u06D4",
-                                        "\u0964",
-                                        "\u0965",
-                                        "|",
-                                        "||",
-                                        ",",
-                                        ":",
-                                    ],
-                                    formatPlan: {
-                                        enabled: true,
-                                        numberToDigitsCutoff: 2025,
-                                    },
-                                },
-                            },
-                        ],
-                    },
                 },
                 firstMessage: "Hello! How can I help you today?",
                 firstMessageInterruptionsEnabled: true,
@@ -14284,6 +14101,7 @@ describe("SquadsClient", () => {
                     promptName: "promptName",
                     promptVersion: 1.1,
                     traceName: "traceName",
+                    environment: "environment",
                     tags: ["tags"],
                     metadata: {
                         key: "value",
@@ -14314,9 +14132,6 @@ describe("SquadsClient", () => {
                                     credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                     url: "url",
                                     backoffPlan: {
-                                        type: {
-                                            key: "value",
-                                        },
                                         maxRetries: 0,
                                         baseDelaySeconds: 1,
                                         excludedStatusCodes: [
@@ -14344,12 +14159,108 @@ describe("SquadsClient", () => {
                                                 },
                                             },
                                         ],
+                                        message:
+                                            "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                     },
                                 },
                             },
                         ],
                     },
                 ],
+                voice: {
+                    provider: "assembly-ai",
+                    cachingEnabled: true,
+                    voiceId: "voiceId",
+                    model: "assemblyai-tts-1-1",
+                    language: "en",
+                    chunkPlan: {
+                        enabled: true,
+                        minCharacters: 30,
+                        punctuationBoundaries: [
+                            "\u3002",
+                            "\uFF0C",
+                            ".",
+                            "!",
+                            "?",
+                            ";",
+                            "\u060C",
+                            "\u06D4",
+                            "\u0964",
+                            "\u0965",
+                            "|",
+                            "||",
+                            ",",
+                            ":",
+                        ],
+                        formatPlan: {
+                            enabled: true,
+                            numberToDigitsCutoff: 2025,
+                        },
+                    },
+                    fallbackPlan: {
+                        voices: [
+                            {
+                                provider: "assembly-ai",
+                                cachingEnabled: true,
+                                chunkPlan: {
+                                    enabled: true,
+                                    minCharacters: 30,
+                                    punctuationBoundaries: [
+                                        "\u3002",
+                                        "\uFF0C",
+                                        ".",
+                                        "!",
+                                        "?",
+                                        ";",
+                                        "\u060C",
+                                        "\u06D4",
+                                        "\u0964",
+                                        "\u0965",
+                                        "|",
+                                        "||",
+                                        ",",
+                                        ":",
+                                    ],
+                                    formatPlan: {
+                                        enabled: true,
+                                        numberToDigitsCutoff: 2025,
+                                    },
+                                },
+                            },
+                        ],
+                    },
+                },
+                transcriber: {
+                    provider: "assembly-ai",
+                    language: "multi",
+                    confidenceThreshold: 0.4,
+                    formatTurns: true,
+                    endOfTurnConfidenceThreshold: 0.7,
+                    minEndOfTurnSilenceWhenConfident: 160,
+                    maxTurnSilence: 400,
+                    vadAssistedEndpointingEnabled: true,
+                    mode: "max_accuracy",
+                    prompt: "prompt",
+                    agentContext: "agentContext",
+                    agentContextAutoUpdateEnabled: true,
+                    languageCodes: ["en"],
+                    speechModel: "universal-streaming-english",
+                    keytermsPrompt: ["keytermsPrompt"],
+                    disablePartialTranscripts: true,
+                    fallbackPlan: {
+                        transcribers: [
+                            {
+                                provider: "assembly-ai",
+                                confidenceThreshold: 0.4,
+                                formatTurns: true,
+                                endOfTurnConfidenceThreshold: 0.7,
+                                minEndOfTurnSilenceWhenConfident: 160,
+                                maxTurnSilence: 400,
+                                vadAssistedEndpointingEnabled: true,
+                            },
+                        ],
+                    },
+                },
                 "tools:append": [
                     {
                         type: "apiRequest",
@@ -14364,9 +14275,6 @@ describe("SquadsClient", () => {
                         credentialId: "550e8400-e29b-41d4-a716-446655440000",
                         url: "url",
                         backoffPlan: {
-                            type: {
-                                key: "value",
-                            },
                             maxRetries: 0,
                             baseDelaySeconds: 1,
                             excludedStatusCodes: [
@@ -14394,6 +14302,8 @@ describe("SquadsClient", () => {
                                     },
                                 },
                             ],
+                            message:
+                                "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                         },
                     },
                 ],
@@ -14412,9 +14322,8 @@ describe("SquadsClient", () => {
                         message:
                             "For quality purposes, this call may be recorded. Please stay on the line if you agree or end the call if you do not consent.",
                         voice: {
-                            provider: "azure",
+                            provider: "assembly-ai",
                             cachingEnabled: true,
-                            voiceId: "andrew",
                             chunkPlan: {
                                 enabled: true,
                                 minCharacters: 30,
@@ -14442,9 +14351,8 @@ describe("SquadsClient", () => {
                             fallbackPlan: {
                                 voices: [
                                     {
-                                        provider: "azure",
+                                        provider: "assembly-ai",
                                         cachingEnabled: true,
-                                        voiceId: "andrew",
                                         chunkPlan: {
                                             enabled: true,
                                             minCharacters: 30,
@@ -14480,6 +14388,9 @@ describe("SquadsClient", () => {
                     key: "value",
                 },
                 backgroundSpeechDenoisingPlan: {
+                    smartDenoisingPlan: {
+                        intensity: 100,
+                    },
                     fourierDenoisingPlan: {
                         mediaDetectionEnabled: true,
                         staticThreshold: -35,
@@ -14493,6 +14404,7 @@ describe("SquadsClient", () => {
                     recordingFormat: "wav;l16",
                     recordingUseCustomStorageEnabled: true,
                     videoRecordingEnabled: false,
+                    videoRecordingResolution: "720p",
                     fullMessageHistoryEnabled: false,
                     pcapEnabled: true,
                     pcapS3PathPrefix: "/pcaps",
@@ -14544,6 +14456,7 @@ describe("SquadsClient", () => {
                         },
                     ],
                     loggingPath: "loggingPath",
+                    callReportPath: "callReportPath",
                 },
                 startSpeakingPlan: {
                     waitSeconds: 0.4,
@@ -14632,9 +14545,6 @@ describe("SquadsClient", () => {
                         key: "value",
                     },
                     backoffPlan: {
-                        type: {
-                            key: "value",
-                        },
                         maxRetries: 0,
                         baseDelaySeconds: 1,
                         excludedStatusCodes: [
@@ -14654,9 +14564,11 @@ describe("SquadsClient", () => {
                     },
                 },
                 keypadInputPlan: {
+                    variableName: "variableName",
                     enabled: true,
                     timeoutSeconds: 1.1,
                     delimiters: "#",
+                    triggerResponseEnabled: true,
                 },
             },
             id: "id",
