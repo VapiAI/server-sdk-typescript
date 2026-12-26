@@ -6,7 +6,10 @@
 export interface CreateCartesiaCredentialDto {
     /** This is not returned in the API. */
     apiKey: string;
-    /** This can be used to point to an onprem Cartesia instance. Defaults to api.cartesia.ai. */
+    /**
+     * This is the URL of a self-hosted Cartesia instance. To use Cartesia's hosted API, omit it when you create the credential. Vapi then uses your region's default endpoint, such as api.cartesia.ai.
+     * In `POST /credential` and `PATCH /credential/{id}`, a host outside `cartesia.ai` requires [Vapi's approval](https://docs.vapi.ai/providers/integrations#use-a-self-hosted-deepgram-or-cartesia-endpoint) for your organization.
+     */
     apiUrl?: string | undefined;
     /** This is the name of credential. This is just for your reference. */
     name?: string | undefined;

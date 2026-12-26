@@ -41,4 +41,5 @@ export type ServerMessageMessage =
     | Vapi.ServerMessageCallDeleted
     | Vapi.ServerMessageCallDeleteFailed
     | Vapi.ServerMessageCallArtifactUpload
+    | Vapi.ServerMessageProviderFailed
     | Vapi.ServerMessageCampaignPredial;

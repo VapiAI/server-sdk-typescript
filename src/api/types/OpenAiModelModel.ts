@@ -10,6 +10,8 @@
  * @default undefined
  */
 export const OpenAiModelModel = {
+    Gpt62Sol: "gpt-6.2-sol",
+    Gpt61Terra: "gpt-6.1-terra",
     Gpt6Luna: "gpt-6-luna",
     Gpt56Sol: "gpt-5.6-sol",
     Gpt56Terra: "gpt-5.6-terra",
@@ -63,6 +65,7 @@ export const OpenAiModelModel = {
     Gpt35Turbo1106: "gpt-3.5-turbo-1106",
     Gpt35Turbo16K: "gpt-3.5-turbo-16k",
     Gpt35Turbo0613: "gpt-3.5-turbo-0613",
+    Gpt61TerraWestus3: "gpt-6.1-terra:westus3",
     Gpt56LunaWestus3: "gpt-5.6-luna:westus3",
     Gpt56TerraWestus3: "gpt-5.6-terra:westus3",
     Gpt56SolWestus3: "gpt-5.6-sol:westus3",
@@ -167,6 +170,10 @@ export const OpenAiModelModel = {
     Gpt41Australiaeast: "gpt-4.1:australiaeast",
     Gpt4OAustraliaeast: "gpt-4o:australiaeast",
     Gpt54MiniAustraliaeast: "gpt-5.4-mini:australiaeast",
+    Gpt56LunaAustraliaeast: "gpt-5.6-luna:australiaeast",
+    Gpt6LunaAustraliaeast: "gpt-6-luna:australiaeast",
     GptLive1: "gpt-live-1",
+    GptLive11: "gpt-live-1.1",
+    GptLive12: "gpt-live-1.2",
 } as const;
 export type OpenAiModelModel = (typeof OpenAiModelModel)[keyof typeof OpenAiModelModel];

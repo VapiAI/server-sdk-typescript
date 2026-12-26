@@ -20,6 +20,8 @@ export type AssistantVersionModel =
     | Vapi.AssistantVersionModel.Openai
     | Vapi.AssistantVersionModel.Openrouter
     | Vapi.AssistantVersionModel.PerplexityAi
+    | Vapi.AssistantVersionModel.Phonic
+    | Vapi.AssistantVersionModel.RimeAi
     | Vapi.AssistantVersionModel.TogetherAi
     | Vapi.AssistantVersionModel.Xai
     | Vapi.AssistantVersionModel.Vapi;
@@ -81,6 +83,14 @@ export namespace AssistantVersionModel {
         provider: "perplexity-ai";
     }
 
+    export interface Phonic extends Vapi.PhonicModel {
+        provider: "phonic";
+    }
+
+    export interface RimeAi extends Vapi.RimeAiModel {
+        provider: "rime-ai";
+    }
+
     export interface TogetherAi extends Vapi.TogetherAiModel {
         provider: "together-ai";
     }
@@ -111,6 +121,8 @@ export namespace AssistantVersionModel {
         | Vapi.AssistantVersionModel.Openai
         | Vapi.AssistantVersionModel.Openrouter
         | Vapi.AssistantVersionModel.PerplexityAi
+        | Vapi.AssistantVersionModel.Phonic
+        | Vapi.AssistantVersionModel.RimeAi
         | Vapi.AssistantVersionModel.TogetherAi
         | Vapi.AssistantVersionModel.Xai
         | Vapi.AssistantVersionModel.Vapi;

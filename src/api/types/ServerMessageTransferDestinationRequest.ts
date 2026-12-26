@@ -14,6 +14,8 @@ export interface ServerMessageTransferDestinationRequest {
     assistantVersion?: (string | null) | undefined;
     /** This is the type of the message. "transfer-destination-request" is sent when the model is requesting transfer but destination is unknown. */
     type: Vapi.ServerMessageTransferDestinationRequestType;
+    /** This is the tool call that triggered the transfer destination request, including its function name and arguments. */
+    toolCall?: Vapi.ToolCall | undefined;
     /** This is the timestamp of the message. */
     timestamp?: number | undefined;
     /**

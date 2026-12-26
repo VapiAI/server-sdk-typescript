@@ -10,8 +10,8 @@ export interface OpenAiVoice {
     cachingEnabled?: boolean | undefined;
     /**
      * This is the provider-specific ID that will be used.
-     * Voice availability depends on the selected model.
-     * quartz, ripple, vesper, willow, stone, gleam, meridian, bossa, tempo, beacon, delta, cinder are only supported with GPT-Live models.
+     * Voice availability depends on the selected model: voices offered only by GPT-Live are rejected for other models.
+     * For GPT-Live, custom IDs must match `^voice_[A-Za-z0-9]+$` and be created in the same OpenAI project as the assistant's customer OpenAI credential; Vapi's key cannot be used.
      */
     voiceId: Vapi.OpenAiVoiceId;
     /** This is the model that will be used for text-to-speech. */

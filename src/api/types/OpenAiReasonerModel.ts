@@ -5,5 +5,8 @@ export const OpenAiReasonerModel = {
     Gpt56Sol: "gpt-5.6-sol",
     Gpt56Terra: "gpt-5.6-terra",
     Gpt56Luna: "gpt-5.6-luna",
+    Gpt62Sol: "gpt-6.2-sol",
+    Gpt61Terra: "gpt-6.1-terra",
+    Gpt6Luna: "gpt-6-luna",
 } as const;
 export type OpenAiReasonerModel = (typeof OpenAiReasonerModel)[keyof typeof OpenAiReasonerModel];

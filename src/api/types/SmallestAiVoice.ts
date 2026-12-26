@@ -8,8 +8,7 @@ import type * as Vapi from "../index.js";
 export interface SmallestAiVoice {
     /** This is the flag to toggle voice caching for the assistant. */
     cachingEnabled?: boolean | undefined;
-    /** This is the provider-specific ID that will be used. */
-    voiceId: Vapi.SmallestAiVoiceId;
+    voiceId?: unknown | undefined;
     /** Smallest AI voice model to use. Defaults to 'lightning' when not specified. */
     model?: Vapi.SmallestAiVoiceModel | undefined;
     /** This is the speed multiplier that will be used. */

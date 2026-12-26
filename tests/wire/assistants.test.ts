@@ -26,10 +26,7 @@ describe("AssistantsClient", () => {
                     agentContextAutoUpdateEnabled: true,
                     languageCodes: ["en"],
                     speechModel: "universal-streaming-english",
-                    realtimeUrl: "realtimeUrl",
-                    wordBoost: ["wordBoost"],
                     keytermsPrompt: ["keytermsPrompt"],
-                    endUtteranceSilenceThreshold: 1.1,
                     disablePartialTranscripts: true,
                     fallbackPlan: {
                         transcribers: [
@@ -57,7 +54,6 @@ describe("AssistantsClient", () => {
                             credentialId: "550e8400-e29b-41d4-a716-446655440000",
                             url: "url",
                             backoffPlan: {
-                                type: { key: "value" },
                                 maxRetries: 0,
                                 baseDelaySeconds: 1,
                                 excludedStatusCodes: [
@@ -75,11 +71,15 @@ describe("AssistantsClient", () => {
                                         target: { position: -1 },
                                     },
                                 ],
+                                message:
+                                    "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                             },
                         },
                     ],
                     toolIds: ["toolIds"],
                     toolRefs: [{ toolId: "toolId", version: "version" }],
+                    skillIds: ["skillIds"],
+                    skillRefs: [{ skillId: "skillId", version: "version" }],
                     knowledgeBase: {
                         provider: "custom-knowledge-base",
                         server: {
@@ -87,7 +87,6 @@ describe("AssistantsClient", () => {
                             credentialId: "550e8400-e29b-41d4-a716-446655440000",
                             staticIpAddressesEnabled: false,
                             backoffPlan: {
-                                type: { key: "value" },
                                 maxRetries: 0,
                                 baseDelaySeconds: 1,
                                 excludedStatusCodes: [
@@ -100,6 +99,7 @@ describe("AssistantsClient", () => {
                         },
                     },
                     model: "claude-3-opus-20240229",
+                    reasoningEffort: "none",
                     thinking: { type: "enabled", budgetTokens: 1.1 },
                     temperature: 1.1,
                     maxTokens: 1.1,
@@ -107,9 +107,11 @@ describe("AssistantsClient", () => {
                     numFastTurns: 1.1,
                 },
                 voice: {
-                    provider: "azure",
+                    provider: "assembly-ai",
                     cachingEnabled: true,
-                    voiceId: "andrew",
+                    voiceId: "voiceId",
+                    model: "assemblyai-tts-1-1",
+                    language: "en",
                     chunkPlan: {
                         enabled: true,
                         minCharacters: 30,
@@ -131,13 +133,11 @@ describe("AssistantsClient", () => {
                         ],
                         formatPlan: { enabled: true, numberToDigitsCutoff: 2025 },
                     },
-                    speed: 1.1,
                     fallbackPlan: {
                         voices: [
                             {
-                                provider: "azure",
+                                provider: "assembly-ai",
                                 cachingEnabled: true,
-                                voiceId: "andrew",
                                 chunkPlan: {
                                     enabled: true,
                                     minCharacters: 30,
@@ -204,6 +204,7 @@ describe("AssistantsClient", () => {
                     promptName: "promptName",
                     promptVersion: 1.1,
                     traceName: "traceName",
+                    environment: "environment",
                     tags: ["tags"],
                     metadata: { key: "value" },
                 },
@@ -222,7 +223,6 @@ describe("AssistantsClient", () => {
                                     credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                     url: "url",
                                     backoffPlan: {
-                                        type: { key: "value" },
                                         maxRetries: 0,
                                         baseDelaySeconds: 1,
                                         excludedStatusCodes: [
@@ -240,6 +240,8 @@ describe("AssistantsClient", () => {
                                                 target: { position: -1 },
                                             },
                                         ],
+                                        message:
+                                            "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                     },
                                 },
                             },
@@ -270,9 +272,8 @@ describe("AssistantsClient", () => {
                         message:
                             "For quality purposes, this call may be recorded. Please stay on the line if you agree or end the call if you do not consent.",
                         voice: {
-                            provider: "azure",
+                            provider: "assembly-ai",
                             cachingEnabled: true,
-                            voiceId: "andrew",
                             chunkPlan: {
                                 enabled: true,
                                 minCharacters: 30,
@@ -297,9 +298,8 @@ describe("AssistantsClient", () => {
                             fallbackPlan: {
                                 voices: [
                                     {
-                                        provider: "azure",
+                                        provider: "assembly-ai",
                                         cachingEnabled: true,
-                                        voiceId: "andrew",
                                         chunkPlan: {
                                             enabled: true,
                                             minCharacters: 30,
@@ -330,6 +330,7 @@ describe("AssistantsClient", () => {
                 },
                 metadata: { key: "value" },
                 backgroundSpeechDenoisingPlan: {
+                    smartDenoisingPlan: { intensity: 100 },
                     fourierDenoisingPlan: {
                         mediaDetectionEnabled: true,
                         staticThreshold: -35,
@@ -343,6 +344,7 @@ describe("AssistantsClient", () => {
                     recordingFormat: "wav;l16",
                     recordingUseCustomStorageEnabled: true,
                     videoRecordingEnabled: false,
+                    videoRecordingResolution: "720p",
                     fullMessageHistoryEnabled: false,
                     pcapEnabled: true,
                     pcapS3PathPrefix: "/pcaps",
@@ -375,6 +377,7 @@ describe("AssistantsClient", () => {
                         },
                     ],
                     loggingPath: "loggingPath",
+                    callReportPath: "callReportPath",
                 },
                 startSpeakingPlan: {
                     waitSeconds: 0.4,
@@ -453,13 +456,18 @@ describe("AssistantsClient", () => {
                     url: "url",
                     headers: { key: "value" },
                     backoffPlan: {
-                        type: { key: "value" },
                         maxRetries: 0,
                         baseDelaySeconds: 1,
                         excludedStatusCodes: [{ key: "value" }, { key: "value" }, { key: "value" }, { key: "value" }],
                     },
                 },
-                keypadInputPlan: { enabled: true, timeoutSeconds: 1.1, delimiters: "#" },
+                keypadInputPlan: {
+                    variableName: "variableName",
+                    enabled: true,
+                    timeoutSeconds: 1.1,
+                    delimiters: "#",
+                    triggerResponseEnabled: true,
+                },
                 id: "id",
                 orgId: "orgId",
                 createdAt: "2024-01-15T09:30:00Z",
@@ -487,10 +495,7 @@ describe("AssistantsClient", () => {
                     agentContextAutoUpdateEnabled: true,
                     languageCodes: ["en"],
                     speechModel: "universal-streaming-english",
-                    realtimeUrl: "realtimeUrl",
-                    wordBoost: ["wordBoost"],
                     keytermsPrompt: ["keytermsPrompt"],
-                    endUtteranceSilenceThreshold: 1.1,
                     disablePartialTranscripts: true,
                     fallbackPlan: {
                         transcribers: [
@@ -528,9 +533,6 @@ describe("AssistantsClient", () => {
                             credentialId: "550e8400-e29b-41d4-a716-446655440000",
                             url: "url",
                             backoffPlan: {
-                                type: {
-                                    key: "value",
-                                },
                                 maxRetries: 0,
                                 baseDelaySeconds: 1,
                                 excludedStatusCodes: [
@@ -558,6 +560,8 @@ describe("AssistantsClient", () => {
                                         },
                                     },
                                 ],
+                                message:
+                                    "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                             },
                         },
                     ],
@@ -568,6 +572,13 @@ describe("AssistantsClient", () => {
                             version: "version",
                         },
                     ],
+                    skillIds: ["skillIds"],
+                    skillRefs: [
+                        {
+                            skillId: "skillId",
+                            version: "version",
+                        },
+                    ],
                     knowledgeBase: {
                         provider: "custom-knowledge-base",
                         server: {
@@ -575,9 +586,6 @@ describe("AssistantsClient", () => {
                             credentialId: "550e8400-e29b-41d4-a716-446655440000",
                             staticIpAddressesEnabled: false,
                             backoffPlan: {
-                                type: {
-                                    key: "value",
-                                },
                                 maxRetries: 0,
                                 baseDelaySeconds: 1,
                                 excludedStatusCodes: [
@@ -598,6 +606,7 @@ describe("AssistantsClient", () => {
                         },
                     },
                     model: "claude-3-opus-20240229",
+                    reasoningEffort: "none",
                     thinking: {
                         type: "enabled",
                         budgetTokens: 1.1,
@@ -608,9 +617,11 @@ describe("AssistantsClient", () => {
                     numFastTurns: 1.1,
                 },
                 voice: {
-                    provider: "azure",
+                    provider: "assembly-ai",
                     cachingEnabled: true,
-                    voiceId: "andrew",
+                    voiceId: "voiceId",
+                    model: "assemblyai-tts-1-1",
+                    language: "en",
                     chunkPlan: {
                         enabled: true,
                         minCharacters: 30,
@@ -635,13 +646,11 @@ describe("AssistantsClient", () => {
                             numberToDigitsCutoff: 2025,
                         },
                     },
-                    speed: 1.1,
                     fallbackPlan: {
                         voices: [
                             {
-                                provider: "azure",
+                                provider: "assembly-ai",
                                 cachingEnabled: true,
-                                voiceId: "andrew",
                                 chunkPlan: {
                                     enabled: true,
                                     minCharacters: 30,
@@ -717,6 +726,7 @@ describe("AssistantsClient", () => {
                     promptName: "promptName",
                     promptVersion: 1.1,
                     traceName: "traceName",
+                    environment: "environment",
                     tags: ["tags"],
                     metadata: {
                         key: "value",
@@ -747,9 +757,6 @@ describe("AssistantsClient", () => {
                                     credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                     url: "url",
                                     backoffPlan: {
-                                        type: {
-                                            key: "value",
-                                        },
                                         maxRetries: 0,
                                         baseDelaySeconds: 1,
                                         excludedStatusCodes: [
@@ -777,6 +784,8 @@ describe("AssistantsClient", () => {
                                                 },
                                             },
                                         ],
+                                        message:
+                                            "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                     },
                                 },
                             },
@@ -807,9 +816,8 @@ describe("AssistantsClient", () => {
                         message:
                             "For quality purposes, this call may be recorded. Please stay on the line if you agree or end the call if you do not consent.",
                         voice: {
-                            provider: "azure",
+                            provider: "assembly-ai",
                             cachingEnabled: true,
-                            voiceId: "andrew",
                             chunkPlan: {
                                 enabled: true,
                                 minCharacters: 30,
@@ -837,9 +845,8 @@ describe("AssistantsClient", () => {
                             fallbackPlan: {
                                 voices: [
                                     {
-                                        provider: "azure",
+                                        provider: "assembly-ai",
                                         cachingEnabled: true,
-                                        voiceId: "andrew",
                                         chunkPlan: {
                                             enabled: true,
                                             minCharacters: 30,
@@ -875,6 +882,9 @@ describe("AssistantsClient", () => {
                     key: "value",
                 },
                 backgroundSpeechDenoisingPlan: {
+                    smartDenoisingPlan: {
+                        intensity: 100,
+                    },
                     fourierDenoisingPlan: {
                         mediaDetectionEnabled: true,
                         staticThreshold: -35,
@@ -888,6 +898,7 @@ describe("AssistantsClient", () => {
                     recordingFormat: "wav;l16",
                     recordingUseCustomStorageEnabled: true,
                     videoRecordingEnabled: false,
+                    videoRecordingResolution: "720p",
                     fullMessageHistoryEnabled: false,
                     pcapEnabled: true,
                     pcapS3PathPrefix: "/pcaps",
@@ -939,6 +950,7 @@ describe("AssistantsClient", () => {
                         },
                     ],
                     loggingPath: "loggingPath",
+                    callReportPath: "callReportPath",
                 },
                 startSpeakingPlan: {
                     waitSeconds: 0.4,
@@ -1027,9 +1039,6 @@ describe("AssistantsClient", () => {
                         key: "value",
                     },
                     backoffPlan: {
-                        type: {
-                            key: "value",
-                        },
                         maxRetries: 0,
                         baseDelaySeconds: 1,
                         excludedStatusCodes: [
@@ -1049,9 +1058,11 @@ describe("AssistantsClient", () => {
                     },
                 },
                 keypadInputPlan: {
+                    variableName: "variableName",
                     enabled: true,
                     timeoutSeconds: 1.1,
                     delimiters: "#",
+                    triggerResponseEnabled: true,
                 },
                 id: "id",
                 orgId: "orgId",
@@ -1064,7 +1075,7 @@ describe("AssistantsClient", () => {
     test("create", async () => {
         const server = mockServerPool.createServer();
         const client = new VapiClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
-        const rawRequestBody = {};
+        const rawRequestBody = { name: "Support (Copy)" };
         const rawResponseBody = {
             transcriber: {
                 provider: "assembly-ai",
@@ -1081,10 +1092,7 @@ describe("AssistantsClient", () => {
                 agentContextAutoUpdateEnabled: true,
                 languageCodes: ["en"],
                 speechModel: "universal-streaming-english",
-                realtimeUrl: "realtimeUrl",
-                wordBoost: ["wordBoost"],
                 keytermsPrompt: ["keytermsPrompt"],
-                endUtteranceSilenceThreshold: 1.1,
                 disablePartialTranscripts: true,
                 fallbackPlan: {
                     transcribers: [
@@ -1112,7 +1120,6 @@ describe("AssistantsClient", () => {
                         credentialId: "550e8400-e29b-41d4-a716-446655440000",
                         url: "url",
                         backoffPlan: {
-                            type: { key: "value" },
                             maxRetries: 0,
                             baseDelaySeconds: 1,
                             excludedStatusCodes: [
@@ -1130,11 +1137,15 @@ describe("AssistantsClient", () => {
                                     target: { position: -1 },
                                 },
                             ],
+                            message:
+                                "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                         },
                     },
                 ],
                 toolIds: ["toolIds"],
                 toolRefs: [{ toolId: "toolId", version: "version" }],
+                skillIds: ["skillIds"],
+                skillRefs: [{ skillId: "skillId", version: "version" }],
                 knowledgeBase: {
                     provider: "custom-knowledge-base",
                     server: {
@@ -1142,7 +1153,6 @@ describe("AssistantsClient", () => {
                         credentialId: "550e8400-e29b-41d4-a716-446655440000",
                         staticIpAddressesEnabled: false,
                         backoffPlan: {
-                            type: { key: "value" },
                             maxRetries: 0,
                             baseDelaySeconds: 1,
                             excludedStatusCodes: [
@@ -1155,6 +1165,7 @@ describe("AssistantsClient", () => {
                     },
                 },
                 model: "claude-3-opus-20240229",
+                reasoningEffort: "none",
                 thinking: { type: "enabled", budgetTokens: 1.1 },
                 temperature: 1.1,
                 maxTokens: 1.1,
@@ -1162,22 +1173,22 @@ describe("AssistantsClient", () => {
                 numFastTurns: 1.1,
             },
             voice: {
-                provider: "azure",
+                provider: "assembly-ai",
                 cachingEnabled: true,
-                voiceId: "andrew",
+                voiceId: "voiceId",
+                model: "assemblyai-tts-1-1",
+                language: "en",
                 chunkPlan: {
                     enabled: true,
                     minCharacters: 30,
                     punctuationBoundaries: ["。", "，", ".", "!", "?", ";", "،", "۔", "।", "॥", "|", "||", ",", ":"],
                     formatPlan: { enabled: true, numberToDigitsCutoff: 2025 },
                 },
-                speed: 1.1,
                 fallbackPlan: {
                     voices: [
                         {
-                            provider: "azure",
+                            provider: "assembly-ai",
                             cachingEnabled: true,
-                            voiceId: "andrew",
                             chunkPlan: {
                                 enabled: true,
                                 minCharacters: 30,
@@ -1244,6 +1255,7 @@ describe("AssistantsClient", () => {
                 promptName: "promptName",
                 promptVersion: 1.1,
                 traceName: "traceName",
+                environment: "environment",
                 tags: ["tags"],
                 metadata: { key: "value" },
             },
@@ -1262,7 +1274,6 @@ describe("AssistantsClient", () => {
                                 credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                 url: "url",
                                 backoffPlan: {
-                                    type: { key: "value" },
                                     maxRetries: 0,
                                     baseDelaySeconds: 1,
                                     excludedStatusCodes: [
@@ -1280,6 +1291,8 @@ describe("AssistantsClient", () => {
                                             target: { position: -1 },
                                         },
                                     ],
+                                    message:
+                                        "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                 },
                             },
                         },
@@ -1297,6 +1310,14 @@ describe("AssistantsClient", () => {
                     retirementDate: "2026-03-26",
                     replacementStatus: "available",
                     replacementModel: "gpt-5",
+                },
+            ],
+            fallbackWarnings: [
+                {
+                    code: "fallback-voices-empty",
+                    slot: "voice.fallbackPlan.voices[0]",
+                    message:
+                        "Fallback voice 1 uses the same provider as the primary (11labs), so an outage there takes down both.",
                 },
             ],
             name: "name",
@@ -1317,9 +1338,8 @@ describe("AssistantsClient", () => {
                     message:
                         "For quality purposes, this call may be recorded. Please stay on the line if you agree or end the call if you do not consent.",
                     voice: {
-                        provider: "azure",
+                        provider: "assembly-ai",
                         cachingEnabled: true,
-                        voiceId: "andrew",
                         chunkPlan: {
                             enabled: true,
                             minCharacters: 30,
@@ -1344,9 +1364,8 @@ describe("AssistantsClient", () => {
                         fallbackPlan: {
                             voices: [
                                 {
-                                    provider: "azure",
+                                    provider: "assembly-ai",
                                     cachingEnabled: true,
-                                    voiceId: "andrew",
                                     chunkPlan: {
                                         enabled: true,
                                         minCharacters: 30,
@@ -1378,7 +1397,7 @@ describe("AssistantsClient", () => {
             },
             metadata: { key: "value" },
             backgroundSpeechDenoisingPlan: {
-                smartDenoisingPlan: { enabled: true },
+                smartDenoisingPlan: { enabled: true, intensity: 100 },
                 fourierDenoisingPlan: {
                     enabled: true,
                     mediaDetectionEnabled: true,
@@ -1408,6 +1427,7 @@ describe("AssistantsClient", () => {
                 recordingFormat: "wav;l16",
                 recordingUseCustomStorageEnabled: true,
                 videoRecordingEnabled: false,
+                videoRecordingResolution: "720p",
                 fullMessageHistoryEnabled: false,
                 pcapEnabled: true,
                 pcapS3PathPrefix: "/pcaps",
@@ -1440,6 +1460,7 @@ describe("AssistantsClient", () => {
                     },
                 ],
                 loggingPath: "loggingPath",
+                callReportPath: "callReportPath",
             },
             startSpeakingPlan: {
                 waitSeconds: 0.4,
@@ -1518,13 +1539,19 @@ describe("AssistantsClient", () => {
                 url: "url",
                 headers: { key: "value" },
                 backoffPlan: {
-                    type: { key: "value" },
+                    type: "fixed",
                     maxRetries: 0,
                     baseDelaySeconds: 1,
                     excludedStatusCodes: [{ key: "value" }, { key: "value" }, { key: "value" }, { key: "value" }],
                 },
             },
-            keypadInputPlan: { enabled: true, timeoutSeconds: 1.1, delimiters: "#" },
+            keypadInputPlan: {
+                variableName: "variableName",
+                enabled: true,
+                timeoutSeconds: 1.1,
+                delimiters: "#",
+                triggerResponseEnabled: true,
+            },
             id: "id",
             orgId: "orgId",
             createdAt: "2024-01-15T09:30:00Z",
@@ -1540,7 +1567,9 @@ describe("AssistantsClient", () => {
             .jsonBody(rawResponseBody)
             .build();
 
-        const response = await client.assistants.create({});
+        const response = await client.assistants.create({
+            name: "Support (Copy)",
+        });
         expect(response).toEqual({
             transcriber: {
                 provider: "assembly-ai",
@@ -1557,10 +1586,7 @@ describe("AssistantsClient", () => {
                 agentContextAutoUpdateEnabled: true,
                 languageCodes: ["en"],
                 speechModel: "universal-streaming-english",
-                realtimeUrl: "realtimeUrl",
-                wordBoost: ["wordBoost"],
                 keytermsPrompt: ["keytermsPrompt"],
-                endUtteranceSilenceThreshold: 1.1,
                 disablePartialTranscripts: true,
                 fallbackPlan: {
                     transcribers: [
@@ -1598,9 +1624,6 @@ describe("AssistantsClient", () => {
                         credentialId: "550e8400-e29b-41d4-a716-446655440000",
                         url: "url",
                         backoffPlan: {
-                            type: {
-                                key: "value",
-                            },
                             maxRetries: 0,
                             baseDelaySeconds: 1,
                             excludedStatusCodes: [
@@ -1628,6 +1651,8 @@ describe("AssistantsClient", () => {
                                     },
                                 },
                             ],
+                            message:
+                                "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                         },
                     },
                 ],
@@ -1638,6 +1663,13 @@ describe("AssistantsClient", () => {
                         version: "version",
                     },
                 ],
+                skillIds: ["skillIds"],
+                skillRefs: [
+                    {
+                        skillId: "skillId",
+                        version: "version",
+                    },
+                ],
                 knowledgeBase: {
                     provider: "custom-knowledge-base",
                     server: {
@@ -1645,9 +1677,6 @@ describe("AssistantsClient", () => {
                         credentialId: "550e8400-e29b-41d4-a716-446655440000",
                         staticIpAddressesEnabled: false,
                         backoffPlan: {
-                            type: {
-                                key: "value",
-                            },
                             maxRetries: 0,
                             baseDelaySeconds: 1,
                             excludedStatusCodes: [
@@ -1668,6 +1697,7 @@ describe("AssistantsClient", () => {
                     },
                 },
                 model: "claude-3-opus-20240229",
+                reasoningEffort: "none",
                 thinking: {
                     type: "enabled",
                     budgetTokens: 1.1,
@@ -1678,9 +1708,11 @@ describe("AssistantsClient", () => {
                 numFastTurns: 1.1,
             },
             voice: {
-                provider: "azure",
+                provider: "assembly-ai",
                 cachingEnabled: true,
-                voiceId: "andrew",
+                voiceId: "voiceId",
+                model: "assemblyai-tts-1-1",
+                language: "en",
                 chunkPlan: {
                     enabled: true,
                     minCharacters: 30,
@@ -1705,13 +1737,11 @@ describe("AssistantsClient", () => {
                         numberToDigitsCutoff: 2025,
                     },
                 },
-                speed: 1.1,
                 fallbackPlan: {
                     voices: [
                         {
-                            provider: "azure",
+                            provider: "assembly-ai",
                             cachingEnabled: true,
-                            voiceId: "andrew",
                             chunkPlan: {
                                 enabled: true,
                                 minCharacters: 30,
@@ -1788,6 +1818,7 @@ describe("AssistantsClient", () => {
                 promptName: "promptName",
                 promptVersion: 1.1,
                 traceName: "traceName",
+                environment: "environment",
                 tags: ["tags"],
                 metadata: {
                     key: "value",
@@ -1820,9 +1851,6 @@ describe("AssistantsClient", () => {
                                 credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                 url: "url",
                                 backoffPlan: {
-                                    type: {
-                                        key: "value",
-                                    },
                                     maxRetries: 0,
                                     baseDelaySeconds: 1,
                                     excludedStatusCodes: [
@@ -1850,6 +1878,8 @@ describe("AssistantsClient", () => {
                                             },
                                         },
                                     ],
+                                    message:
+                                        "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                 },
                             },
                         },
@@ -1875,6 +1905,14 @@ describe("AssistantsClient", () => {
                     replacementModel: "gpt-5",
                 },
             ],
+            fallbackWarnings: [
+                {
+                    code: "fallback-voices-empty",
+                    slot: "voice.fallbackPlan.voices[0]",
+                    message:
+                        "Fallback voice 1 uses the same provider as the primary (11labs), so an outage there takes down both.",
+                },
+            ],
             name: "name",
             voicemailMessage: "voicemailMessage",
             endCallMessage: "endCallMessage",
@@ -1893,9 +1931,8 @@ describe("AssistantsClient", () => {
                     message:
                         "For quality purposes, this call may be recorded. Please stay on the line if you agree or end the call if you do not consent.",
                     voice: {
-                        provider: "azure",
+                        provider: "assembly-ai",
                         cachingEnabled: true,
-                        voiceId: "andrew",
                         chunkPlan: {
                             enabled: true,
                             minCharacters: 30,
@@ -1923,9 +1960,8 @@ describe("AssistantsClient", () => {
                         fallbackPlan: {
                             voices: [
                                 {
-                                    provider: "azure",
+                                    provider: "assembly-ai",
                                     cachingEnabled: true,
-                                    voiceId: "andrew",
                                     chunkPlan: {
                                         enabled: true,
                                         minCharacters: 30,
@@ -1964,6 +2000,7 @@ describe("AssistantsClient", () => {
             backgroundSpeechDenoisingPlan: {
                 smartDenoisingPlan: {
                     enabled: true,
+                    intensity: 100,
                 },
                 fourierDenoisingPlan: {
                     enabled: true,
@@ -2012,6 +2049,7 @@ describe("AssistantsClient", () => {
                 recordingFormat: "wav;l16",
                 recordingUseCustomStorageEnabled: true,
                 videoRecordingEnabled: false,
+                videoRecordingResolution: "720p",
                 fullMessageHistoryEnabled: false,
                 pcapEnabled: true,
                 pcapS3PathPrefix: "/pcaps",
@@ -2065,6 +2103,7 @@ describe("AssistantsClient", () => {
                     },
                 ],
                 loggingPath: "loggingPath",
+                callReportPath: "callReportPath",
             },
             startSpeakingPlan: {
                 waitSeconds: 0.4,
@@ -2153,9 +2192,7 @@ describe("AssistantsClient", () => {
                     key: "value",
                 },
                 backoffPlan: {
-                    type: {
-                        key: "value",
-                    },
+                    type: "fixed",
                     maxRetries: 0,
                     baseDelaySeconds: 1,
                     excludedStatusCodes: [
@@ -2175,40 +2212,16 @@ describe("AssistantsClient", () => {
                 },
             },
             keypadInputPlan: {
+                variableName: "variableName",
                 enabled: true,
                 timeoutSeconds: 1.1,
                 delimiters: "#",
+                triggerResponseEnabled: true,
             },
             id: "id",
             orgId: "orgId",
             createdAt: "2024-01-15T09:30:00Z",
             updatedAt: "2024-01-15T09:30:00Z",
-        });
-    });
-
-    test("AssistantController_validateBackgroundSoundUrl", async () => {
-        const server = mockServerPool.createServer();
-        const client = new VapiClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
-        const rawRequestBody = { url: "https://example.com/my-sound.mp3" };
-        const rawResponseBody = { valid: true, reason: "invalid-url", status: 1.1, contentType: "contentType" };
-
-        server
-            .mockEndpoint()
-            .post("/assistant/background-sound/validate")
-            .jsonBody(rawRequestBody)
-            .respondWith()
-            .statusCode(200)
-            .jsonBody(rawResponseBody)
-            .build();
-
-        const response = await client.assistants.assistantControllerValidateBackgroundSoundUrl({
-            url: "https://example.com/my-sound.mp3",
-        });
-        expect(response).toEqual({
-            valid: true,
-            reason: "invalid-url",
-            status: 1.1,
-            contentType: "contentType",
         });
     });
 
@@ -2232,10 +2245,7 @@ describe("AssistantsClient", () => {
                 agentContextAutoUpdateEnabled: true,
                 languageCodes: ["en"],
                 speechModel: "universal-streaming-english",
-                realtimeUrl: "realtimeUrl",
-                wordBoost: ["wordBoost"],
                 keytermsPrompt: ["keytermsPrompt"],
-                endUtteranceSilenceThreshold: 1.1,
                 disablePartialTranscripts: true,
                 fallbackPlan: {
                     transcribers: [
@@ -2263,7 +2273,6 @@ describe("AssistantsClient", () => {
                         credentialId: "550e8400-e29b-41d4-a716-446655440000",
                         url: "url",
                         backoffPlan: {
-                            type: { key: "value" },
                             maxRetries: 0,
                             baseDelaySeconds: 1,
                             excludedStatusCodes: [
@@ -2281,11 +2290,15 @@ describe("AssistantsClient", () => {
                                     target: { position: -1 },
                                 },
                             ],
+                            message:
+                                "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                         },
                     },
                 ],
                 toolIds: ["toolIds"],
                 toolRefs: [{ toolId: "toolId", version: "version" }],
+                skillIds: ["skillIds"],
+                skillRefs: [{ skillId: "skillId", version: "version" }],
                 knowledgeBase: {
                     provider: "custom-knowledge-base",
                     server: {
@@ -2293,7 +2306,6 @@ describe("AssistantsClient", () => {
                         credentialId: "550e8400-e29b-41d4-a716-446655440000",
                         staticIpAddressesEnabled: false,
                         backoffPlan: {
-                            type: { key: "value" },
                             maxRetries: 0,
                             baseDelaySeconds: 1,
                             excludedStatusCodes: [
@@ -2306,6 +2318,7 @@ describe("AssistantsClient", () => {
                     },
                 },
                 model: "claude-3-opus-20240229",
+                reasoningEffort: "none",
                 thinking: { type: "enabled", budgetTokens: 1.1 },
                 temperature: 1.1,
                 maxTokens: 1.1,
@@ -2313,22 +2326,22 @@ describe("AssistantsClient", () => {
                 numFastTurns: 1.1,
             },
             voice: {
-                provider: "azure",
+                provider: "assembly-ai",
                 cachingEnabled: true,
-                voiceId: "andrew",
+                voiceId: "voiceId",
+                model: "assemblyai-tts-1-1",
+                language: "en",
                 chunkPlan: {
                     enabled: true,
                     minCharacters: 30,
                     punctuationBoundaries: ["。", "，", ".", "!", "?", ";", "،", "۔", "।", "॥", "|", "||", ",", ":"],
                     formatPlan: { enabled: true, numberToDigitsCutoff: 2025 },
                 },
-                speed: 1.1,
                 fallbackPlan: {
                     voices: [
                         {
-                            provider: "azure",
+                            provider: "assembly-ai",
                             cachingEnabled: true,
-                            voiceId: "andrew",
                             chunkPlan: {
                                 enabled: true,
                                 minCharacters: 30,
@@ -2395,6 +2408,7 @@ describe("AssistantsClient", () => {
                 promptName: "promptName",
                 promptVersion: 1.1,
                 traceName: "traceName",
+                environment: "environment",
                 tags: ["tags"],
                 metadata: { key: "value" },
             },
@@ -2413,7 +2427,6 @@ describe("AssistantsClient", () => {
                                 credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                 url: "url",
                                 backoffPlan: {
-                                    type: { key: "value" },
                                     maxRetries: 0,
                                     baseDelaySeconds: 1,
                                     excludedStatusCodes: [
@@ -2431,6 +2444,8 @@ describe("AssistantsClient", () => {
                                             target: { position: -1 },
                                         },
                                     ],
+                                    message:
+                                        "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                 },
                             },
                         },
@@ -2468,9 +2483,8 @@ describe("AssistantsClient", () => {
                     message:
                         "For quality purposes, this call may be recorded. Please stay on the line if you agree or end the call if you do not consent.",
                     voice: {
-                        provider: "azure",
+                        provider: "assembly-ai",
                         cachingEnabled: true,
-                        voiceId: "andrew",
                         chunkPlan: {
                             enabled: true,
                             minCharacters: 30,
@@ -2495,9 +2509,8 @@ describe("AssistantsClient", () => {
                         fallbackPlan: {
                             voices: [
                                 {
-                                    provider: "azure",
+                                    provider: "assembly-ai",
                                     cachingEnabled: true,
-                                    voiceId: "andrew",
                                     chunkPlan: {
                                         enabled: true,
                                         minCharacters: 30,
@@ -2529,7 +2542,7 @@ describe("AssistantsClient", () => {
             },
             metadata: { key: "value" },
             backgroundSpeechDenoisingPlan: {
-                smartDenoisingPlan: { enabled: true },
+                smartDenoisingPlan: { enabled: true, intensity: 100 },
                 fourierDenoisingPlan: {
                     enabled: true,
                     mediaDetectionEnabled: true,
@@ -2559,6 +2572,7 @@ describe("AssistantsClient", () => {
                 recordingFormat: "wav;l16",
                 recordingUseCustomStorageEnabled: true,
                 videoRecordingEnabled: false,
+                videoRecordingResolution: "720p",
                 fullMessageHistoryEnabled: false,
                 pcapEnabled: true,
                 pcapS3PathPrefix: "/pcaps",
@@ -2591,6 +2605,7 @@ describe("AssistantsClient", () => {
                     },
                 ],
                 loggingPath: "loggingPath",
+                callReportPath: "callReportPath",
             },
             startSpeakingPlan: {
                 waitSeconds: 0.4,
@@ -2669,13 +2684,19 @@ describe("AssistantsClient", () => {
                 url: "url",
                 headers: { key: "value" },
                 backoffPlan: {
-                    type: { key: "value" },
+                    type: "fixed",
                     maxRetries: 0,
                     baseDelaySeconds: 1,
                     excludedStatusCodes: [{ key: "value" }, { key: "value" }, { key: "value" }, { key: "value" }],
                 },
             },
-            keypadInputPlan: { enabled: true, timeoutSeconds: 1.1, delimiters: "#" },
+            keypadInputPlan: {
+                variableName: "variableName",
+                enabled: true,
+                timeoutSeconds: 1.1,
+                delimiters: "#",
+                triggerResponseEnabled: true,
+            },
             id: "id",
             orgId: "orgId",
             createdAt: "2024-01-15T09:30:00Z",
@@ -2703,10 +2724,7 @@ describe("AssistantsClient", () => {
                 agentContextAutoUpdateEnabled: true,
                 languageCodes: ["en"],
                 speechModel: "universal-streaming-english",
-                realtimeUrl: "realtimeUrl",
-                wordBoost: ["wordBoost"],
                 keytermsPrompt: ["keytermsPrompt"],
-                endUtteranceSilenceThreshold: 1.1,
                 disablePartialTranscripts: true,
                 fallbackPlan: {
                     transcribers: [
@@ -2744,9 +2762,6 @@ describe("AssistantsClient", () => {
                         credentialId: "550e8400-e29b-41d4-a716-446655440000",
                         url: "url",
                         backoffPlan: {
-                            type: {
-                                key: "value",
-                            },
                             maxRetries: 0,
                             baseDelaySeconds: 1,
                             excludedStatusCodes: [
@@ -2774,6 +2789,8 @@ describe("AssistantsClient", () => {
                                     },
                                 },
                             ],
+                            message:
+                                "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                         },
                     },
                 ],
@@ -2784,6 +2801,13 @@ describe("AssistantsClient", () => {
                         version: "version",
                     },
                 ],
+                skillIds: ["skillIds"],
+                skillRefs: [
+                    {
+                        skillId: "skillId",
+                        version: "version",
+                    },
+                ],
                 knowledgeBase: {
                     provider: "custom-knowledge-base",
                     server: {
@@ -2791,9 +2815,6 @@ describe("AssistantsClient", () => {
                         credentialId: "550e8400-e29b-41d4-a716-446655440000",
                         staticIpAddressesEnabled: false,
                         backoffPlan: {
-                            type: {
-                                key: "value",
-                            },
                             maxRetries: 0,
                             baseDelaySeconds: 1,
                             excludedStatusCodes: [
@@ -2814,6 +2835,7 @@ describe("AssistantsClient", () => {
                     },
                 },
                 model: "claude-3-opus-20240229",
+                reasoningEffort: "none",
                 thinking: {
                     type: "enabled",
                     budgetTokens: 1.1,
@@ -2824,9 +2846,11 @@ describe("AssistantsClient", () => {
                 numFastTurns: 1.1,
             },
             voice: {
-                provider: "azure",
+                provider: "assembly-ai",
                 cachingEnabled: true,
-                voiceId: "andrew",
+                voiceId: "voiceId",
+                model: "assemblyai-tts-1-1",
+                language: "en",
                 chunkPlan: {
                     enabled: true,
                     minCharacters: 30,
@@ -2851,13 +2875,11 @@ describe("AssistantsClient", () => {
                         numberToDigitsCutoff: 2025,
                     },
                 },
-                speed: 1.1,
                 fallbackPlan: {
                     voices: [
                         {
-                            provider: "azure",
+                            provider: "assembly-ai",
                             cachingEnabled: true,
-                            voiceId: "andrew",
                             chunkPlan: {
                                 enabled: true,
                                 minCharacters: 30,
@@ -2934,6 +2956,7 @@ describe("AssistantsClient", () => {
                 promptName: "promptName",
                 promptVersion: 1.1,
                 traceName: "traceName",
+                environment: "environment",
                 tags: ["tags"],
                 metadata: {
                     key: "value",
@@ -2966,9 +2989,6 @@ describe("AssistantsClient", () => {
                                 credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                 url: "url",
                                 backoffPlan: {
-                                    type: {
-                                        key: "value",
-                                    },
                                     maxRetries: 0,
                                     baseDelaySeconds: 1,
                                     excludedStatusCodes: [
@@ -2996,6 +3016,8 @@ describe("AssistantsClient", () => {
                                             },
                                         },
                                     ],
+                                    message:
+                                        "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                 },
                             },
                         },
@@ -3039,9 +3061,8 @@ describe("AssistantsClient", () => {
                     message:
                         "For quality purposes, this call may be recorded. Please stay on the line if you agree or end the call if you do not consent.",
                     voice: {
-                        provider: "azure",
+                        provider: "assembly-ai",
                         cachingEnabled: true,
-                        voiceId: "andrew",
                         chunkPlan: {
                             enabled: true,
                             minCharacters: 30,
@@ -3069,9 +3090,8 @@ describe("AssistantsClient", () => {
                         fallbackPlan: {
                             voices: [
                                 {
-                                    provider: "azure",
+                                    provider: "assembly-ai",
                                     cachingEnabled: true,
-                                    voiceId: "andrew",
                                     chunkPlan: {
                                         enabled: true,
                                         minCharacters: 30,
@@ -3110,6 +3130,7 @@ describe("AssistantsClient", () => {
             backgroundSpeechDenoisingPlan: {
                 smartDenoisingPlan: {
                     enabled: true,
+                    intensity: 100,
                 },
                 fourierDenoisingPlan: {
                     enabled: true,
@@ -3158,6 +3179,7 @@ describe("AssistantsClient", () => {
                 recordingFormat: "wav;l16",
                 recordingUseCustomStorageEnabled: true,
                 videoRecordingEnabled: false,
+                videoRecordingResolution: "720p",
                 fullMessageHistoryEnabled: false,
                 pcapEnabled: true,
                 pcapS3PathPrefix: "/pcaps",
@@ -3211,6 +3233,7 @@ describe("AssistantsClient", () => {
                     },
                 ],
                 loggingPath: "loggingPath",
+                callReportPath: "callReportPath",
             },
             startSpeakingPlan: {
                 waitSeconds: 0.4,
@@ -3299,9 +3322,7 @@ describe("AssistantsClient", () => {
                     key: "value",
                 },
                 backoffPlan: {
-                    type: {
-                        key: "value",
-                    },
+                    type: "fixed",
                     maxRetries: 0,
                     baseDelaySeconds: 1,
                     excludedStatusCodes: [
@@ -3321,9 +3342,11 @@ describe("AssistantsClient", () => {
                 },
             },
             keypadInputPlan: {
+                variableName: "variableName",
                 enabled: true,
                 timeoutSeconds: 1.1,
                 delimiters: "#",
+                triggerResponseEnabled: true,
             },
             id: "id",
             orgId: "orgId",
@@ -3352,10 +3375,7 @@ describe("AssistantsClient", () => {
                 agentContextAutoUpdateEnabled: true,
                 languageCodes: ["en"],
                 speechModel: "universal-streaming-english",
-                realtimeUrl: "realtimeUrl",
-                wordBoost: ["wordBoost"],
                 keytermsPrompt: ["keytermsPrompt"],
-                endUtteranceSilenceThreshold: 1.1,
                 disablePartialTranscripts: true,
                 fallbackPlan: {
                     transcribers: [
@@ -3383,7 +3403,6 @@ describe("AssistantsClient", () => {
                         credentialId: "550e8400-e29b-41d4-a716-446655440000",
                         url: "url",
                         backoffPlan: {
-                            type: { key: "value" },
                             maxRetries: 0,
                             baseDelaySeconds: 1,
                             excludedStatusCodes: [
@@ -3401,11 +3420,15 @@ describe("AssistantsClient", () => {
                                     target: { position: -1 },
                                 },
                             ],
+                            message:
+                                "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                         },
                     },
                 ],
                 toolIds: ["toolIds"],
                 toolRefs: [{ toolId: "toolId", version: "version" }],
+                skillIds: ["skillIds"],
+                skillRefs: [{ skillId: "skillId", version: "version" }],
                 knowledgeBase: {
                     provider: "custom-knowledge-base",
                     server: {
@@ -3413,7 +3436,6 @@ describe("AssistantsClient", () => {
                         credentialId: "550e8400-e29b-41d4-a716-446655440000",
                         staticIpAddressesEnabled: false,
                         backoffPlan: {
-                            type: { key: "value" },
                             maxRetries: 0,
                             baseDelaySeconds: 1,
                             excludedStatusCodes: [
@@ -3426,6 +3448,7 @@ describe("AssistantsClient", () => {
                     },
                 },
                 model: "claude-3-opus-20240229",
+                reasoningEffort: "none",
                 thinking: { type: "enabled", budgetTokens: 1.1 },
                 temperature: 1.1,
                 maxTokens: 1.1,
@@ -3433,22 +3456,22 @@ describe("AssistantsClient", () => {
                 numFastTurns: 1.1,
             },
             voice: {
-                provider: "azure",
+                provider: "assembly-ai",
                 cachingEnabled: true,
-                voiceId: "andrew",
+                voiceId: "voiceId",
+                model: "assemblyai-tts-1-1",
+                language: "en",
                 chunkPlan: {
                     enabled: true,
                     minCharacters: 30,
                     punctuationBoundaries: ["。", "，", ".", "!", "?", ";", "،", "۔", "।", "॥", "|", "||", ",", ":"],
                     formatPlan: { enabled: true, numberToDigitsCutoff: 2025 },
                 },
-                speed: 1.1,
                 fallbackPlan: {
                     voices: [
                         {
-                            provider: "azure",
+                            provider: "assembly-ai",
                             cachingEnabled: true,
-                            voiceId: "andrew",
                             chunkPlan: {
                                 enabled: true,
                                 minCharacters: 30,
@@ -3515,6 +3538,7 @@ describe("AssistantsClient", () => {
                 promptName: "promptName",
                 promptVersion: 1.1,
                 traceName: "traceName",
+                environment: "environment",
                 tags: ["tags"],
                 metadata: { key: "value" },
             },
@@ -3533,7 +3557,6 @@ describe("AssistantsClient", () => {
                                 credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                 url: "url",
                                 backoffPlan: {
-                                    type: { key: "value" },
                                     maxRetries: 0,
                                     baseDelaySeconds: 1,
                                     excludedStatusCodes: [
@@ -3551,6 +3574,8 @@ describe("AssistantsClient", () => {
                                             target: { position: -1 },
                                         },
                                     ],
+                                    message:
+                                        "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                 },
                             },
                         },
@@ -3588,9 +3613,8 @@ describe("AssistantsClient", () => {
                     message:
                         "For quality purposes, this call may be recorded. Please stay on the line if you agree or end the call if you do not consent.",
                     voice: {
-                        provider: "azure",
+                        provider: "assembly-ai",
                         cachingEnabled: true,
-                        voiceId: "andrew",
                         chunkPlan: {
                             enabled: true,
                             minCharacters: 30,
@@ -3615,9 +3639,8 @@ describe("AssistantsClient", () => {
                         fallbackPlan: {
                             voices: [
                                 {
-                                    provider: "azure",
+                                    provider: "assembly-ai",
                                     cachingEnabled: true,
-                                    voiceId: "andrew",
                                     chunkPlan: {
                                         enabled: true,
                                         minCharacters: 30,
@@ -3649,7 +3672,7 @@ describe("AssistantsClient", () => {
             },
             metadata: { key: "value" },
             backgroundSpeechDenoisingPlan: {
-                smartDenoisingPlan: { enabled: true },
+                smartDenoisingPlan: { enabled: true, intensity: 100 },
                 fourierDenoisingPlan: {
                     enabled: true,
                     mediaDetectionEnabled: true,
@@ -3679,6 +3702,7 @@ describe("AssistantsClient", () => {
                 recordingFormat: "wav;l16",
                 recordingUseCustomStorageEnabled: true,
                 videoRecordingEnabled: false,
+                videoRecordingResolution: "720p",
                 fullMessageHistoryEnabled: false,
                 pcapEnabled: true,
                 pcapS3PathPrefix: "/pcaps",
@@ -3711,6 +3735,7 @@ describe("AssistantsClient", () => {
                     },
                 ],
                 loggingPath: "loggingPath",
+                callReportPath: "callReportPath",
             },
             startSpeakingPlan: {
                 waitSeconds: 0.4,
@@ -3789,13 +3814,19 @@ describe("AssistantsClient", () => {
                 url: "url",
                 headers: { key: "value" },
                 backoffPlan: {
-                    type: { key: "value" },
+                    type: "fixed",
                     maxRetries: 0,
                     baseDelaySeconds: 1,
                     excludedStatusCodes: [{ key: "value" }, { key: "value" }, { key: "value" }, { key: "value" }],
                 },
             },
-            keypadInputPlan: { enabled: true, timeoutSeconds: 1.1, delimiters: "#" },
+            keypadInputPlan: {
+                variableName: "variableName",
+                enabled: true,
+                timeoutSeconds: 1.1,
+                delimiters: "#",
+                triggerResponseEnabled: true,
+            },
             id: "id",
             orgId: "orgId",
             createdAt: "2024-01-15T09:30:00Z",
@@ -3823,10 +3854,7 @@ describe("AssistantsClient", () => {
                 agentContextAutoUpdateEnabled: true,
                 languageCodes: ["en"],
                 speechModel: "universal-streaming-english",
-                realtimeUrl: "realtimeUrl",
-                wordBoost: ["wordBoost"],
                 keytermsPrompt: ["keytermsPrompt"],
-                endUtteranceSilenceThreshold: 1.1,
                 disablePartialTranscripts: true,
                 fallbackPlan: {
                     transcribers: [
@@ -3864,9 +3892,6 @@ describe("AssistantsClient", () => {
                         credentialId: "550e8400-e29b-41d4-a716-446655440000",
                         url: "url",
                         backoffPlan: {
-                            type: {
-                                key: "value",
-                            },
                             maxRetries: 0,
                             baseDelaySeconds: 1,
                             excludedStatusCodes: [
@@ -3894,6 +3919,8 @@ describe("AssistantsClient", () => {
                                     },
                                 },
                             ],
+                            message:
+                                "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                         },
                     },
                 ],
@@ -3904,6 +3931,13 @@ describe("AssistantsClient", () => {
                         version: "version",
                     },
                 ],
+                skillIds: ["skillIds"],
+                skillRefs: [
+                    {
+                        skillId: "skillId",
+                        version: "version",
+                    },
+                ],
                 knowledgeBase: {
                     provider: "custom-knowledge-base",
                     server: {
@@ -3911,9 +3945,6 @@ describe("AssistantsClient", () => {
                         credentialId: "550e8400-e29b-41d4-a716-446655440000",
                         staticIpAddressesEnabled: false,
                         backoffPlan: {
-                            type: {
-                                key: "value",
-                            },
                             maxRetries: 0,
                             baseDelaySeconds: 1,
                             excludedStatusCodes: [
@@ -3934,6 +3965,7 @@ describe("AssistantsClient", () => {
                     },
                 },
                 model: "claude-3-opus-20240229",
+                reasoningEffort: "none",
                 thinking: {
                     type: "enabled",
                     budgetTokens: 1.1,
@@ -3944,9 +3976,11 @@ describe("AssistantsClient", () => {
                 numFastTurns: 1.1,
             },
             voice: {
-                provider: "azure",
+                provider: "assembly-ai",
                 cachingEnabled: true,
-                voiceId: "andrew",
+                voiceId: "voiceId",
+                model: "assemblyai-tts-1-1",
+                language: "en",
                 chunkPlan: {
                     enabled: true,
                     minCharacters: 30,
@@ -3971,13 +4005,11 @@ describe("AssistantsClient", () => {
                         numberToDigitsCutoff: 2025,
                     },
                 },
-                speed: 1.1,
                 fallbackPlan: {
                     voices: [
                         {
-                            provider: "azure",
+                            provider: "assembly-ai",
                             cachingEnabled: true,
-                            voiceId: "andrew",
                             chunkPlan: {
                                 enabled: true,
                                 minCharacters: 30,
@@ -4054,6 +4086,7 @@ describe("AssistantsClient", () => {
                 promptName: "promptName",
                 promptVersion: 1.1,
                 traceName: "traceName",
+                environment: "environment",
                 tags: ["tags"],
                 metadata: {
                     key: "value",
@@ -4086,9 +4119,6 @@ describe("AssistantsClient", () => {
                                 credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                 url: "url",
                                 backoffPlan: {
-                                    type: {
-                                        key: "value",
-                                    },
                                     maxRetries: 0,
                                     baseDelaySeconds: 1,
                                     excludedStatusCodes: [
@@ -4116,6 +4146,8 @@ describe("AssistantsClient", () => {
                                             },
                                         },
                                     ],
+                                    message:
+                                        "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                 },
                             },
                         },
@@ -4159,9 +4191,8 @@ describe("AssistantsClient", () => {
                     message:
                         "For quality purposes, this call may be recorded. Please stay on the line if you agree or end the call if you do not consent.",
                     voice: {
-                        provider: "azure",
+                        provider: "assembly-ai",
                         cachingEnabled: true,
-                        voiceId: "andrew",
                         chunkPlan: {
                             enabled: true,
                             minCharacters: 30,
@@ -4189,9 +4220,8 @@ describe("AssistantsClient", () => {
                         fallbackPlan: {
                             voices: [
                                 {
-                                    provider: "azure",
+                                    provider: "assembly-ai",
                                     cachingEnabled: true,
-                                    voiceId: "andrew",
                                     chunkPlan: {
                                         enabled: true,
                                         minCharacters: 30,
@@ -4230,6 +4260,7 @@ describe("AssistantsClient", () => {
             backgroundSpeechDenoisingPlan: {
                 smartDenoisingPlan: {
                     enabled: true,
+                    intensity: 100,
                 },
                 fourierDenoisingPlan: {
                     enabled: true,
@@ -4278,6 +4309,7 @@ describe("AssistantsClient", () => {
                 recordingFormat: "wav;l16",
                 recordingUseCustomStorageEnabled: true,
                 videoRecordingEnabled: false,
+                videoRecordingResolution: "720p",
                 fullMessageHistoryEnabled: false,
                 pcapEnabled: true,
                 pcapS3PathPrefix: "/pcaps",
@@ -4331,6 +4363,7 @@ describe("AssistantsClient", () => {
                     },
                 ],
                 loggingPath: "loggingPath",
+                callReportPath: "callReportPath",
             },
             startSpeakingPlan: {
                 waitSeconds: 0.4,
@@ -4419,9 +4452,7 @@ describe("AssistantsClient", () => {
                     key: "value",
                 },
                 backoffPlan: {
-                    type: {
-                        key: "value",
-                    },
+                    type: "fixed",
                     maxRetries: 0,
                     baseDelaySeconds: 1,
                     excludedStatusCodes: [
@@ -4441,9 +4472,11 @@ describe("AssistantsClient", () => {
                 },
             },
             keypadInputPlan: {
+                variableName: "variableName",
                 enabled: true,
                 timeoutSeconds: 1.1,
                 delimiters: "#",
+                triggerResponseEnabled: true,
             },
             id: "id",
             orgId: "orgId",
@@ -4467,7 +4500,7 @@ describe("AssistantsClient", () => {
         }).rejects.toThrow(Vapi.ConflictError);
     });
 
-    test("update", async () => {
+    test("update (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new VapiClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = {};
@@ -4487,10 +4520,7 @@ describe("AssistantsClient", () => {
                 agentContextAutoUpdateEnabled: true,
                 languageCodes: ["en"],
                 speechModel: "universal-streaming-english",
-                realtimeUrl: "realtimeUrl",
-                wordBoost: ["wordBoost"],
                 keytermsPrompt: ["keytermsPrompt"],
-                endUtteranceSilenceThreshold: 1.1,
                 disablePartialTranscripts: true,
                 fallbackPlan: {
                     transcribers: [
@@ -4518,7 +4548,6 @@ describe("AssistantsClient", () => {
                         credentialId: "550e8400-e29b-41d4-a716-446655440000",
                         url: "url",
                         backoffPlan: {
-                            type: { key: "value" },
                             maxRetries: 0,
                             baseDelaySeconds: 1,
                             excludedStatusCodes: [
@@ -4536,11 +4565,15 @@ describe("AssistantsClient", () => {
                                     target: { position: -1 },
                                 },
                             ],
+                            message:
+                                "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                         },
                     },
                 ],
                 toolIds: ["toolIds"],
                 toolRefs: [{ toolId: "toolId", version: "version" }],
+                skillIds: ["skillIds"],
+                skillRefs: [{ skillId: "skillId", version: "version" }],
                 knowledgeBase: {
                     provider: "custom-knowledge-base",
                     server: {
@@ -4548,7 +4581,6 @@ describe("AssistantsClient", () => {
                         credentialId: "550e8400-e29b-41d4-a716-446655440000",
                         staticIpAddressesEnabled: false,
                         backoffPlan: {
-                            type: { key: "value" },
                             maxRetries: 0,
                             baseDelaySeconds: 1,
                             excludedStatusCodes: [
@@ -4561,6 +4593,7 @@ describe("AssistantsClient", () => {
                     },
                 },
                 model: "claude-3-opus-20240229",
+                reasoningEffort: "none",
                 thinking: { type: "enabled", budgetTokens: 1.1 },
                 temperature: 1.1,
                 maxTokens: 1.1,
@@ -4568,22 +4601,22 @@ describe("AssistantsClient", () => {
                 numFastTurns: 1.1,
             },
             voice: {
-                provider: "azure",
+                provider: "assembly-ai",
                 cachingEnabled: true,
-                voiceId: "andrew",
+                voiceId: "voiceId",
+                model: "assemblyai-tts-1-1",
+                language: "en",
                 chunkPlan: {
                     enabled: true,
                     minCharacters: 30,
                     punctuationBoundaries: ["。", "，", ".", "!", "?", ";", "،", "۔", "।", "॥", "|", "||", ",", ":"],
                     formatPlan: { enabled: true, numberToDigitsCutoff: 2025 },
                 },
-                speed: 1.1,
                 fallbackPlan: {
                     voices: [
                         {
-                            provider: "azure",
+                            provider: "assembly-ai",
                             cachingEnabled: true,
-                            voiceId: "andrew",
                             chunkPlan: {
                                 enabled: true,
                                 minCharacters: 30,
@@ -4650,6 +4683,7 @@ describe("AssistantsClient", () => {
                 promptName: "promptName",
                 promptVersion: 1.1,
                 traceName: "traceName",
+                environment: "environment",
                 tags: ["tags"],
                 metadata: { key: "value" },
             },
@@ -4668,7 +4702,6 @@ describe("AssistantsClient", () => {
                                 credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                 url: "url",
                                 backoffPlan: {
-                                    type: { key: "value" },
                                     maxRetries: 0,
                                     baseDelaySeconds: 1,
                                     excludedStatusCodes: [
@@ -4686,6 +4719,8 @@ describe("AssistantsClient", () => {
                                             target: { position: -1 },
                                         },
                                     ],
+                                    message:
+                                        "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                 },
                             },
                         },
@@ -4703,6 +4738,14 @@ describe("AssistantsClient", () => {
                     retirementDate: "2026-03-26",
                     replacementStatus: "available",
                     replacementModel: "gpt-5",
+                },
+            ],
+            fallbackWarnings: [
+                {
+                    code: "fallback-voices-empty",
+                    slot: "voice.fallbackPlan.voices[0]",
+                    message:
+                        "Fallback voice 1 uses the same provider as the primary (11labs), so an outage there takes down both.",
                 },
             ],
             name: "name",
@@ -4723,9 +4766,8 @@ describe("AssistantsClient", () => {
                     message:
                         "For quality purposes, this call may be recorded. Please stay on the line if you agree or end the call if you do not consent.",
                     voice: {
-                        provider: "azure",
+                        provider: "assembly-ai",
                         cachingEnabled: true,
-                        voiceId: "andrew",
                         chunkPlan: {
                             enabled: true,
                             minCharacters: 30,
@@ -4750,9 +4792,8 @@ describe("AssistantsClient", () => {
                         fallbackPlan: {
                             voices: [
                                 {
-                                    provider: "azure",
+                                    provider: "assembly-ai",
                                     cachingEnabled: true,
-                                    voiceId: "andrew",
                                     chunkPlan: {
                                         enabled: true,
                                         minCharacters: 30,
@@ -4784,7 +4825,7 @@ describe("AssistantsClient", () => {
             },
             metadata: { key: "value" },
             backgroundSpeechDenoisingPlan: {
-                smartDenoisingPlan: { enabled: true },
+                smartDenoisingPlan: { enabled: true, intensity: 100 },
                 fourierDenoisingPlan: {
                     enabled: true,
                     mediaDetectionEnabled: true,
@@ -4814,6 +4855,7 @@ describe("AssistantsClient", () => {
                 recordingFormat: "wav;l16",
                 recordingUseCustomStorageEnabled: true,
                 videoRecordingEnabled: false,
+                videoRecordingResolution: "720p",
                 fullMessageHistoryEnabled: false,
                 pcapEnabled: true,
                 pcapS3PathPrefix: "/pcaps",
@@ -4846,6 +4888,7 @@ describe("AssistantsClient", () => {
                     },
                 ],
                 loggingPath: "loggingPath",
+                callReportPath: "callReportPath",
             },
             startSpeakingPlan: {
                 waitSeconds: 0.4,
@@ -4924,13 +4967,19 @@ describe("AssistantsClient", () => {
                 url: "url",
                 headers: { key: "value" },
                 backoffPlan: {
-                    type: { key: "value" },
+                    type: "fixed",
                     maxRetries: 0,
                     baseDelaySeconds: 1,
                     excludedStatusCodes: [{ key: "value" }, { key: "value" }, { key: "value" }, { key: "value" }],
                 },
             },
-            keypadInputPlan: { enabled: true, timeoutSeconds: 1.1, delimiters: "#" },
+            keypadInputPlan: {
+                variableName: "variableName",
+                enabled: true,
+                timeoutSeconds: 1.1,
+                delimiters: "#",
+                triggerResponseEnabled: true,
+            },
             id: "id",
             orgId: "orgId",
             createdAt: "2024-01-15T09:30:00Z",
@@ -4965,10 +5014,7 @@ describe("AssistantsClient", () => {
                 agentContextAutoUpdateEnabled: true,
                 languageCodes: ["en"],
                 speechModel: "universal-streaming-english",
-                realtimeUrl: "realtimeUrl",
-                wordBoost: ["wordBoost"],
                 keytermsPrompt: ["keytermsPrompt"],
-                endUtteranceSilenceThreshold: 1.1,
                 disablePartialTranscripts: true,
                 fallbackPlan: {
                     transcribers: [
@@ -5006,9 +5052,6 @@ describe("AssistantsClient", () => {
                         credentialId: "550e8400-e29b-41d4-a716-446655440000",
                         url: "url",
                         backoffPlan: {
-                            type: {
-                                key: "value",
-                            },
                             maxRetries: 0,
                             baseDelaySeconds: 1,
                             excludedStatusCodes: [
@@ -5036,6 +5079,8 @@ describe("AssistantsClient", () => {
                                     },
                                 },
                             ],
+                            message:
+                                "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                         },
                     },
                 ],
@@ -5046,6 +5091,13 @@ describe("AssistantsClient", () => {
                         version: "version",
                     },
                 ],
+                skillIds: ["skillIds"],
+                skillRefs: [
+                    {
+                        skillId: "skillId",
+                        version: "version",
+                    },
+                ],
                 knowledgeBase: {
                     provider: "custom-knowledge-base",
                     server: {
@@ -5053,9 +5105,6 @@ describe("AssistantsClient", () => {
                         credentialId: "550e8400-e29b-41d4-a716-446655440000",
                         staticIpAddressesEnabled: false,
                         backoffPlan: {
-                            type: {
-                                key: "value",
-                            },
                             maxRetries: 0,
                             baseDelaySeconds: 1,
                             excludedStatusCodes: [
@@ -5076,6 +5125,7 @@ describe("AssistantsClient", () => {
                     },
                 },
                 model: "claude-3-opus-20240229",
+                reasoningEffort: "none",
                 thinking: {
                     type: "enabled",
                     budgetTokens: 1.1,
@@ -5086,9 +5136,11 @@ describe("AssistantsClient", () => {
                 numFastTurns: 1.1,
             },
             voice: {
-                provider: "azure",
+                provider: "assembly-ai",
                 cachingEnabled: true,
-                voiceId: "andrew",
+                voiceId: "voiceId",
+                model: "assemblyai-tts-1-1",
+                language: "en",
                 chunkPlan: {
                     enabled: true,
                     minCharacters: 30,
@@ -5113,13 +5165,11 @@ describe("AssistantsClient", () => {
                         numberToDigitsCutoff: 2025,
                     },
                 },
-                speed: 1.1,
                 fallbackPlan: {
                     voices: [
                         {
-                            provider: "azure",
+                            provider: "assembly-ai",
                             cachingEnabled: true,
-                            voiceId: "andrew",
                             chunkPlan: {
                                 enabled: true,
                                 minCharacters: 30,
@@ -5196,6 +5246,7 @@ describe("AssistantsClient", () => {
                 promptName: "promptName",
                 promptVersion: 1.1,
                 traceName: "traceName",
+                environment: "environment",
                 tags: ["tags"],
                 metadata: {
                     key: "value",
@@ -5228,9 +5279,6 @@ describe("AssistantsClient", () => {
                                 credentialId: "550e8400-e29b-41d4-a716-446655440000",
                                 url: "url",
                                 backoffPlan: {
-                                    type: {
-                                        key: "value",
-                                    },
                                     maxRetries: 0,
                                     baseDelaySeconds: 1,
                                     excludedStatusCodes: [
@@ -5258,6 +5306,8 @@ describe("AssistantsClient", () => {
                                             },
                                         },
                                     ],
+                                    message:
+                                        "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                                 },
                             },
                         },
@@ -5283,6 +5333,14 @@ describe("AssistantsClient", () => {
                     replacementModel: "gpt-5",
                 },
             ],
+            fallbackWarnings: [
+                {
+                    code: "fallback-voices-empty",
+                    slot: "voice.fallbackPlan.voices[0]",
+                    message:
+                        "Fallback voice 1 uses the same provider as the primary (11labs), so an outage there takes down both.",
+                },
+            ],
             name: "name",
             voicemailMessage: "voicemailMessage",
             endCallMessage: "endCallMessage",
@@ -5301,9 +5359,8 @@ describe("AssistantsClient", () => {
                     message:
                         "For quality purposes, this call may be recorded. Please stay on the line if you agree or end the call if you do not consent.",
                     voice: {
-                        provider: "azure",
+                        provider: "assembly-ai",
                         cachingEnabled: true,
-                        voiceId: "andrew",
                         chunkPlan: {
                             enabled: true,
                             minCharacters: 30,
@@ -5331,9 +5388,8 @@ describe("AssistantsClient", () => {
                         fallbackPlan: {
                             voices: [
                                 {
-                                    provider: "azure",
+                                    provider: "assembly-ai",
                                     cachingEnabled: true,
-                                    voiceId: "andrew",
                                     chunkPlan: {
                                         enabled: true,
                                         minCharacters: 30,
@@ -5372,6 +5428,7 @@ describe("AssistantsClient", () => {
             backgroundSpeechDenoisingPlan: {
                 smartDenoisingPlan: {
                     enabled: true,
+                    intensity: 100,
                 },
                 fourierDenoisingPlan: {
                     enabled: true,
@@ -5420,6 +5477,7 @@ describe("AssistantsClient", () => {
                 recordingFormat: "wav;l16",
                 recordingUseCustomStorageEnabled: true,
                 videoRecordingEnabled: false,
+                videoRecordingResolution: "720p",
                 fullMessageHistoryEnabled: false,
                 pcapEnabled: true,
                 pcapS3PathPrefix: "/pcaps",
@@ -5473,6 +5531,7 @@ describe("AssistantsClient", () => {
                     },
                 ],
                 loggingPath: "loggingPath",
+                callReportPath: "callReportPath",
             },
             startSpeakingPlan: {
                 waitSeconds: 0.4,
@@ -5561,9 +5620,7 @@ describe("AssistantsClient", () => {
                     key: "value",
                 },
                 backoffPlan: {
-                    type: {
-                        key: "value",
-                    },
+                    type: "fixed",
                     maxRetries: 0,
                     baseDelaySeconds: 1,
                     excludedStatusCodes: [
@@ -5583,14 +5640,38 @@ describe("AssistantsClient", () => {
                 },
             },
             keypadInputPlan: {
+                variableName: "variableName",
                 enabled: true,
                 timeoutSeconds: 1.1,
                 delimiters: "#",
+                triggerResponseEnabled: true,
             },
             id: "id",
             orgId: "orgId",
             createdAt: "2024-01-15T09:30:00Z",
             updatedAt: "2024-01-15T09:30:00Z",
         });
+    });
+
+    test("update (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new VapiClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = {};
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .patch("/assistant/id")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.assistants.update({
+                id: "id",
+            });
+        }).rejects.toThrow(Vapi.ConflictError);
     });
 });
