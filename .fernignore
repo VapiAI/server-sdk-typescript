@@ -11,3 +11,4 @@ changelog.md
 .gitattributes
 
 .github/scripts/verify-release-commit.sh
+tests/wire/assistant-server.test.ts
