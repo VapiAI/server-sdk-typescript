@@ -23,6 +23,7 @@ import { SquadsClient } from "./api/resources/squads/client/Client.js";
 import { StructuredOutputsClient } from "./api/resources/structuredOutputs/client/Client.js";
 import { ToolsClient } from "./api/resources/tools/client/Client.js";
 import { TrafficAllocationsClient } from "./api/resources/trafficAllocations/client/Client.js";
+import { WorkflowsClient } from "./api/resources/workflows/client/Client.js";
 import type { BaseClientOptions, BaseRequestOptions } from "./BaseClient.js";
 import { type NormalizedClientOptionsWithAuth, normalizeClientOptionsWithAuth } from "./BaseClient.js";
 import * as core from "./core/index.js";
@@ -35,6 +36,7 @@ export declare namespace VapiClient {
 
 export class VapiClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<VapiClient.Options>;
+    protected _workflows: WorkflowsClient | undefined;
     protected _assistants: AssistantsClient | undefined;
     protected _squads: SquadsClient | undefined;
     protected _calls: CallsClient | undefined;
@@ -61,6 +63,10 @@ export class VapiClient {
 
     constructor(options: VapiClient.Options) {
         this._options = normalizeClientOptionsWithAuth(options);
+    }
+
+    public get workflows(): WorkflowsClient {
+        return (this._workflows ??= new WorkflowsClient(this._options));
     }
 
     public get assistants(): AssistantsClient {
