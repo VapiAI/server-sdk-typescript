@@ -11,3 +11,7 @@ changelog.md
 .gitattributes
 
 .github/scripts/verify-release-commit.sh
+
+src/Client.ts
+src/api/resources/workflows/client/Client.ts
+tests/wire/workflows.test.ts
