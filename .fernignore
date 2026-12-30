@@ -11,3 +11,5 @@ changelog.md
 .gitattributes
 
 .github/scripts/verify-release-commit.sh
+
+tests/wire/pronunciationDictionary.test.ts
