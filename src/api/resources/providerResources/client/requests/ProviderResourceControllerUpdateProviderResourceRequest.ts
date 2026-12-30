@@ -17,4 +17,5 @@ export interface ProviderResourceControllerUpdateProviderResourceRequest {
     resourceName: Vapi.ProviderResourceControllerUpdateProviderResourceRequestResourceName;
     /** The unique identifier of the provider resource. */
     id: string;
+    rules?: Vapi.PronunciationDictionaryRule[];
 }

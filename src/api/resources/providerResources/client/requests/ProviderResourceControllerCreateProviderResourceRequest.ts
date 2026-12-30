@@ -14,4 +14,6 @@ export interface ProviderResourceControllerCreateProviderResourceRequest {
     provider: Vapi.ProviderResourceControllerCreateProviderResourceRequestProvider;
     /** The resource name (e.g., pronunciation-dictionary) */
     resourceName: Vapi.ProviderResourceControllerCreateProviderResourceRequestResourceName;
+    name?: string;
+    rules?: Vapi.PronunciationDictionaryRule[];
 }

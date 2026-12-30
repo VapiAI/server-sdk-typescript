@@ -151,7 +151,7 @@ export class ProviderResourcesClient {
         request: Vapi.ProviderResourceControllerCreateProviderResourceRequest,
         requestOptions?: ProviderResourcesClient.RequestOptions,
     ): Promise<core.WithRawResponse<Vapi.ProviderResource>> {
-        const { provider, resourceName } = request;
+        const { provider, resourceName, name, rules } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -167,6 +167,11 @@ export class ProviderResourcesClient {
             ),
             method: "POST",
             headers: _headers,
+            ...((name !== undefined || rules !== undefined) && {
+                contentType: "application/json",
+                requestType: "json",
+                body: { name, rules },
+            }),
             queryParameters: requestOptions?.queryParams,
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
             maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
@@ -374,7 +379,7 @@ export class ProviderResourcesClient {
         request: Vapi.ProviderResourceControllerUpdateProviderResourceRequest,
         requestOptions?: ProviderResourcesClient.RequestOptions,
     ): Promise<core.WithRawResponse<Vapi.ProviderResource>> {
-        const { provider, resourceName, id } = request;
+        const { provider, resourceName, id, rules } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -390,6 +395,11 @@ export class ProviderResourcesClient {
             ),
             method: "PATCH",
             headers: _headers,
+            ...(rules !== undefined && {
+                contentType: "application/json",
+                requestType: "json",
+                body: { rules },
+            }),
             queryParameters: requestOptions?.queryParams,
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
             maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
