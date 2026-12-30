@@ -14,6 +14,8 @@ export interface Server {
     timeoutSeconds?: number | undefined;
     /** The credential ID for server authentication */
     credentialId?: string | undefined;
+    /** The secret for server authentication. */
+    secret?: string | undefined;
     /**
      * If enabled, requests will originate from a static set of IPs owned and managed by Vapi.
      *
