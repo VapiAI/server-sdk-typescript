@@ -17,6 +17,8 @@ export interface VapiPhoneNumber {
     fallbackDestination?: Vapi.VapiPhoneNumberFallbackDestination | undefined;
     /** This is the hooks that will be used for incoming calls to this phone number. */
     hooks?: Vapi.VapiPhoneNumberHooksItem[] | undefined;
+    /** A three-digit US area code, or "any" to provision an available local number in the 50 states or D.C. if any-area provisioning is enabled for your organization. */
+    numberDesiredAreaCode?: string | undefined;
     /** This is the unique identifier for the phone number. */
     id: string;
     /** This is the unique identifier for the org that this phone number belongs to. */
@@ -59,8 +61,6 @@ export interface VapiPhoneNumber {
      * 3. org.server
      */
     server?: Vapi.Server | undefined;
-    /** This is the area code of the phone number to purchase. */
-    numberDesiredAreaCode?: string | undefined;
     /**
      * This is the SIP URI of the phone number. You can SIP INVITE this. The assistant attached to this number will answer.
      *

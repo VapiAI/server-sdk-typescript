@@ -10,6 +10,11 @@ export interface GoogleTranscriber {
     model?: Vapi.GoogleTranscriberModel | undefined;
     /** This is the language that will be set for the transcription. */
     language?: Vapi.GoogleTranscriberLanguage | undefined;
+    /**
+     * Domain-specific terms and proper nouns to boost during transcription.
+     * Supported by `gemini-transcribe-live-1` (up to 1,000 terms).
+     */
+    customVocabulary?: string[] | undefined;
     /** This is the plan for transcriber provider fallbacks in the event that the primary transcriber provider fails. */
     fallbackPlan?: Vapi.FallbackTranscriberPlan | undefined;
 }

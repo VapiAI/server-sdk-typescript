@@ -38,6 +38,11 @@ export interface FallbackInworldVoice {
      */
     temperature?: number | undefined;
     /**
+     * Controls how expressive `inworld-tts-2` is. Only supported on `inworld-tts-2`, which ignores `temperature`. If not provided, Inworld uses `BALANCED`.
+     * See https://docs.inworld.ai/tts/capabilities/generating-audio for more details.
+     */
+    deliveryMode?: Vapi.FallbackInworldVoiceDeliveryMode | undefined;
+    /**
      * A floating point number between 0.5, inclusive, and 1.5, inclusive. If equal to null or not provided, the model's default speaking speed of 1.0 will be used.
      * Values above 0.8 are recommended for higher quality.
      * See https://docs.inworld.ai/docs/tts/capabilities/generating-audio#additional-configurations for more details.

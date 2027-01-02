@@ -7,7 +7,8 @@ import type * as Vapi from "../../../../index.js";
  *     {
  *         provider: "cartesia",
  *         resourceName: "pronunciation-dictionary",
- *         id: "id"
+ *         id: "id",
+ *         body: {}
  *     }
  */
 export interface ProviderResourceControllerUpdateProviderResourceRequest {
@@ -17,4 +18,5 @@ export interface ProviderResourceControllerUpdateProviderResourceRequest {
     resourceName: Vapi.ProviderResourceControllerUpdateProviderResourceRequestResourceName;
     /** The unique identifier of the provider resource. */
     id: string;
+    body: Vapi.ProviderResourceControllerUpdateProviderResourceRequestBody;
 }

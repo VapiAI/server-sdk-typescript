@@ -12,7 +12,11 @@ export interface ClientMessageAssistantStarted {
      * assistant versioning.
      */
     assistantVersion?: (string | null) | undefined;
-    /** This is the type of the message. "assistant.started" is sent when the assistant is started. */
+    /**
+     * This is the type of the message. "assistant.started" is sent when an assistant starts on a call: once when the call starts, and again each time the call switches to another assistant. It goes to the client when `assistant.clientMessages` includes it, and to your server when you have a server URL set and `assistant.serverMessages` includes it. Both lists include it by default. After a switch, the settings of the assistant that just started apply.
+     *
+     * It isn't sent from calls that run on the GPT Live engine, and your server doesn't receive it from simulations.
+     */
     type: Vapi.ClientMessageAssistantStartedType;
     /** This is the timestamp of the message. */
     timestamp?: number | undefined;
@@ -22,6 +26,10 @@ export interface ClientMessageAssistantStarted {
     customer?: Vapi.CreateCustomerDto | undefined;
     /** This is the assistant that the message is associated with. */
     assistant?: Vapi.CreateAssistantDto | undefined;
-    /** This is the assistant that was updated. */
+    /**
+     * This is the assistant that just started.
+     *
+     * For a saved assistant, the payload can also include its `id`, which this type doesn't list.
+     */
     newAssistant: Vapi.CreateAssistantDto;
 }

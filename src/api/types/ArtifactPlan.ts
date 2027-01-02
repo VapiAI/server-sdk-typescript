@@ -46,6 +46,11 @@ export interface ArtifactPlan {
      * @default false
      */
     videoRecordingEnabled?: boolean | undefined;
+    /**
+     * Resolution of web call video recordings. Defaults to `720p`.
+     * Older web SDKs still use `720p` when retrying from the client.
+     */
+    videoRecordingResolution?: Vapi.ArtifactPlanVideoRecordingResolution | undefined;
     /** This determines whether the artifact contains the full message history, even after handoff context engineering. Defaults to false. */
     fullMessageHistoryEnabled?: boolean | undefined;
     /**
@@ -149,4 +154,20 @@ export interface ArtifactPlan {
      * @default '/'
      */
     loggingPath?: string | undefined;
+    /**
+     * This is the folder where the end-of-call report (`<callId>.json`) will be uploaded. This is only used if you have provided storage credentials on the Provider Credentials page in the Dashboard.
+     *
+     * If credential.s3PathPrefix, credential.bucketPlan.path or (for `aws` role credentials) credential.bucketPlan.pathPrefix is set, this will append to it.
+     *
+     * Usage:
+     * - If you want to group reports per call, set this per call in `assistantOverrides.artifactPlan.callReportPath`. Example: `vapi/call/my-customer`.
+     * - If you want to build the folder from call data, use Liquid variables from `assistantOverrides.variableValues`, `customer`, `phoneNumber` or `transport`. Example: `vapi/call/{{customerId}}` with `variableValues: { "customerId": "c-123" }` uploads to `vapi/call/c-123/<callId>.json`.
+     *
+     * If a variable is missing or renders empty, or the folder has a `.` or `..` segment or Liquid syntax coming from a variable's value, the report is uploaded to `vapi/call` instead. Time variables such as `{{date}}` render when the report is uploaded, which can happen more than once per call. With zero data retention, a later upload can use the assistant's folder or `vapi/call`.
+     *
+     * For squads, the first member's `artifactPlan` and the call's `assistantOverrides` are used.
+     *
+     * @default 'vapi/call'
+     */
+    callReportPath?: string | undefined;
 }

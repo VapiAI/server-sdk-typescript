@@ -21,10 +21,12 @@ export type WorkflowUserEditableCredentialsItem =
     | Vapi.WorkflowUserEditableCredentialsItem.Gcp
     | Vapi.WorkflowUserEditableCredentialsItem.Gladia
     | Vapi.WorkflowUserEditableCredentialsItem.Gohighlevel
+    | Vapi.WorkflowUserEditableCredentialsItem.GoogleVertex
     | Vapi.WorkflowUserEditableCredentialsItem.Google
     | Vapi.WorkflowUserEditableCredentialsItem.Groq
     | Vapi.WorkflowUserEditableCredentialsItem.InflectionAi
     | Vapi.WorkflowUserEditableCredentialsItem.Langfuse
+    | Vapi.WorkflowUserEditableCredentialsItem.Datadog
     | Vapi.WorkflowUserEditableCredentialsItem.Lmnt
     | Vapi.WorkflowUserEditableCredentialsItem.Make
     | Vapi.WorkflowUserEditableCredentialsItem.Openai
@@ -50,6 +52,7 @@ export type WorkflowUserEditableCredentialsItem =
     | Vapi.WorkflowUserEditableCredentialsItem.Mistral
     | Vapi.WorkflowUserEditableCredentialsItem.Speechmatics
     | Vapi.WorkflowUserEditableCredentialsItem.Soniox
+    | Vapi.WorkflowUserEditableCredentialsItem.Reson8
     | Vapi.WorkflowUserEditableCredentialsItem.GoogleCalendarOauth2Client
     | Vapi.WorkflowUserEditableCredentialsItem.GoogleCalendarOauth2Authorization
     | Vapi.WorkflowUserEditableCredentialsItem.GoogleSheetsOauth2Authorization
@@ -134,6 +137,10 @@ export namespace WorkflowUserEditableCredentialsItem {
         provider: "gohighlevel";
     }
 
+    export interface GoogleVertex extends Vapi.CreateGoogleVertexCredentialDto {
+        provider: "google-vertex";
+    }
+
     export interface Google extends Vapi.CreateGoogleCredentialDto {
         provider: "google";
     }
@@ -148,6 +155,10 @@ export namespace WorkflowUserEditableCredentialsItem {
 
     export interface Langfuse extends Vapi.CreateLangfuseCredentialDto {
         provider: "langfuse";
+    }
+
+    export interface Datadog extends Vapi.CreateDatadogCredentialDto {
+        provider: "datadog";
     }
 
     export interface Lmnt extends Vapi.CreateLmntCredentialDto {
@@ -250,6 +261,10 @@ export namespace WorkflowUserEditableCredentialsItem {
         provider: "soniox";
     }
 
+    export interface Reson8 extends Vapi.CreateReson8CredentialDto {
+        provider: "reson8";
+    }
+
     export interface GoogleCalendarOauth2Client extends Vapi.CreateGoogleCalendarOAuth2ClientCredentialDto {
         provider: "google.calendar.oauth2-client";
     }
@@ -310,10 +325,12 @@ export namespace WorkflowUserEditableCredentialsItem {
         | Vapi.WorkflowUserEditableCredentialsItem.Gcp
         | Vapi.WorkflowUserEditableCredentialsItem.Gladia
         | Vapi.WorkflowUserEditableCredentialsItem.Gohighlevel
+        | Vapi.WorkflowUserEditableCredentialsItem.GoogleVertex
         | Vapi.WorkflowUserEditableCredentialsItem.Google
         | Vapi.WorkflowUserEditableCredentialsItem.Groq
         | Vapi.WorkflowUserEditableCredentialsItem.InflectionAi
         | Vapi.WorkflowUserEditableCredentialsItem.Langfuse
+        | Vapi.WorkflowUserEditableCredentialsItem.Datadog
         | Vapi.WorkflowUserEditableCredentialsItem.Lmnt
         | Vapi.WorkflowUserEditableCredentialsItem.Make
         | Vapi.WorkflowUserEditableCredentialsItem.Openai
@@ -339,6 +356,7 @@ export namespace WorkflowUserEditableCredentialsItem {
         | Vapi.WorkflowUserEditableCredentialsItem.Mistral
         | Vapi.WorkflowUserEditableCredentialsItem.Speechmatics
         | Vapi.WorkflowUserEditableCredentialsItem.Soniox
+        | Vapi.WorkflowUserEditableCredentialsItem.Reson8
         | Vapi.WorkflowUserEditableCredentialsItem.GoogleCalendarOauth2Client
         | Vapi.WorkflowUserEditableCredentialsItem.GoogleCalendarOauth2Authorization
         | Vapi.WorkflowUserEditableCredentialsItem.GoogleSheetsOauth2Authorization

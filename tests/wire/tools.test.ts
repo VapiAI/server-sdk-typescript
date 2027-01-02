@@ -13,6 +13,7 @@ describe("ToolsClient", () => {
             {
                 type: "apiRequest",
                 latestVersion: "latestVersion",
+                baselineVersion: "baselineVersion",
                 messages: [{ type: "request-start", blocking: false }],
                 name: "name",
                 method: "POST",
@@ -32,6 +33,7 @@ describe("ToolsClient", () => {
                             target: { position: -1 },
                         },
                     ],
+                    message: "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                 },
                 description: "description",
                 url: "url",
@@ -54,7 +56,7 @@ describe("ToolsClient", () => {
                     title: "title",
                 },
                 backoffPlan: {
-                    type: { key: "value" },
+                    type: "fixed",
                     maxRetries: 0,
                     baseDelaySeconds: 1,
                     excludedStatusCodes: [{ key: "value" }, { key: "value" }, { key: "value" }, { key: "value" }],
@@ -70,6 +72,7 @@ describe("ToolsClient", () => {
             {
                 type: "apiRequest",
                 latestVersion: "latestVersion",
+                baselineVersion: "baselineVersion",
                 messages: [
                     {
                         type: "request-start",
@@ -101,6 +104,7 @@ describe("ToolsClient", () => {
                             },
                         },
                     ],
+                    message: "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
                 },
                 description: "description",
                 url: "url",
@@ -123,9 +127,7 @@ describe("ToolsClient", () => {
                     title: "title",
                 },
                 backoffPlan: {
-                    type: {
-                        key: "value",
-                    },
+                    type: "fixed",
                     maxRetries: 0,
                     baseDelaySeconds: 1,
                     excludedStatusCodes: [
@@ -165,6 +167,7 @@ describe("ToolsClient", () => {
         const rawResponseBody = {
             type: "apiRequest",
             latestVersion: "latestVersion",
+            baselineVersion: "baselineVersion",
             messages: [
                 {
                     type: "request-start",
@@ -192,6 +195,7 @@ describe("ToolsClient", () => {
                         target: { position: -1 },
                     },
                 ],
+                message: "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
             },
             description: "description",
             url: "url",
@@ -214,7 +218,7 @@ describe("ToolsClient", () => {
                 title: "title",
             },
             backoffPlan: {
-                type: { key: "value" },
+                type: "fixed",
                 maxRetries: 0,
                 baseDelaySeconds: 1,
                 excludedStatusCodes: [{ key: "value" }, { key: "value" }, { key: "value" }, { key: "value" }],
@@ -250,6 +254,7 @@ describe("ToolsClient", () => {
         expect(response).toEqual({
             type: "apiRequest",
             latestVersion: "latestVersion",
+            baselineVersion: "baselineVersion",
             messages: [
                 {
                     type: "request-start",
@@ -296,6 +301,7 @@ describe("ToolsClient", () => {
                         },
                     },
                 ],
+                message: "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
             },
             description: "description",
             url: "url",
@@ -318,9 +324,7 @@ describe("ToolsClient", () => {
                 title: "title",
             },
             backoffPlan: {
-                type: {
-                    key: "value",
-                },
+                type: "fixed",
                 maxRetries: 0,
                 baseDelaySeconds: 1,
                 excludedStatusCodes: [
@@ -365,6 +369,7 @@ describe("ToolsClient", () => {
         const rawResponseBody = {
             type: "apiRequest",
             latestVersion: "latestVersion",
+            baselineVersion: "baselineVersion",
             messages: [
                 {
                     type: "request-start",
@@ -392,6 +397,7 @@ describe("ToolsClient", () => {
                         target: { position: -1 },
                     },
                 ],
+                message: "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
             },
             description: "description",
             url: "url",
@@ -414,7 +420,7 @@ describe("ToolsClient", () => {
                 title: "title",
             },
             backoffPlan: {
-                type: { key: "value" },
+                type: "fixed",
                 maxRetries: 0,
                 baseDelaySeconds: 1,
                 excludedStatusCodes: [{ key: "value" }, { key: "value" }, { key: "value" }, { key: "value" }],
@@ -441,6 +447,7 @@ describe("ToolsClient", () => {
         expect(response).toEqual({
             type: "apiRequest",
             latestVersion: "latestVersion",
+            baselineVersion: "baselineVersion",
             messages: [
                 {
                     type: "request-start",
@@ -487,6 +494,7 @@ describe("ToolsClient", () => {
                         },
                     },
                 ],
+                message: "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
             },
             description: "description",
             url: "url",
@@ -509,9 +517,7 @@ describe("ToolsClient", () => {
                 title: "title",
             },
             backoffPlan: {
-                type: {
-                    key: "value",
-                },
+                type: "fixed",
                 maxRetries: 0,
                 baseDelaySeconds: 1,
                 excludedStatusCodes: [
@@ -556,6 +562,7 @@ describe("ToolsClient", () => {
         const rawResponseBody = {
             type: "apiRequest",
             latestVersion: "latestVersion",
+            baselineVersion: "baselineVersion",
             messages: [
                 {
                     type: "request-start",
@@ -583,6 +590,7 @@ describe("ToolsClient", () => {
                         target: { position: -1 },
                     },
                 ],
+                message: "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
             },
             description: "description",
             url: "url",
@@ -605,7 +613,7 @@ describe("ToolsClient", () => {
                 title: "title",
             },
             backoffPlan: {
-                type: { key: "value" },
+                type: "fixed",
                 maxRetries: 0,
                 baseDelaySeconds: 1,
                 excludedStatusCodes: [{ key: "value" }, { key: "value" }, { key: "value" }, { key: "value" }],
@@ -632,6 +640,7 @@ describe("ToolsClient", () => {
         expect(response).toEqual({
             type: "apiRequest",
             latestVersion: "latestVersion",
+            baselineVersion: "baselineVersion",
             messages: [
                 {
                     type: "request-start",
@@ -678,6 +687,7 @@ describe("ToolsClient", () => {
                         },
                     },
                 ],
+                message: "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
             },
             description: "description",
             url: "url",
@@ -700,9 +710,7 @@ describe("ToolsClient", () => {
                 title: "title",
             },
             backoffPlan: {
-                type: {
-                    key: "value",
-                },
+                type: "fixed",
                 maxRetries: 0,
                 baseDelaySeconds: 1,
                 excludedStatusCodes: [
@@ -762,6 +770,7 @@ describe("ToolsClient", () => {
         const rawResponseBody = {
             type: "apiRequest",
             latestVersion: "latestVersion",
+            baselineVersion: "baselineVersion",
             messages: [
                 {
                     type: "request-start",
@@ -789,6 +798,7 @@ describe("ToolsClient", () => {
                         target: { position: -1 },
                     },
                 ],
+                message: "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
             },
             description: "description",
             url: "url",
@@ -811,7 +821,7 @@ describe("ToolsClient", () => {
                 title: "title",
             },
             backoffPlan: {
-                type: { key: "value" },
+                type: "fixed",
                 maxRetries: 0,
                 baseDelaySeconds: 1,
                 excludedStatusCodes: [{ key: "value" }, { key: "value" }, { key: "value" }, { key: "value" }],
@@ -848,6 +858,7 @@ describe("ToolsClient", () => {
         expect(response).toEqual({
             type: "apiRequest",
             latestVersion: "latestVersion",
+            baselineVersion: "baselineVersion",
             messages: [
                 {
                     type: "request-start",
@@ -894,6 +905,7 @@ describe("ToolsClient", () => {
                         },
                     },
                 ],
+                message: "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
             },
             description: "description",
             url: "url",
@@ -916,9 +928,7 @@ describe("ToolsClient", () => {
                 title: "title",
             },
             backoffPlan: {
-                type: {
-                    key: "value",
-                },
+                type: "fixed",
                 maxRetries: 0,
                 baseDelaySeconds: 1,
                 excludedStatusCodes: [

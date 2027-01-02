@@ -135,7 +135,10 @@ export class ProviderResourcesClient {
      * @example
      *     await client.providerResources.providerResourceControllerCreateProviderResource({
      *         provider: "cartesia",
-     *         resourceName: "pronunciation-dictionary"
+     *         resourceName: "pronunciation-dictionary",
+     *         body: {
+     *             name: "My Custom Dictionary"
+     *         }
      *     })
      */
     public providerResourceControllerCreateProviderResource(
@@ -151,7 +154,7 @@ export class ProviderResourcesClient {
         request: Vapi.ProviderResourceControllerCreateProviderResourceRequest,
         requestOptions?: ProviderResourcesClient.RequestOptions,
     ): Promise<core.WithRawResponse<Vapi.ProviderResource>> {
-        const { provider, resourceName } = request;
+        const { provider, resourceName, body: _body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -167,7 +170,10 @@ export class ProviderResourcesClient {
             ),
             method: "POST",
             headers: _headers,
+            contentType: "application/json",
             queryParameters: requestOptions?.queryParams,
+            requestType: "json",
+            body: _body,
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
             maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
             abortSignal: requestOptions?.abortSignal,
@@ -200,6 +206,7 @@ export class ProviderResourcesClient {
      * @param {Vapi.ProviderResourceControllerGetProviderResourceRequest} request
      * @param {ProviderResourcesClient.RequestOptions} requestOptions - Request-specific configuration.
      *
+     * @throws {@link Vapi.BadRequestError}
      * @throws {@link Vapi.NotFoundError}
      *
      * @example
@@ -251,6 +258,8 @@ export class ProviderResourcesClient {
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
+                case 400:
+                    throw new Vapi.BadRequestError(_response.error.body as unknown, _response.rawResponse);
                 case 404:
                     throw new Vapi.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 default:
@@ -276,6 +285,7 @@ export class ProviderResourcesClient {
      * @param {Vapi.ProviderResourceControllerDeleteProviderResourceRequest} request
      * @param {ProviderResourcesClient.RequestOptions} requestOptions - Request-specific configuration.
      *
+     * @throws {@link Vapi.BadRequestError}
      * @throws {@link Vapi.NotFoundError}
      *
      * @example
@@ -327,6 +337,8 @@ export class ProviderResourcesClient {
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
+                case 400:
+                    throw new Vapi.BadRequestError(_response.error.body as unknown, _response.rawResponse);
                 case 404:
                     throw new Vapi.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 default:
@@ -352,13 +364,15 @@ export class ProviderResourcesClient {
      * @param {Vapi.ProviderResourceControllerUpdateProviderResourceRequest} request
      * @param {ProviderResourcesClient.RequestOptions} requestOptions - Request-specific configuration.
      *
+     * @throws {@link Vapi.BadRequestError}
      * @throws {@link Vapi.NotFoundError}
      *
      * @example
      *     await client.providerResources.providerResourceControllerUpdateProviderResource({
      *         provider: "cartesia",
      *         resourceName: "pronunciation-dictionary",
-     *         id: "id"
+     *         id: "id",
+     *         body: {}
      *     })
      */
     public providerResourceControllerUpdateProviderResource(
@@ -374,7 +388,7 @@ export class ProviderResourcesClient {
         request: Vapi.ProviderResourceControllerUpdateProviderResourceRequest,
         requestOptions?: ProviderResourcesClient.RequestOptions,
     ): Promise<core.WithRawResponse<Vapi.ProviderResource>> {
-        const { provider, resourceName, id } = request;
+        const { provider, resourceName, id, body: _body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -390,7 +404,10 @@ export class ProviderResourcesClient {
             ),
             method: "PATCH",
             headers: _headers,
+            contentType: "application/json",
             queryParameters: requestOptions?.queryParams,
+            requestType: "json",
+            body: _body,
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
             maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
             abortSignal: requestOptions?.abortSignal,
@@ -403,6 +420,8 @@ export class ProviderResourcesClient {
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
+                case 400:
+                    throw new Vapi.BadRequestError(_response.error.body as unknown, _response.rawResponse);
                 case 404:
                     throw new Vapi.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 default:

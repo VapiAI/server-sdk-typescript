@@ -6,7 +6,10 @@ import type * as Vapi from "../../../../index.js";
  * @example
  *     {
  *         provider: "cartesia",
- *         resourceName: "pronunciation-dictionary"
+ *         resourceName: "pronunciation-dictionary",
+ *         body: {
+ *             name: "My Custom Dictionary"
+ *         }
  *     }
  */
 export interface ProviderResourceControllerCreateProviderResourceRequest {
@@ -14,4 +17,5 @@ export interface ProviderResourceControllerCreateProviderResourceRequest {
     provider: Vapi.ProviderResourceControllerCreateProviderResourceRequestProvider;
     /** The resource name (e.g., pronunciation-dictionary) */
     resourceName: Vapi.ProviderResourceControllerCreateProviderResourceRequestResourceName;
+    body: Vapi.ProviderResourceControllerCreateProviderResourceRequestBody;
 }

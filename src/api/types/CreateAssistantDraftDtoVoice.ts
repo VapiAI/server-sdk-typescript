@@ -6,6 +6,7 @@ import type * as Vapi from "../index.js";
  * These are the options for the assistant's voice.
  */
 export type CreateAssistantDraftDtoVoice =
+    | Vapi.CreateAssistantDraftDtoVoice.AssemblyAi
     | Vapi.CreateAssistantDraftDtoVoice.Azure
     | Vapi.CreateAssistantDraftDtoVoice.Cartesia
     | Vapi.CreateAssistantDraftDtoVoice.CustomVoice
@@ -19,7 +20,6 @@ export type CreateAssistantDraftDtoVoice =
     | Vapi.CreateAssistantDraftDtoVoice.Wellsaid
     | Vapi.CreateAssistantDraftDtoVoice.RimeAi
     | Vapi.CreateAssistantDraftDtoVoice.SmallestAi
-    | Vapi.CreateAssistantDraftDtoVoice.Tavus
     | Vapi.CreateAssistantDraftDtoVoice.Vapi
     | Vapi.CreateAssistantDraftDtoVoice.Sesame
     | Vapi.CreateAssistantDraftDtoVoice.Inworld
@@ -28,6 +28,10 @@ export type CreateAssistantDraftDtoVoice =
     | Vapi.CreateAssistantDraftDtoVoice.Microsoft;
 
 export namespace CreateAssistantDraftDtoVoice {
+    export interface AssemblyAi extends Vapi.AssemblyAiVoice {
+        provider: "assembly-ai";
+    }
+
     export interface Azure extends Vapi.AzureVoice {
         provider: "azure";
     }
@@ -78,10 +82,6 @@ export namespace CreateAssistantDraftDtoVoice {
 
     export interface SmallestAi extends Vapi.SmallestAiVoice {
         provider: "smallest-ai";
-    }
-
-    export interface Tavus extends Vapi.TavusVoice {
-        provider: "tavus";
     }
 
     export interface Vapi extends Vapi.VapiVoice {

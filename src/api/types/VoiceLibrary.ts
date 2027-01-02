@@ -11,6 +11,8 @@ export interface VoiceLibrary {
     slug?: string | undefined;
     /** The name of the voice. */
     name?: string | undefined;
+    /** Descriptive tags for the voice, e.g. accent, age, style or use case. Keyword search matches them. */
+    tags?: string[] | undefined;
     /** The language of the voice. */
     language?: string | undefined;
     /** The language code of the voice. */
@@ -27,6 +29,11 @@ export interface VoiceLibrary {
     previewUrl?: string | undefined;
     /** The sort order of the voice for display purposes. Lower values appear first. */
     sortOrder?: number | undefined;
+    /**
+     * The provider that produced the clone (e.g. 'xai'). The voice `provider`
+     * stays 'vapi'; this records the underlying backend. Unset for non-cloned voices.
+     */
+    cloneBackend?: Vapi.VoiceLibraryCloneBackend | undefined;
     /** The description of the voice. */
     description?: string | undefined;
     /** The credential ID of the voice. */
@@ -49,9 +56,4 @@ export interface VoiceLibrary {
      * NOT NULL DEFAULT false column, so it is always present at read time.
      */
     isCloned?: boolean | undefined;
-    /**
-     * The provider that produced the clone (e.g. 'xai'). The voice `provider`
-     * stays 'vapi'; this records the underlying backend. Unset for non-cloned voices.
-     */
-    cloneBackend?: string | undefined;
 }

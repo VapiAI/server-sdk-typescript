@@ -6,6 +6,8 @@ import type * as Vapi from "../index.js";
  * A user-authored entry in the call message history, including content, timing, security-filter results, and optional speaker metadata.
  */
 export interface UserMessage {
+    /** Elapsed FullDuplex span in milliseconds, including pauses. May differ from speech duration. */
+    durationMs?: number | undefined;
     /** The role of the user in the conversation. */
     role: string;
     /** The message content from the user. */

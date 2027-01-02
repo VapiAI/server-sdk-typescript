@@ -7,9 +7,8 @@ import type * as Vapi from "../index.js";
  */
 export interface RecordingConsentPlanStayOnLine {
     /**
-     * This is the message asking for consent to record the call.
-     * If the type is `stay-on-line`, the message should ask the user to hang up if they do not consent.
-     * If the type is `verbal`, the message should ask the user to verbally consent or decline.
+     * This is the message asking for consent to record the call. It should ask the user to hang up if they do not consent.
+     * It cannot be blank: the call moves on to the assistant once this message has played.
      */
     message: string;
     /**

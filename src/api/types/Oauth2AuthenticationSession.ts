@@ -4,10 +4,10 @@
  * OAuth 2.0 session tokens and expiration used to authenticate integration requests.
  */
 export interface Oauth2AuthenticationSession {
-    /** This is the OAuth2 access token. */
+    /** This is the OAuth2 access token. This is not returned in the API. */
     accessToken?: string | undefined;
     /** This is the OAuth2 access token expiration. */
     expiresAt?: string | undefined;
-    /** This is the OAuth2 refresh token. */
+    /** This is the OAuth2 refresh token. This is not returned in the API. */
     refreshToken?: string | undefined;
 }

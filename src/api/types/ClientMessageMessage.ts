@@ -13,9 +13,11 @@ export type ClientMessageMessage =
     | Vapi.ClientMessageMetadata
     | Vapi.ClientMessageModelOutput
     | Vapi.ClientMessageSpeechUpdate
+    | Vapi.ClientMessageStatusUpdate
     | Vapi.ClientMessageTranscript
     | Vapi.ClientMessageToolCalls
     | Vapi.ClientMessageToolCallsResult
+    | Vapi.ClientMessageToolCompleted
     | Vapi.ClientMessageTransferUpdate
     | Vapi.ClientMessageUserInterrupted
     | Vapi.ClientMessageLanguageChangeDetected
@@ -27,4 +29,5 @@ export type ClientMessageMessage =
     | Vapi.ClientMessageSessionUpdated
     | Vapi.ClientMessageSessionDeleted
     | Vapi.ClientMessageCallDeleted
-    | Vapi.ClientMessageCallDeleteFailed;
+    | Vapi.ClientMessageCallDeleteFailed
+    | Vapi.ClientMessageGuardrailEvent;

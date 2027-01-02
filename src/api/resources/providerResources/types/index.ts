@@ -1,3 +1,4 @@
+export * from "./ProviderResourceControllerCreateProviderResourceRequestBody.js";
 export * from "./ProviderResourceControllerCreateProviderResourceRequestProvider.js";
 export * from "./ProviderResourceControllerCreateProviderResourceRequestResourceName.js";
 export * from "./ProviderResourceControllerDeleteProviderResourceRequestProvider.js";
@@ -8,5 +9,6 @@ export * from "./ProviderResourceControllerGetProviderResourcesPaginatedRequestP
 export * from "./ProviderResourceControllerGetProviderResourcesPaginatedRequestResourceName.js";
 export * from "./ProviderResourceControllerGetProviderResourcesPaginatedRequestSortBy.js";
 export * from "./ProviderResourceControllerGetProviderResourcesPaginatedRequestSortOrder.js";
+export * from "./ProviderResourceControllerUpdateProviderResourceRequestBody.js";
 export * from "./ProviderResourceControllerUpdateProviderResourceRequestProvider.js";
 export * from "./ProviderResourceControllerUpdateProviderResourceRequestResourceName.js";

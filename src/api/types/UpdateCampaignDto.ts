@@ -10,26 +10,26 @@ export interface UpdateCampaignDto {
     name?: string | undefined;
     /**
      * This is the assistant ID that will be used for the campaign calls.
-     * Can only be updated if campaign is not in progress or has ended.
+     * For V1 campaigns, cannot be changed once calls are scheduled.
      */
     assistantId?: string | undefined;
     /**
      * This is the workflow ID that will be used for the campaign calls.
-     * Can only be updated if campaign is not in progress or has ended.
+     * For V1 campaigns, cannot be changed once calls are scheduled.
      */
     workflowId?: string | undefined;
     /**
      * This is the squad ID that will be used for the campaign calls.
-     * Can only be updated if campaign is not in progress or has ended.
+     * For V1 campaigns, cannot be changed once calls are scheduled.
      */
     squadId?: string | undefined;
     /**
      * This is the phone number ID that will be used for the campaign calls.
-     * Can only be updated if campaign is not in progress or has ended.
+     * For V1 campaigns, cannot be changed once calls are scheduled.
      * Note: `phoneNumberId` and `dialPlan` are mutually exclusive.
      */
     phoneNumberId?: string | undefined;
-    /** This is a list of dial entries, each specifying a phone number and the customers to call using that number. Can only be updated if campaign is not in progress or has ended. Note: phoneNumberId and dialPlan are mutually exclusive. */
+    /** This is a list of dial entries, each specifying a phone number and the customers to call using that number. For V1 campaigns, cannot be changed once calls are scheduled. Note: phoneNumberId and dialPlan are mutually exclusive. */
     dialPlan?: Vapi.DialPlanEntry[] | undefined;
     /**
      * This is the schedule plan for the campaign.

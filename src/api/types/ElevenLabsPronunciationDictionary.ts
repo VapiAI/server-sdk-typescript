@@ -7,8 +7,6 @@ export interface ElevenLabsPronunciationDictionary {
     pronunciationDictionaryId: string;
     /** The name of the pronunciation dictionary */
     dictionaryName: string;
-    /** The user ID of the creator */
-    createdBy: string;
     /** The creation time in Unix timestamp */
     creationTimeUnix: number;
     /** The version ID of the pronunciation dictionary */
@@ -19,4 +17,8 @@ export interface ElevenLabsPronunciationDictionary {
     permissionOnResource?: Vapi.ElevenLabsPronunciationDictionaryPermissionOnResource | undefined;
     /** The description of the pronunciation dictionary */
     description?: string | undefined;
+    /** The name ElevenLabs gives this version of the dictionary. */
+    versionName?: (string | null) | undefined;
+    /** The rules in this version of the dictionary, in the shape create and update accept. */
+    rules?: (Vapi.ElevenLabsPronunciationDictionaryRulesItem[] | null) | undefined;
 }
