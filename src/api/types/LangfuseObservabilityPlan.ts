@@ -26,6 +26,14 @@ export interface LangfuseObservabilityPlan {
      * Defaults to call ID if not provided.
      */
     traceName?: string | undefined;
+    /**
+     * The Langfuse environment to assign to the trace, such as "production" or "staging". Environments let you separate traces from different deployments and filter them in the Langfuse UI. https://langfuse.com/docs/observability/features/environments
+     *
+     * Must be at most 40 characters, contain only lowercase letters, numbers, hyphens and underscores, and must not start with "langfuse".
+     *
+     * Defaults to "default" if not provided.
+     */
+    environment?: string | undefined;
     /** This is an array of tags to be added to the Langfuse trace. Tags allow you to categorize and filter traces. https://langfuse.com/docs/tracing-features/tags */
     tags: string[];
     /**

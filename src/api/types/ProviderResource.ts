@@ -21,5 +21,5 @@ export interface ProviderResource {
     /** This is the provider-specific identifier for the resource. */
     resourceId: string;
     /** This is the full resource data from the provider's API. */
-    resource: Record<string, unknown>;
+    resource: Vapi.ProviderResourceResource;
 }

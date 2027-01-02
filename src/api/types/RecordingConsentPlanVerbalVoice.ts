@@ -7,6 +7,7 @@ import type * as Vapi from "../index.js";
  * Use a different voice for the consent message for a better user experience.
  */
 export type RecordingConsentPlanVerbalVoice =
+    | Vapi.RecordingConsentPlanVerbalVoice.AssemblyAi
     | Vapi.RecordingConsentPlanVerbalVoice.Azure
     | Vapi.RecordingConsentPlanVerbalVoice.Cartesia
     | Vapi.RecordingConsentPlanVerbalVoice.CustomVoice
@@ -20,7 +21,6 @@ export type RecordingConsentPlanVerbalVoice =
     | Vapi.RecordingConsentPlanVerbalVoice.Wellsaid
     | Vapi.RecordingConsentPlanVerbalVoice.RimeAi
     | Vapi.RecordingConsentPlanVerbalVoice.SmallestAi
-    | Vapi.RecordingConsentPlanVerbalVoice.Tavus
     | Vapi.RecordingConsentPlanVerbalVoice.Vapi
     | Vapi.RecordingConsentPlanVerbalVoice.Sesame
     | Vapi.RecordingConsentPlanVerbalVoice.Inworld
@@ -29,6 +29,10 @@ export type RecordingConsentPlanVerbalVoice =
     | Vapi.RecordingConsentPlanVerbalVoice.Microsoft;
 
 export namespace RecordingConsentPlanVerbalVoice {
+    export interface AssemblyAi extends Vapi.AssemblyAiVoice {
+        provider: "assembly-ai";
+    }
+
     export interface Azure extends Vapi.AzureVoice {
         provider: "azure";
     }
@@ -79,10 +83,6 @@ export namespace RecordingConsentPlanVerbalVoice {
 
     export interface SmallestAi extends Vapi.SmallestAiVoice {
         provider: "smallest-ai";
-    }
-
-    export interface Tavus extends Vapi.TavusVoice {
-        provider: "tavus";
     }
 
     export interface Vapi extends Vapi.VapiVoice {

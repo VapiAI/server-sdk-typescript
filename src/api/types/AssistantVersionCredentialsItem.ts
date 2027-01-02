@@ -21,10 +21,12 @@ export type AssistantVersionCredentialsItem =
     | Vapi.AssistantVersionCredentialsItem.Gcp
     | Vapi.AssistantVersionCredentialsItem.Gladia
     | Vapi.AssistantVersionCredentialsItem.Gohighlevel
+    | Vapi.AssistantVersionCredentialsItem.GoogleVertex
     | Vapi.AssistantVersionCredentialsItem.Google
     | Vapi.AssistantVersionCredentialsItem.Groq
     | Vapi.AssistantVersionCredentialsItem.InflectionAi
     | Vapi.AssistantVersionCredentialsItem.Langfuse
+    | Vapi.AssistantVersionCredentialsItem.Datadog
     | Vapi.AssistantVersionCredentialsItem.Lmnt
     | Vapi.AssistantVersionCredentialsItem.Make
     | Vapi.AssistantVersionCredentialsItem.Openai
@@ -50,6 +52,7 @@ export type AssistantVersionCredentialsItem =
     | Vapi.AssistantVersionCredentialsItem.Mistral
     | Vapi.AssistantVersionCredentialsItem.Speechmatics
     | Vapi.AssistantVersionCredentialsItem.Soniox
+    | Vapi.AssistantVersionCredentialsItem.Reson8
     | Vapi.AssistantVersionCredentialsItem.GoogleCalendarOauth2Client
     | Vapi.AssistantVersionCredentialsItem.GoogleCalendarOauth2Authorization
     | Vapi.AssistantVersionCredentialsItem.GoogleSheetsOauth2Authorization
@@ -134,6 +137,10 @@ export namespace AssistantVersionCredentialsItem {
         provider: "gohighlevel";
     }
 
+    export interface GoogleVertex extends Vapi.CreateGoogleVertexCredentialDto {
+        provider: "google-vertex";
+    }
+
     export interface Google extends Vapi.CreateGoogleCredentialDto {
         provider: "google";
     }
@@ -148,6 +155,10 @@ export namespace AssistantVersionCredentialsItem {
 
     export interface Langfuse extends Vapi.CreateLangfuseCredentialDto {
         provider: "langfuse";
+    }
+
+    export interface Datadog extends Vapi.CreateDatadogCredentialDto {
+        provider: "datadog";
     }
 
     export interface Lmnt extends Vapi.CreateLmntCredentialDto {
@@ -250,6 +261,10 @@ export namespace AssistantVersionCredentialsItem {
         provider: "soniox";
     }
 
+    export interface Reson8 extends Vapi.CreateReson8CredentialDto {
+        provider: "reson8";
+    }
+
     export interface GoogleCalendarOauth2Client extends Vapi.CreateGoogleCalendarOAuth2ClientCredentialDto {
         provider: "google.calendar.oauth2-client";
     }
@@ -310,10 +325,12 @@ export namespace AssistantVersionCredentialsItem {
         | Vapi.AssistantVersionCredentialsItem.Gcp
         | Vapi.AssistantVersionCredentialsItem.Gladia
         | Vapi.AssistantVersionCredentialsItem.Gohighlevel
+        | Vapi.AssistantVersionCredentialsItem.GoogleVertex
         | Vapi.AssistantVersionCredentialsItem.Google
         | Vapi.AssistantVersionCredentialsItem.Groq
         | Vapi.AssistantVersionCredentialsItem.InflectionAi
         | Vapi.AssistantVersionCredentialsItem.Langfuse
+        | Vapi.AssistantVersionCredentialsItem.Datadog
         | Vapi.AssistantVersionCredentialsItem.Lmnt
         | Vapi.AssistantVersionCredentialsItem.Make
         | Vapi.AssistantVersionCredentialsItem.Openai
@@ -339,6 +356,7 @@ export namespace AssistantVersionCredentialsItem {
         | Vapi.AssistantVersionCredentialsItem.Mistral
         | Vapi.AssistantVersionCredentialsItem.Speechmatics
         | Vapi.AssistantVersionCredentialsItem.Soniox
+        | Vapi.AssistantVersionCredentialsItem.Reson8
         | Vapi.AssistantVersionCredentialsItem.GoogleCalendarOauth2Client
         | Vapi.AssistantVersionCredentialsItem.GoogleCalendarOauth2Authorization
         | Vapi.AssistantVersionCredentialsItem.GoogleSheetsOauth2Authorization

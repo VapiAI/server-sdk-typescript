@@ -2,10 +2,10 @@
 
 /** Prebuilt Gemini voice used for audio output. */
 export const GeminiMultimodalLivePrebuiltVoiceConfigVoiceName = {
-    Puck: "Puck",
     Charon: "Charon",
-    Kore: "Kore",
     Fenrir: "Fenrir",
+    Puck: "Puck",
+    Kore: "Kore",
     Aoede: "Aoede",
 } as const;
 export type GeminiMultimodalLivePrebuiltVoiceConfigVoiceName =

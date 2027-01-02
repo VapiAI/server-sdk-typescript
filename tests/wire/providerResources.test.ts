@@ -19,7 +19,14 @@ describe("ProviderResourcesClient", () => {
                     provider: "cartesia",
                     resourceName: "pronunciation-dictionary",
                     resourceId: "resourceId",
-                    resource: { key: "value" },
+                    resource: {
+                        id: "dict_abc123",
+                        name: "My Dictionary",
+                        ownerId: "user_xyz789",
+                        pinned: false,
+                        items: [{ text: "Vapi", alias: "VAH-pee" }],
+                        createdAt: "2024-01-15T10:30:00Z",
+                    },
                 },
             ],
             metadata: {
@@ -59,7 +66,17 @@ describe("ProviderResourcesClient", () => {
                     resourceName: "pronunciation-dictionary",
                     resourceId: "resourceId",
                     resource: {
-                        key: "value",
+                        id: "dict_abc123",
+                        name: "My Dictionary",
+                        ownerId: "user_xyz789",
+                        pinned: false,
+                        items: [
+                            {
+                                text: "Vapi",
+                                alias: "VAH-pee",
+                            },
+                        ],
+                        createdAt: "2024-01-15T10:30:00Z",
                     },
                 },
             ],
@@ -81,7 +98,7 @@ describe("ProviderResourcesClient", () => {
     test("ProviderResourceController_createProviderResource", async () => {
         const server = mockServerPool.createServer();
         const client = new VapiClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
-
+        const rawRequestBody = { name: "My Custom Dictionary" };
         const rawResponseBody = {
             id: "id",
             orgId: "orgId",
@@ -90,12 +107,20 @@ describe("ProviderResourcesClient", () => {
             provider: "cartesia",
             resourceName: "pronunciation-dictionary",
             resourceId: "resourceId",
-            resource: { key: "value" },
+            resource: {
+                id: "dict_abc123",
+                name: "My Dictionary",
+                ownerId: "user_xyz789",
+                pinned: false,
+                items: [{ text: "Vapi", alias: "VAH-pee" }],
+                createdAt: "2024-01-15T10:30:00Z",
+            },
         };
 
         server
             .mockEndpoint()
             .post("/provider/cartesia/pronunciation-dictionary")
+            .jsonBody(rawRequestBody)
             .respondWith()
             .statusCode(200)
             .jsonBody(rawResponseBody)
@@ -104,6 +129,9 @@ describe("ProviderResourcesClient", () => {
         const response = await client.providerResources.providerResourceControllerCreateProviderResource({
             provider: "cartesia",
             resourceName: "pronunciation-dictionary",
+            body: {
+                name: "My Custom Dictionary",
+            },
         });
         expect(response).toEqual({
             id: "id",
@@ -114,7 +142,17 @@ describe("ProviderResourcesClient", () => {
             resourceName: "pronunciation-dictionary",
             resourceId: "resourceId",
             resource: {
-                key: "value",
+                id: "dict_abc123",
+                name: "My Dictionary",
+                ownerId: "user_xyz789",
+                pinned: false,
+                items: [
+                    {
+                        text: "Vapi",
+                        alias: "VAH-pee",
+                    },
+                ],
+                createdAt: "2024-01-15T10:30:00Z",
             },
         });
     });
@@ -131,7 +169,14 @@ describe("ProviderResourcesClient", () => {
             provider: "cartesia",
             resourceName: "pronunciation-dictionary",
             resourceId: "resourceId",
-            resource: { key: "value" },
+            resource: {
+                id: "dict_abc123",
+                name: "My Dictionary",
+                ownerId: "user_xyz789",
+                pinned: false,
+                items: [{ text: "Vapi", alias: "VAH-pee" }],
+                createdAt: "2024-01-15T10:30:00Z",
+            },
         };
 
         server
@@ -156,12 +201,45 @@ describe("ProviderResourcesClient", () => {
             resourceName: "pronunciation-dictionary",
             resourceId: "resourceId",
             resource: {
-                key: "value",
+                id: "dict_abc123",
+                name: "My Dictionary",
+                ownerId: "user_xyz789",
+                pinned: false,
+                items: [
+                    {
+                        text: "Vapi",
+                        alias: "VAH-pee",
+                    },
+                ],
+                createdAt: "2024-01-15T10:30:00Z",
             },
         });
     });
 
     test("ProviderResourceController_getProviderResource (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new VapiClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/provider/cartesia/pronunciation-dictionary/id")
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.providerResources.providerResourceControllerGetProviderResource({
+                provider: "cartesia",
+                resourceName: "pronunciation-dictionary",
+                id: "id",
+            });
+        }).rejects.toThrow(Vapi.BadRequestError);
+    });
+
+    test("ProviderResourceController_getProviderResource (3)", async () => {
         const server = mockServerPool.createServer();
         const client = new VapiClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
@@ -196,7 +274,14 @@ describe("ProviderResourcesClient", () => {
             provider: "cartesia",
             resourceName: "pronunciation-dictionary",
             resourceId: "resourceId",
-            resource: { key: "value" },
+            resource: {
+                id: "dict_abc123",
+                name: "My Dictionary",
+                ownerId: "user_xyz789",
+                pinned: false,
+                items: [{ text: "Vapi", alias: "VAH-pee" }],
+                createdAt: "2024-01-15T10:30:00Z",
+            },
         };
 
         server
@@ -221,12 +306,45 @@ describe("ProviderResourcesClient", () => {
             resourceName: "pronunciation-dictionary",
             resourceId: "resourceId",
             resource: {
-                key: "value",
+                id: "dict_abc123",
+                name: "My Dictionary",
+                ownerId: "user_xyz789",
+                pinned: false,
+                items: [
+                    {
+                        text: "Vapi",
+                        alias: "VAH-pee",
+                    },
+                ],
+                createdAt: "2024-01-15T10:30:00Z",
             },
         });
     });
 
     test("ProviderResourceController_deleteProviderResource (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new VapiClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .delete("/provider/cartesia/pronunciation-dictionary/id")
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.providerResources.providerResourceControllerDeleteProviderResource({
+                provider: "cartesia",
+                resourceName: "pronunciation-dictionary",
+                id: "id",
+            });
+        }).rejects.toThrow(Vapi.BadRequestError);
+    });
+
+    test("ProviderResourceController_deleteProviderResource (3)", async () => {
         const server = mockServerPool.createServer();
         const client = new VapiClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
@@ -252,7 +370,7 @@ describe("ProviderResourcesClient", () => {
     test("ProviderResourceController_updateProviderResource (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new VapiClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
-
+        const rawRequestBody = {};
         const rawResponseBody = {
             id: "id",
             orgId: "orgId",
@@ -261,12 +379,20 @@ describe("ProviderResourcesClient", () => {
             provider: "cartesia",
             resourceName: "pronunciation-dictionary",
             resourceId: "resourceId",
-            resource: { key: "value" },
+            resource: {
+                id: "dict_abc123",
+                name: "My Dictionary",
+                ownerId: "user_xyz789",
+                pinned: false,
+                items: [{ text: "Vapi", alias: "VAH-pee" }],
+                createdAt: "2024-01-15T10:30:00Z",
+            },
         };
 
         server
             .mockEndpoint()
             .patch("/provider/cartesia/pronunciation-dictionary/id")
+            .jsonBody(rawRequestBody)
             .respondWith()
             .statusCode(200)
             .jsonBody(rawResponseBody)
@@ -276,6 +402,7 @@ describe("ProviderResourcesClient", () => {
             provider: "cartesia",
             resourceName: "pronunciation-dictionary",
             id: "id",
+            body: {},
         });
         expect(response).toEqual({
             id: "id",
@@ -286,7 +413,17 @@ describe("ProviderResourcesClient", () => {
             resourceName: "pronunciation-dictionary",
             resourceId: "resourceId",
             resource: {
-                key: "value",
+                id: "dict_abc123",
+                name: "My Dictionary",
+                ownerId: "user_xyz789",
+                pinned: false,
+                items: [
+                    {
+                        text: "Vapi",
+                        alias: "VAH-pee",
+                    },
+                ],
+                createdAt: "2024-01-15T10:30:00Z",
             },
         });
     });
@@ -294,12 +431,38 @@ describe("ProviderResourcesClient", () => {
     test("ProviderResourceController_updateProviderResource (2)", async () => {
         const server = mockServerPool.createServer();
         const client = new VapiClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
-
+        const rawRequestBody = {};
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
             .patch("/provider/cartesia/pronunciation-dictionary/id")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.providerResources.providerResourceControllerUpdateProviderResource({
+                provider: "cartesia",
+                resourceName: "pronunciation-dictionary",
+                id: "id",
+                body: {},
+            });
+        }).rejects.toThrow(Vapi.BadRequestError);
+    });
+
+    test("ProviderResourceController_updateProviderResource (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new VapiClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = {};
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .patch("/provider/cartesia/pronunciation-dictionary/id")
+            .jsonBody(rawRequestBody)
             .respondWith()
             .statusCode(404)
             .jsonBody(rawResponseBody)
@@ -310,6 +473,7 @@ describe("ProviderResourcesClient", () => {
                 provider: "cartesia",
                 resourceName: "pronunciation-dictionary",
                 id: "id",
+                body: {},
             });
         }).rejects.toThrow(Vapi.NotFoundError);
     });

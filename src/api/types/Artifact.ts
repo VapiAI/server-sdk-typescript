@@ -6,6 +6,8 @@ import type * as Vapi from "../index.js";
  * Artifacts generated during a call, including messages, recordings, transcript, logs, packet capture, workflow-node data, variables, performance metrics, structured outputs, scorecards, and transfers.
  */
 export interface Artifact {
+    /** Decisions about the first caller turn after an opted-in GPT-Live farewell. */
+    postGoodbyeDecisions?: Vapi.PostGoodbyeDecision[] | undefined;
     /** These are the messages that were spoken during the call. */
     messages?: Vapi.ArtifactMessagesItem[] | undefined;
     /** These are the messages that were spoken during the call, formatted for OpenAI. */
@@ -92,11 +94,6 @@ export interface Artifact {
      * authentication. Expires at `presignedUrlsExpiresAt`.
      */
     presignedLogUrl?: string | undefined;
-    /**
-     * This is when the presigned URLs above expire, as an ISO 8601 timestamp.
-     * The raw `*Url` fields remain the stable identifiers and do not expire.
-     * Presigned URLs are regenerated per response and per webhook delivery, so
-     * values differ across retries.
-     */
+    /** This is when the presigned URLs above expire, as an ISO 8601 timestamp. The raw `*Url` fields remain the stable identifiers and do not expire. Presigned URLs are generated for each API response and each server message. Retries of the same server message carry the same URLs. */
     presignedUrlsExpiresAt?: string | undefined;
 }

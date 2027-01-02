@@ -14,6 +14,10 @@ import type * as Vapi from "../../../../index.js";
  *     }
  */
 export interface CreateSimulationRunDto {
+    /** Makes the request safe to retry. A retry with the same key and the same body returns the run the first request created, with `reused: true`, instead of starting another. Reusing a key with a different body returns 409. Up to 255 printable ASCII characters, scoped to your organization; a key stays bound to its run while the run exists. */
+    "Idempotency-Key"?: string;
+    /** Generate directly attached target structured outputs. Default false. Enabled extraction may incur additional model charges. */
+    includeTargetStructuredOutputs?: boolean;
     /** Array of simulations and/or suites to run */
     simulations: Vapi.CreateSimulationRunDtoSimulationsItem[];
     /** Target to test against */
@@ -22,4 +26,6 @@ export interface CreateSimulationRunDto {
     iterations?: number;
     /** Transport configuration for the simulation runs */
     transport?: Vapi.SimulationRunTransportConfiguration;
+    /** Request one best-effort simulation.run.result after all iterations settle. Requests with a result hook require rollout access (403 if disabled) and either a custom server URL or a configured organization server. Delivery runs in the background with one attempt, no organization backoff and a maximum HTTP timeout of three seconds. Static-IP servers allow extra time for proxy negotiation. Excludes whole-run cancellation and failed admission. Independent of scenario hooks. The destination is omitted from responses. Poll GET /eval/simulation/run/{id} to reconcile missing deliveries. */
+    hooks?: Vapi.SimulationRunResultHook[];
 }

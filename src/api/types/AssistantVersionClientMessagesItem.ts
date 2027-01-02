@@ -20,6 +20,7 @@ export const AssistantVersionClientMessagesItem = {
     VoiceInput: "voice-input",
     WorkflowNodeStarted: "workflow.node.started",
     AssistantStarted: "assistant.started",
+    GuardrailEvent: "guardrail-event",
 } as const;
 export type AssistantVersionClientMessagesItem =
     (typeof AssistantVersionClientMessagesItem)[keyof typeof AssistantVersionClientMessagesItem];

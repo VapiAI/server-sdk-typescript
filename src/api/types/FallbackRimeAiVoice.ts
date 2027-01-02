@@ -8,8 +8,7 @@ import type * as Vapi from "../index.js";
 export interface FallbackRimeAiVoice {
     /** This is the flag to toggle voice caching for the assistant. */
     cachingEnabled?: boolean | undefined;
-    /** This is the provider-specific ID that will be used. */
-    voiceId: Vapi.FallbackRimeAiVoiceId;
+    voiceId?: unknown | undefined;
     /** This is the model that will be used. Defaults to 'arcana' when not specified. */
     model?: Vapi.FallbackRimeAiVoiceModel | undefined;
     /** This is the speed multiplier that will be used. */

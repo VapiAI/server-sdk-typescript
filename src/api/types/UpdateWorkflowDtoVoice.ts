@@ -8,6 +8,7 @@ import type * as Vapi from "../index.js";
  * This can be overridden at node level using `nodes[n].voice`.
  */
 export type UpdateWorkflowDtoVoice =
+    | Vapi.UpdateWorkflowDtoVoice.AssemblyAi
     | Vapi.UpdateWorkflowDtoVoice.Azure
     | Vapi.UpdateWorkflowDtoVoice.Cartesia
     | Vapi.UpdateWorkflowDtoVoice.CustomVoice
@@ -21,7 +22,6 @@ export type UpdateWorkflowDtoVoice =
     | Vapi.UpdateWorkflowDtoVoice.Wellsaid
     | Vapi.UpdateWorkflowDtoVoice.RimeAi
     | Vapi.UpdateWorkflowDtoVoice.SmallestAi
-    | Vapi.UpdateWorkflowDtoVoice.Tavus
     | Vapi.UpdateWorkflowDtoVoice.Vapi
     | Vapi.UpdateWorkflowDtoVoice.Sesame
     | Vapi.UpdateWorkflowDtoVoice.Inworld
@@ -30,6 +30,10 @@ export type UpdateWorkflowDtoVoice =
     | Vapi.UpdateWorkflowDtoVoice.Microsoft;
 
 export namespace UpdateWorkflowDtoVoice {
+    export interface AssemblyAi extends Vapi.AssemblyAiVoice {
+        provider: "assembly-ai";
+    }
+
     export interface Azure extends Vapi.AzureVoice {
         provider: "azure";
     }
@@ -80,10 +84,6 @@ export namespace UpdateWorkflowDtoVoice {
 
     export interface SmallestAi extends Vapi.SmallestAiVoice {
         provider: "smallest-ai";
-    }
-
-    export interface Tavus extends Vapi.TavusVoice {
-        provider: "tavus";
     }
 
     export interface Vapi extends Vapi.VapiVoice {

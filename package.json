@@ -1,6 +1,6 @@
 {
     "name": "@vapi-ai/server-sdk",
-    "version": "3.0.0",
+    "version": "3.0.1",
     "private": false,
     "repository": {
         "type": "git",
@@ -121,6 +121,17 @@
             },
             "default": "./dist/cjs/api/resources/tools/exports.js"
         },
+        "./skills": {
+            "import": {
+                "types": "./dist/esm/api/resources/skills/exports.d.mts",
+                "default": "./dist/esm/api/resources/skills/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/skills/exports.d.ts",
+                "default": "./dist/cjs/api/resources/skills/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/skills/exports.js"
+        },
         "./files": {
             "import": {
                 "types": "./dist/esm/api/resources/files/exports.d.mts",
@@ -131,17 +142,6 @@
                 "default": "./dist/cjs/api/resources/files/exports.js"
             },
             "default": "./dist/cjs/api/resources/files/exports.js"
-        },
-        "./knowledgeBasesV2": {
-            "import": {
-                "types": "./dist/esm/api/resources/knowledgeBasesV2/exports.d.mts",
-                "default": "./dist/esm/api/resources/knowledgeBasesV2/exports.mjs"
-            },
-            "require": {
-                "types": "./dist/cjs/api/resources/knowledgeBasesV2/exports.d.ts",
-                "default": "./dist/cjs/api/resources/knowledgeBasesV2/exports.js"
-            },
-            "default": "./dist/cjs/api/resources/knowledgeBasesV2/exports.js"
         },
         "./structuredOutputs": {
             "import": {

@@ -8,8 +8,7 @@ import type * as Vapi from "../index.js";
 export interface FallbackPlayHtVoice {
     /** This is the flag to toggle voice caching for the assistant. */
     cachingEnabled?: boolean | undefined;
-    /** This is the provider-specific ID that will be used. */
-    voiceId: Vapi.FallbackPlayHtVoiceId;
+    voiceId?: unknown | undefined;
     /** This is the speed multiplier that will be used. */
     speed?: number | undefined;
     /** A floating point number between 0, exclusive, and 2, inclusive. If equal to null or not provided, the model's default temperature will be used. The temperature parameter controls variance. Lower temperatures result in more predictable results, higher temperatures allow each run to vary more, so the voice may sound less like the baseline voice. */

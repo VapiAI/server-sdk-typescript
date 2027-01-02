@@ -3,5 +3,9 @@
 /** This is the model that will be used. */
 export const InworldVoiceModel = {
     InworldTts1: "inworld-tts-1",
+    InworldTts15Max: "inworld-tts-1.5-max",
+    InworldTts15Mini: "inworld-tts-1.5-mini",
+    InworldTts2: "inworld-tts-2",
+    InworldTts2Flash: "inworld-tts-2-flash",
 } as const;
 export type InworldVoiceModel = (typeof InworldVoiceModel)[keyof typeof InworldVoiceModel];

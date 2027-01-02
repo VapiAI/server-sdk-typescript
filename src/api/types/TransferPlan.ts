@@ -104,6 +104,9 @@ export interface TransferPlan {
      *
      * Usage:
      * - Used only when `mode` is `blind-transfer-add-summary-to-sip-header` or `warm-transfer-say-summary` or `warm-transfer-wait-for-operator-to-speak-first-and-then-say-summary` or `warm-transfer-experimental`.
+     * - If omitted, `blind-transfer-add-summary-to-sip-header`, `warm-transfer-say-summary` and `warm-transfer-wait-for-operator-to-speak-first-and-then-say-summary` use the assistant's `analysisPlan.summaryPlan` when it is enabled, and `warm-transfer-experimental` generates no summary before dialing.
+     * - If set, a summary is generated only when `enabled` is `true` and `messages` has a prompt. Here, neither has a default.
+     * - No summary is generated when your server places the transfer, as with the `phone-call-control` server message.
      */
     summaryPlan?: Vapi.SummaryPlan | undefined;
     /**

@@ -14,6 +14,12 @@ export interface ClientMessageTranscript {
     assistantVersion?: (string | null) | undefined;
     /** This is the type of the message. "transcript" is sent as transcriber outputs partial or final transcript. */
     type: Vapi.ClientMessageTranscriptType;
+    /**
+     * Distinct language codes reported by the transcriber for a final caller
+     * transcript, in first-reported order. Absent if the transcriber did not
+     * report a language. Does not include configured defaults.
+     */
+    detectedLanguages?: string[] | undefined;
     /** This is the timestamp of the message. */
     timestamp?: number | undefined;
     /** This is the call that the message is associated with. */
@@ -28,6 +34,8 @@ export interface ClientMessageTranscript {
     transcriptType: Vapi.ClientMessageTranscriptTranscriptType;
     /** This is the transcript content. */
     transcript: string;
+    /** The assistant was interrupted. Some of this text may not have been played. */
+    interrupted?: boolean | undefined;
     /**
      * The ID of the assistant that produced this transcript. Present on
      * assistant-role events when an active assistant ID is available.

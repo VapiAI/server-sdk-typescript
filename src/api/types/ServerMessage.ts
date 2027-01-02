@@ -4,9 +4,9 @@ import type * as Vapi from "../index.js";
 
 export interface ServerMessage {
     /**
-     * These are all the messages that can be sent to your server before, after and during the call. Configure the messages you'd like to receive in `assistant.serverMessages`.
+     * These are all the messages that can be sent to your server before, after and during the call. Configure the messages you'd like to receive in `assistant.serverMessages`. The simulation.run.result hook uses its own server URL or the organization server. Deduplicate this best-effort event by type and runId. Reconcile missing deliveries with GET /eval/simulation/run/{id}.
      *
-     * The server where the message is sent is determined by the following precedence order:
+     * Call messages use the following server precedence order:
      *
      * 1. `tool.server.url` (if configured, and only for "tool-calls" message)
      * 2. `assistant.serverUrl` (if configure)

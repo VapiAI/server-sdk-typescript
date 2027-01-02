@@ -21,10 +21,12 @@ export type CreateAssistantDraftDtoCredentialsItem =
     | Vapi.CreateAssistantDraftDtoCredentialsItem.Gcp
     | Vapi.CreateAssistantDraftDtoCredentialsItem.Gladia
     | Vapi.CreateAssistantDraftDtoCredentialsItem.Gohighlevel
+    | Vapi.CreateAssistantDraftDtoCredentialsItem.GoogleVertex
     | Vapi.CreateAssistantDraftDtoCredentialsItem.Google
     | Vapi.CreateAssistantDraftDtoCredentialsItem.Groq
     | Vapi.CreateAssistantDraftDtoCredentialsItem.InflectionAi
     | Vapi.CreateAssistantDraftDtoCredentialsItem.Langfuse
+    | Vapi.CreateAssistantDraftDtoCredentialsItem.Datadog
     | Vapi.CreateAssistantDraftDtoCredentialsItem.Lmnt
     | Vapi.CreateAssistantDraftDtoCredentialsItem.Make
     | Vapi.CreateAssistantDraftDtoCredentialsItem.Openai
@@ -50,6 +52,7 @@ export type CreateAssistantDraftDtoCredentialsItem =
     | Vapi.CreateAssistantDraftDtoCredentialsItem.Mistral
     | Vapi.CreateAssistantDraftDtoCredentialsItem.Speechmatics
     | Vapi.CreateAssistantDraftDtoCredentialsItem.Soniox
+    | Vapi.CreateAssistantDraftDtoCredentialsItem.Reson8
     | Vapi.CreateAssistantDraftDtoCredentialsItem.GoogleCalendarOauth2Client
     | Vapi.CreateAssistantDraftDtoCredentialsItem.GoogleCalendarOauth2Authorization
     | Vapi.CreateAssistantDraftDtoCredentialsItem.GoogleSheetsOauth2Authorization
@@ -134,6 +137,10 @@ export namespace CreateAssistantDraftDtoCredentialsItem {
         provider: "gohighlevel";
     }
 
+    export interface GoogleVertex extends Vapi.CreateGoogleVertexCredentialDto {
+        provider: "google-vertex";
+    }
+
     export interface Google extends Vapi.CreateGoogleCredentialDto {
         provider: "google";
     }
@@ -148,6 +155,10 @@ export namespace CreateAssistantDraftDtoCredentialsItem {
 
     export interface Langfuse extends Vapi.CreateLangfuseCredentialDto {
         provider: "langfuse";
+    }
+
+    export interface Datadog extends Vapi.CreateDatadogCredentialDto {
+        provider: "datadog";
     }
 
     export interface Lmnt extends Vapi.CreateLmntCredentialDto {
@@ -250,6 +261,10 @@ export namespace CreateAssistantDraftDtoCredentialsItem {
         provider: "soniox";
     }
 
+    export interface Reson8 extends Vapi.CreateReson8CredentialDto {
+        provider: "reson8";
+    }
+
     export interface GoogleCalendarOauth2Client extends Vapi.CreateGoogleCalendarOAuth2ClientCredentialDto {
         provider: "google.calendar.oauth2-client";
     }
@@ -310,10 +325,12 @@ export namespace CreateAssistantDraftDtoCredentialsItem {
         | Vapi.CreateAssistantDraftDtoCredentialsItem.Gcp
         | Vapi.CreateAssistantDraftDtoCredentialsItem.Gladia
         | Vapi.CreateAssistantDraftDtoCredentialsItem.Gohighlevel
+        | Vapi.CreateAssistantDraftDtoCredentialsItem.GoogleVertex
         | Vapi.CreateAssistantDraftDtoCredentialsItem.Google
         | Vapi.CreateAssistantDraftDtoCredentialsItem.Groq
         | Vapi.CreateAssistantDraftDtoCredentialsItem.InflectionAi
         | Vapi.CreateAssistantDraftDtoCredentialsItem.Langfuse
+        | Vapi.CreateAssistantDraftDtoCredentialsItem.Datadog
         | Vapi.CreateAssistantDraftDtoCredentialsItem.Lmnt
         | Vapi.CreateAssistantDraftDtoCredentialsItem.Make
         | Vapi.CreateAssistantDraftDtoCredentialsItem.Openai
@@ -339,6 +356,7 @@ export namespace CreateAssistantDraftDtoCredentialsItem {
         | Vapi.CreateAssistantDraftDtoCredentialsItem.Mistral
         | Vapi.CreateAssistantDraftDtoCredentialsItem.Speechmatics
         | Vapi.CreateAssistantDraftDtoCredentialsItem.Soniox
+        | Vapi.CreateAssistantDraftDtoCredentialsItem.Reson8
         | Vapi.CreateAssistantDraftDtoCredentialsItem.GoogleCalendarOauth2Client
         | Vapi.CreateAssistantDraftDtoCredentialsItem.GoogleCalendarOauth2Authorization
         | Vapi.CreateAssistantDraftDtoCredentialsItem.GoogleSheetsOauth2Authorization

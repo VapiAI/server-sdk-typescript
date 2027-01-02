@@ -24,24 +24,40 @@ export interface VapiModel {
      * `toolIds` entry is dropped at write time).
      */
     toolRefs?: Vapi.ToolRef[] | undefined;
+    /**
+     * [BETA] Skills are in private beta, by invite only. See the
+     * [Skills guide](https://docs.vapi.ai/assistants/skills).
+     *
+     * These are the skills the assistant can load during the call. Each id
+     * follows the skill's latest version. To pin a version, use `skillRefs`;
+     * a skill in both lists keeps only its pin. An assistant can have at most
+     * 20 skills.
+     *
+     * Skills are meant for saved assistants: attach them to a saved assistant
+     * and reference it by `assistantId`. An inline (transient) assistant on
+     * `POST /call` skips the checks a save runs, such as the 20-skill cap,
+     * duplicate pins and the versioning a pin needs, so pass a saved
+     * assistant there too. Configurations stored to run later (saved squads,
+     * scheduled and batch calls, campaigns, sessions and similar) refuse
+     * skills with a 400 in any assistant model they hold.
+     */
+    skillIds?: (string[] | null) | undefined;
+    /**
+     * [BETA] Skills are in private beta, by invite only. See the
+     * [Skills guide](https://docs.vapi.ai/assistants/skills).
+     *
+     * These are version-pinned references to skills. Each entry pins a specific
+     * version of a skill by `(skillId, version)`, and each skill can be pinned
+     * once. A new pin needs assistant versioning on for the organization. When
+     * a skill is in both `skillIds` and `skillRefs`, the pin wins.
+     *
+     * Where skills can be attached is described on `skillIds`.
+     */
+    skillRefs?: (Vapi.SkillRef[] | null) | undefined;
     /** These are the options for the knowledge base. */
     knowledgeBase?: Vapi.CreateCustomKnowledgeBaseDto | undefined;
-    /**
-     * White-label Vapi models are selected by `version`, not a model name, so
-     * `model` is optional here (the runtime already accepts a version-only Vapi
-     * payload). Overriding the required `ModelBase.model`: the declared type stays
-     * `string` to match the base (avoids TS2416) and the `= undefined!` initializer
-     * satisfies TS2612 for the field override, while `@IsOptional` +
-     * `@ApiPropertyOptional` make validation and the generated OpenAPI schema treat
-     * it as optional (so `VapiModel.required` is `['provider']`).
-     */
+    /** This is the Vapi model: `sapien`. */
     model?: string | undefined;
-    /**
-     * Vapi-managed model version (update channel). When set, this is a Vapi-managed
-     * LLM routed by the registry; when absent, this is the legacy workflow form
-     * below (`steps` / `workflow`).
-     */
-    version?: Vapi.VapiModelVersion | undefined;
     /** This is the workflow that will be used for the call. To use a transient workflow, use `workflow` instead. */
     workflowId?: string | undefined;
     /** This is the workflow that will be used for the call. To use an existing workflow, use `workflowId` instead. */

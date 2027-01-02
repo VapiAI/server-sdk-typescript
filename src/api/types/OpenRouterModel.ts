@@ -27,13 +27,49 @@ export interface OpenRouterModel {
      * `toolIds` entry is dropped at write time).
      */
     toolRefs?: Vapi.ToolRef[] | undefined;
+    /**
+     * [BETA] Skills are in private beta, by invite only. See the
+     * [Skills guide](https://docs.vapi.ai/assistants/skills).
+     *
+     * These are the skills the assistant can load during the call. Each id
+     * follows the skill's latest version. To pin a version, use `skillRefs`;
+     * a skill in both lists keeps only its pin. An assistant can have at most
+     * 20 skills.
+     *
+     * Skills are meant for saved assistants: attach them to a saved assistant
+     * and reference it by `assistantId`. An inline (transient) assistant on
+     * `POST /call` skips the checks a save runs, such as the 20-skill cap,
+     * duplicate pins and the versioning a pin needs, so pass a saved
+     * assistant there too. Configurations stored to run later (saved squads,
+     * scheduled and batch calls, campaigns, sessions and similar) refuse
+     * skills with a 400 in any assistant model they hold.
+     */
+    skillIds?: (string[] | null) | undefined;
+    /**
+     * [BETA] Skills are in private beta, by invite only. See the
+     * [Skills guide](https://docs.vapi.ai/assistants/skills).
+     *
+     * These are version-pinned references to skills. Each entry pins a specific
+     * version of a skill by `(skillId, version)`, and each skill can be pinned
+     * once. A new pin needs assistant versioning on for the organization. When
+     * a skill is in both `skillIds` and `skillRefs`, the pin wins.
+     *
+     * Where skills can be attached is described on `skillIds`.
+     */
+    skillRefs?: (Vapi.SkillRef[] | null) | undefined;
     /** These are the options for the knowledge base. */
     knowledgeBase?: Vapi.CreateCustomKnowledgeBaseDto | undefined;
     /** This is the name of the model. Ex. cognitivecomputations/dolphin-mixtral-8x7b */
     model: string;
     /** This is the temperature that will be used for calls. Default is 0.5. */
     temperature?: number | undefined;
-    /** This is the max number of tokens that the assistant will be allowed to generate in each turn of the conversation. Default is 250. On gpt-6-luna no cap is applied unless you set one, because reasoning uses output tokens and a small cap can leave the reply empty. */
+    /**
+     * This is the max number of tokens that the assistant will be allowed to generate
+     * in each turn of the conversation. Default is 250.
+     * On gpt-6-luna, claude-haiku-5-5, and claude-sonnet-5-5 no cap is applied
+     * unless you set one. The Claude models send their 128,000-token maximum.
+     * Reasoning uses output tokens, so a small cap can leave the reply empty.
+     */
     maxTokens?: number | undefined;
     /**
      * This determines whether we detect user's emotion while they speak and send it as an additional info to model.

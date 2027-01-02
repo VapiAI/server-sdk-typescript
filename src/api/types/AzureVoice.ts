@@ -8,8 +8,7 @@ import type * as Vapi from "../index.js";
 export interface AzureVoice {
     /** This is the flag to toggle voice caching for the assistant. */
     cachingEnabled?: boolean | undefined;
-    /** This is the provider-specific ID that will be used. */
-    voiceId: Vapi.AzureVoiceId;
+    voiceId?: unknown | undefined;
     /** This is the plan for chunking the model output before it is sent to the voice provider. */
     chunkPlan?: Vapi.ChunkPlan | undefined;
     /** This is the speed multiplier that will be used. */

@@ -21,10 +21,12 @@ export type WorkflowCredentialsItem =
     | Vapi.WorkflowCredentialsItem.Gcp
     | Vapi.WorkflowCredentialsItem.Gladia
     | Vapi.WorkflowCredentialsItem.Gohighlevel
+    | Vapi.WorkflowCredentialsItem.GoogleVertex
     | Vapi.WorkflowCredentialsItem.Google
     | Vapi.WorkflowCredentialsItem.Groq
     | Vapi.WorkflowCredentialsItem.InflectionAi
     | Vapi.WorkflowCredentialsItem.Langfuse
+    | Vapi.WorkflowCredentialsItem.Datadog
     | Vapi.WorkflowCredentialsItem.Lmnt
     | Vapi.WorkflowCredentialsItem.Make
     | Vapi.WorkflowCredentialsItem.Openai
@@ -50,6 +52,7 @@ export type WorkflowCredentialsItem =
     | Vapi.WorkflowCredentialsItem.Mistral
     | Vapi.WorkflowCredentialsItem.Speechmatics
     | Vapi.WorkflowCredentialsItem.Soniox
+    | Vapi.WorkflowCredentialsItem.Reson8
     | Vapi.WorkflowCredentialsItem.GoogleCalendarOauth2Client
     | Vapi.WorkflowCredentialsItem.GoogleCalendarOauth2Authorization
     | Vapi.WorkflowCredentialsItem.GoogleSheetsOauth2Authorization
@@ -134,6 +137,10 @@ export namespace WorkflowCredentialsItem {
         provider: "gohighlevel";
     }
 
+    export interface GoogleVertex extends Vapi.CreateGoogleVertexCredentialDto {
+        provider: "google-vertex";
+    }
+
     export interface Google extends Vapi.CreateGoogleCredentialDto {
         provider: "google";
     }
@@ -148,6 +155,10 @@ export namespace WorkflowCredentialsItem {
 
     export interface Langfuse extends Vapi.CreateLangfuseCredentialDto {
         provider: "langfuse";
+    }
+
+    export interface Datadog extends Vapi.CreateDatadogCredentialDto {
+        provider: "datadog";
     }
 
     export interface Lmnt extends Vapi.CreateLmntCredentialDto {
@@ -250,6 +261,10 @@ export namespace WorkflowCredentialsItem {
         provider: "soniox";
     }
 
+    export interface Reson8 extends Vapi.CreateReson8CredentialDto {
+        provider: "reson8";
+    }
+
     export interface GoogleCalendarOauth2Client extends Vapi.CreateGoogleCalendarOAuth2ClientCredentialDto {
         provider: "google.calendar.oauth2-client";
     }
@@ -310,10 +325,12 @@ export namespace WorkflowCredentialsItem {
         | Vapi.WorkflowCredentialsItem.Gcp
         | Vapi.WorkflowCredentialsItem.Gladia
         | Vapi.WorkflowCredentialsItem.Gohighlevel
+        | Vapi.WorkflowCredentialsItem.GoogleVertex
         | Vapi.WorkflowCredentialsItem.Google
         | Vapi.WorkflowCredentialsItem.Groq
         | Vapi.WorkflowCredentialsItem.InflectionAi
         | Vapi.WorkflowCredentialsItem.Langfuse
+        | Vapi.WorkflowCredentialsItem.Datadog
         | Vapi.WorkflowCredentialsItem.Lmnt
         | Vapi.WorkflowCredentialsItem.Make
         | Vapi.WorkflowCredentialsItem.Openai
@@ -339,6 +356,7 @@ export namespace WorkflowCredentialsItem {
         | Vapi.WorkflowCredentialsItem.Mistral
         | Vapi.WorkflowCredentialsItem.Speechmatics
         | Vapi.WorkflowCredentialsItem.Soniox
+        | Vapi.WorkflowCredentialsItem.Reson8
         | Vapi.WorkflowCredentialsItem.GoogleCalendarOauth2Client
         | Vapi.WorkflowCredentialsItem.GoogleCalendarOauth2Authorization
         | Vapi.WorkflowCredentialsItem.GoogleSheetsOauth2Authorization

@@ -7,6 +7,8 @@ import type * as Vapi from "../index.js";
  */
 export interface ApiRequestTool {
     latestVersion?: (string | null) | undefined;
+    /** Display-only baseline label returned by the tool list before a version is stored. Fetch version history to initialize it before using it as a pin. */
+    baselineVersion?: (string | null) | undefined;
     /** Messages spoken while the tool is running. Multiple request-start messages are variants. For request-response-delayed, same timing means variants and different timings mean staged updates. */
     messages?: Vapi.ApiRequestToolMessagesItem[] | undefined;
     /**
@@ -14,7 +16,7 @@ export interface ApiRequestTool {
      *
      * Must be a-z, A-Z, 0-9, or contain underscores and dashes, with a maximum length of 40.
      */
-    name?: string | undefined;
+    name?: (string | null) | undefined;
     /** The HTTP method used for the API request. */
     method: Vapi.ApiRequestToolMethod;
     /**
